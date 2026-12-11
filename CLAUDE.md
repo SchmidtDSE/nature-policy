@@ -1,6 +1,6 @@
 # Working on this repository
 
-This is an academic prototype for screening plots of land against open global maps (see `README.md` and `plan.md`). The app in `app/` is a GLEN v5.1.1 application: configuration, SQL and one plugin, `app/eudr.js`.
+This is an academic prototype for screening plots of land against open global maps (see `README.md` and `plan.md`). The app in `app/` is a GLEN v5.1.2 application: configuration, SQL and one plugin, `app/eudr.js`.
 
 ## Layout
 

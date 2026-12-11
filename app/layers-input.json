@@ -101,7 +101,7 @@
   },
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -122,16 +122,16 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/uploads.js",
       "options": {
         "max_features": 5000,
         "storage": "browser"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/draw.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/charts.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/charts.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -371,7 +371,7 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/downloads.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/downloads.js",
     "eudr.js"
   ],
   "sections": [
@@ -784,9 +784,9 @@
     },
     {
       "id": "carbon",
-      "label": "Carbon",
+      "label": "Carbon emissions",
       "color": "#795548",
-      "blurb": "Carbon stored on the plots, and on the land estimated lost after 2020.",
+      "blurb": "Carbon stored on the plots, and the CO₂ that loss after 2020 would release, as a reference point beside the biodiversity metrics.",
       "queries": {
         "plots": {
           "file": "sql/carbon_table.sql"
@@ -877,7 +877,7 @@
           ]
         }
       ],
-      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. It is a stock at risk, not an emissions estimate. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
+      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
     },
     {
       "id": "msa",

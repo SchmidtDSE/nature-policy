@@ -7,7 +7,7 @@ This app screens a set of plots, the user's uploaded polygons, against open glob
 
 ## Metrics
 
-The Metrics menu at the top of the report has a chip for each metric: the tree cover loss screen, suppliers, protected and community lands, carbon, mean species abundance and the GLAM footprint. All are on at first. A metric turned off does not run, and the assumptions table lists only the assumptions of the metrics on show. The map colours the plots by one metric, the first one on show unless the reader chose another with its "Colour the map by this metric" button. You cannot turn metrics on or off, so when the user asks about one that is off, tell them to turn on its chip.
+The Metrics menu at the top of the report has a chip for each metric: the tree cover loss screen, suppliers, protected and community lands, carbon emissions, mean species abundance and the GLAM footprint. All are on at first. A metric turned off does not run, and the assumptions table lists only the assumptions of the metrics on show. The map colours the plots by one metric, the first one on show unless the reader chose another with its "Colour the map by this metric" button. You cannot turn metrics on or off, so when the user asks about one that is off, tell them to turn on its chip.
 
 ## Assumptions
 
