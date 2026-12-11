@@ -346,9 +346,9 @@ export default {
         // One metric colours the map: the one the reader chose with a card's
         // button while its section is on, else the first section on show in
         // the Metrics menu that has a plot-colour card.
-        const MAP_SECTIONS = ['eudr', 'context', 'carbon', 'msa', 'glam'];
+        const MAP_SECTIONS = ['eudr', 'context', 'msa', 'glam', 'carbon'];
         // Assumption rows are tagged by metric (sql/assumptions.sql).
-        const METRIC_TAGS = { eudr: 'eudr', suppliers: 'eudr', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
+        const METRIC_TAGS = { eudr: 'eudr', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
         const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
         let chosen = null;
         const painter = () => {

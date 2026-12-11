@@ -421,15 +421,18 @@
     },
     {
       "id": "eudr",
-      "label": "Tree cover loss after 2020",
+      "label": "EUDR deforestation screen",
       "color": "#b3261e",
-      "blurb": "Whether each plot had tree cover in 2020, and whether tree cover was lost after 31 December 2020.",
+      "blurb": "Tree cover loss on each plot after 31 December 2020, the cutoff of the EU Deforestation Regulation, with totals by supplier. It flags plots for further due diligence and does not decide compliance.",
       "queries": {
         "plots": {
           "file": "sql/eudr_table.sql"
         },
         "years": {
           "file": "sql/loss_by_year.sql"
+        },
+        "suppliers": {
+          "file": "sql/suppliers.sql"
         }
       },
       "cards": [
@@ -582,21 +585,7 @@
               "color": "#b3261e"
             }
           ]
-        }
-      ],
-      "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume."
-    },
-    {
-      "id": "suppliers",
-      "label": "Suppliers",
-      "color": "#6d4c41",
-      "blurb": "The tree cover loss screen summed over each supplier's plots.",
-      "queries": {
-        "suppliers": {
-          "file": "sql/suppliers.sql"
-        }
-      },
-      "cards": [
+        },
         {
           "type": "bar",
           "query": "suppliers",
@@ -682,13 +671,13 @@
           ]
         }
       ],
-      "method": "Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload."
+      "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume. Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload."
     },
     {
       "id": "context",
-      "label": "Protected and community lands",
+      "label": "Sensitive locations",
       "color": "#6a1b9a",
-      "blurb": "Plots that overlap protected areas, Key Biodiversity Areas, or Indigenous and community lands.",
+      "blurb": "Plots that overlap protected areas, Key Biodiversity Areas, or Indigenous and community lands. These are the sensitive locations of the TNFD LEAP approach.",
       "queries": {
         "plots": {
           "file": "sql/context_table.sql"
@@ -783,107 +772,10 @@
       "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0."
     },
     {
-      "id": "carbon",
-      "label": "Carbon emissions",
-      "color": "#795548",
-      "blurb": "Carbon stored on the plots, and the CO₂ that loss after 2020 would release, as a reference point beside the biodiversity metrics.",
-      "queries": {
-        "plots": {
-          "file": "sql/carbon_table.sql"
-        }
-      },
-      "cards": [
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_carbon_t",
-          "label": "Tonnes of carbon on the plots",
-          "format": "int"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_carbon_on_loss_t",
-          "label": "Tonnes of carbon on land lost after 2020",
-          "format": "int"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_co2_kg_per_t",
-          "label": "CO₂ from loss after 2020 per tonne in kilograms",
-          "format": "num1"
-        },
-        {
-          "type": "plot-colour",
-          "query": "plots",
-          "title": "Plots on the map",
-          "mode": "ramp",
-          "field": "carbon_t_per_ha",
-          "label": "Tonnes of carbon per hectare",
-          "popup": [
-            {
-              "field": "carbon_t",
-              "label": "Tonnes of carbon on the plot"
-            },
-            {
-              "field": "carbon_on_loss_t",
-              "label": "Tonnes of carbon on loss after 2020"
-            },
-            {
-              "field": "co2_kg_per_t",
-              "label": "kg CO₂ per tonne"
-            },
-            {
-              "field": "status",
-              "label": "Tree cover loss status"
-            }
-          ],
-          "section": "carbon"
-        },
-        {
-          "type": "table",
-          "query": "plots",
-          "columns": [
-            {
-              "field": "plot",
-              "label": "Plot"
-            },
-            {
-              "field": "carbon_t_per_ha",
-              "label": "t C per ha",
-              "format": "int"
-            },
-            {
-              "field": "carbon_t",
-              "label": "t C on plot",
-              "format": "int"
-            },
-            {
-              "field": "carbon_on_loss_t",
-              "label": "t C on loss after 2020",
-              "format": "int"
-            },
-            {
-              "field": "tonnes",
-              "label": "Volume (t per year)",
-              "format": "num1"
-            },
-            {
-              "field": "co2_kg_per_t",
-              "label": "kg CO₂ per tonne",
-              "format": "num1"
-            }
-          ]
-        }
-      ],
-      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
-    },
-    {
       "id": "msa",
-      "label": "Mean species abundance",
+      "label": "MSA biodiversity footprint",
       "color": "#2e7d32",
-      "blurb": "The GLOBIO mean species abundance lost on the plots, against an undisturbed reference.",
+      "blurb": "Biodiversity loss on the plots from GLOBIO mean species abundance, in hectares of intact nature lost. Corporate biodiversity footprints report the same measure in MSA·km², and one km² is 100 ha.",
       "queries": {
         "plots": {
           "file": "sql/footprint_table.sql"
@@ -964,9 +856,9 @@
     },
     {
       "id": "glam",
-      "label": "GLAM footprint",
+      "label": "GLAM biodiversity footprint",
       "color": "#00796b",
-      "blurb": "The UNEP GLAM 1.0 footprint of one year of occupying the plots, as the potentially disappeared fraction of species.",
+      "blurb": "Potential species loss from one year of occupying the plots, from the UNEP GLAM 1.0 method used in life cycle assessment, as the potentially disappeared fraction of species.",
       "queries": {
         "plots": {
           "file": "sql/footprint_table.sql"
@@ -1071,6 +963,103 @@
         }
       ],
       "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
+    },
+    {
+      "id": "carbon",
+      "label": "Carbon emissions",
+      "color": "#795548",
+      "blurb": "Carbon stored on the plots, and the CO₂ that tree cover loss after 2020 would release. These are land use change emissions in the GHG Protocol, a reference point beside the biodiversity footprints.",
+      "queries": {
+        "plots": {
+          "file": "sql/carbon_table.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_carbon_t",
+          "label": "Tonnes of carbon on the plots",
+          "format": "int"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_carbon_on_loss_t",
+          "label": "Tonnes of carbon on land lost after 2020",
+          "format": "int"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_co2_kg_per_t",
+          "label": "CO₂ from loss after 2020 per tonne in kilograms",
+          "format": "num1"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "field": "carbon_t_per_ha",
+          "label": "Tonnes of carbon per hectare",
+          "popup": [
+            {
+              "field": "carbon_t",
+              "label": "Tonnes of carbon on the plot"
+            },
+            {
+              "field": "carbon_on_loss_t",
+              "label": "Tonnes of carbon on loss after 2020"
+            },
+            {
+              "field": "co2_kg_per_t",
+              "label": "kg CO₂ per tonne"
+            },
+            {
+              "field": "status",
+              "label": "Tree cover loss status"
+            }
+          ],
+          "section": "carbon"
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "carbon_t_per_ha",
+              "label": "t C per ha",
+              "format": "int"
+            },
+            {
+              "field": "carbon_t",
+              "label": "t C on plot",
+              "format": "int"
+            },
+            {
+              "field": "carbon_on_loss_t",
+              "label": "t C on loss after 2020",
+              "format": "int"
+            },
+            {
+              "field": "tonnes",
+              "label": "Volume (t per year)",
+              "format": "num1"
+            },
+            {
+              "field": "co2_kg_per_t",
+              "label": "kg CO₂ per tonne",
+              "format": "num1"
+            }
+          ]
+        }
+      ],
+      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
     }
   ],
   "collections": [

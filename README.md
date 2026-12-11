@@ -23,12 +23,11 @@ Then open http://localhost:8000, accept the notice, and upload `data/example-plo
 
 | Section | Data | Resolution |
 |---|---|---|
-| Tree cover loss after 2020 | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
-| Suppliers | The tree cover loss screen, summed over each supplier's plots | As above |
-| Protected and community lands | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
-| Carbon | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
-| Mean species abundance footprint | GLOBIO 4 MSA 2015 | H3 resolution 8 |
-| GLAM land use footprint | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
+| EUDR deforestation screen | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
+| Sensitive locations | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
+| MSA biodiversity footprint | GLOBIO 4 MSA 2015 | H3 resolution 8 |
+| GLAM biodiversity footprint | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
+| Carbon emissions | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
 
 The Metrics menu at the top of the report turns each of these sections on or off, and a section turned off does not run. The map colours the plots by the first metric on show, or by the one whose "Colour the map by this metric" button was pressed. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
 
