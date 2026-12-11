@@ -17,7 +17,7 @@ cd app
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000, accept the notice, and upload `data/example-plots.geojson` under Plots. A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
+Then open http://localhost:8000, accept the notice, and click the 13 example plots in the About card, which load as if they were uploaded. A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
 
 ## Methods
 

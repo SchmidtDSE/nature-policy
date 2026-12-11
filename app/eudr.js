@@ -446,6 +446,23 @@ export default {
             if (rec.layerId) { try { ctx.map?.hideLayer(rec.layerId); } catch { /* still drawn */ } }
         });
 
+        // Example plots. A link with data-example in the report loads a GeoJSON
+        // file bundled with the app as if the reader had uploaded it, so glen
+        // and this plugin treat it exactly like an upload.
+        document.addEventListener('click', async (e) => {
+            const a = e.target.closest?.('a[data-example]');
+            if (!a) return;
+            e.preventDefault();
+            try {
+                const res = await fetch(a.getAttribute('href'));
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const geojson = await res.json();
+                window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: a.dataset.example } }));
+            } catch (err) {
+                console.warn('Example plots did not load', err);
+            }
+        });
+
         // Drawn areas. glen's draw tool keeps one polygon, so the plugin keeps
         // each one drawn as Area 1, Area 2 and so on, and makes them the
         // report's subject as if they were an uploaded file of plots. Every
