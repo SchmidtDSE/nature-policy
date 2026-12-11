@@ -17,10 +17,10 @@
  *                     With literal values DuckDB opens only those partition
  *                     files, instead of reading the footer of all 122.
  *    A drawn area is one plot, "Drawn area", and its {{H0}} is TRUE.
- * 3. The plot map. The card type `plot-status` takes the screen's rows (the
- *    section query it names, so the screen is not run twice), shows the
- *    count of plots by status, and colours the uploaded plots on the map by
- *    status. Clicking a plot shows its row.
+ * 3. The plot map. The card type `plot-colour` takes its section query's rows
+ *    (so nothing runs twice), draws a legend, and, when its section's metric
+ *    is the one in focus, colours the uploaded plots on the map: by status,
+ *    by classes or on a ramp. Clicking a plot shows that section's fields.
  */
 
 const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1';
@@ -108,6 +108,10 @@ const CSS = `
 .eudr-status-legend button:hover { text-decoration: underline; }
 .eudr-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
 .eudr-status-note { margin: 8px 0 0; font-size: 13px; color: var(--glen-muted, #555); }
+.eudr-ramp-title { font-size: 14px; margin-bottom: 4px; }
+.eudr-ramp { height: 12px; border-radius: 3px; }
+.eudr-ramp-ends { display: flex; justify-content: space-between; font-size: 13px; margin-top: 2px; }
+.eudr-ramp-missing { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 6px; }
 .eudr-popup { font-size: 13px; }
 .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
 .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
@@ -120,30 +124,89 @@ const STATUSES = [
     { key: 'clear', prefix: 'No loss', color: '#2e7d32' },
     { key: 'open', prefix: 'Little tree cover', color: '#9e9e9e' },
 ];
-// Plots with no screen result: the screen is running, or another metric is in focus.
+// Plots with no result for the metric in focus: its queries are running.
 const PENDING_COLOR = '#1565c0';
+const NO_VALUE_COLOR = '#9e9e9e';
+// Viridis, low to high, for metrics drawn on a ramp.
+const RAMP = ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'];
 const statusOf = (text) => STATUSES.find(st => String(text || '').startsWith(st.prefix)) || null;
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const isNum = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
 
-/** The legend of statuses with their counts, drawn in the report card. */
-function renderStatusCard(body, rows, { escapeHtml }, onPick) {
-    const counts = new Map();
-    for (const r of rows) counts.set(r.status, (counts.get(r.status) || 0) + 1);
-    const items = [...counts.entries()]
-        .sort((a, b) => STATUSES.indexOf(statusOf(a[0])) - STATUSES.indexOf(statusOf(b[0])))
-        .map(([text, n]) => `<li><button type="button" data-status="${escapeHtml(text)}"><span class="eudr-swatch" style="background:${statusOf(text)?.color || '#666'}"></span>${escapeHtml(text)}: ${n} ${n === 1 ? 'plot' : 'plots'}</button></li>`);
-    body.innerHTML = `<ul class="eudr-status-legend">${items.join('')}</ul>
-      <p class="eudr-status-note">The map colours each plot by its status. Click a status to zoom to its plots, and click a plot to see its results.</p>`;
-    body.querySelectorAll('button[data-status]').forEach(b => b.addEventListener('click', () => onPick?.(b.dataset.status)));
+function rampColor(t) {
+    const x = Math.min(Math.max(t, 0), 1) * (RAMP.length - 1);
+    const i = Math.min(Math.floor(x), RAMP.length - 2);
+    const f = x - i;
+    const [a, b] = [RAMP[i], RAMP[i + 1]].map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)));
+    return `#${a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, '0')).join('')}`;
 }
 
 /**
- * The uploaded plots as a MapLibre layer of the app's own, coloured by the
- * screen's status. show(features, rows) draws them; rows null means the
- * screen has not finished, and the plots are drawn in a neutral colour.
+ * How a plot-colour card colours the plots: a function from a row to a
+ * colour and a short text, and the legend's HTML. Modes:
+ *   status   the EUDR screen's status
+ *   classes  `classes: [{ min, max?, label, color }]` on a numeric `field`
+ *   ramp     viridis from the lowest to the highest `field` among the plots
+ */
+function colourScheme(card, rows) {
+    if (card.mode === 'status') {
+        const counts = new Map();
+        for (const r of rows) counts.set(r.status, (counts.get(r.status) || 0) + 1);
+        const items = [...counts.entries()]
+            .sort((a, b) => STATUSES.indexOf(statusOf(a[0])) - STATUSES.indexOf(statusOf(b[0])))
+            .map(([text, n]) => ({ key: text, label: text, color: statusOf(text)?.color || '#666', n }));
+        return { colour: r => statusOf(r.status)?.color || '#666', text: r => r.status, key: r => r.status, items };
+    }
+    if (card.mode === 'classes') {
+        const cls = (v) => (isNum(v) ? card.classes.find(c => Number(v) >= c.min && (c.max == null || Number(v) <= c.max)) : null);
+        const items = card.classes.map(c => ({ key: c.label, label: c.label, color: c.color, n: rows.filter(r => cls(r[card.field]) === c).length }))
+            .filter(i => i.n > 0);
+        return { colour: r => cls(r[card.field])?.color || NO_VALUE_COLOR, text: r => cls(r[card.field])?.label || 'No value', key: r => cls(r[card.field])?.label, items };
+    }
+    const vals = rows.map(r => r[card.field]).filter(isNum).map(Number);
+    const lo = vals.length ? Math.min(...vals) : 0;
+    const hi = vals.length ? Math.max(...vals) : 0;
+    const t = (v) => (hi > lo ? (Number(v) - lo) / (hi - lo) : 0.5);
+    const missing = rows.filter(r => !isNum(r[card.field])).length;
+    return {
+        colour: r => (isNum(r[card.field]) ? rampColor(t(r[card.field])) : NO_VALUE_COLOR),
+        text: r => (isNum(r[card.field]) ? `${card.label}: ${r[card.field]}` : `${card.label}: no value`),
+        ramp: { lo, hi, missing },
+    };
+}
+
+/** The card's legend, drawn in its report section. */
+function renderColourCard(body, card, scheme, painting, onPick) {
+    const note = painting
+        ? 'The map colours each plot by this metric. Click a plot to see its results.'
+        : 'Choose this metric in Settings to colour the plots on the map by it.';
+    if (scheme.ramp) {
+        const { lo, hi, missing } = scheme.ramp;
+        const fmt = (v) => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : Number(v.toPrecision(3)).toString());
+        body.innerHTML = `<div class="eudr-ramp-title">${esc(card.label)}</div>
+          ${hi > lo
+            ? `<div class="eudr-ramp" style="background:linear-gradient(to right, ${RAMP.join(', ')})"></div>
+          <div class="eudr-ramp-ends"><span>${fmt(lo)}</span><span>${fmt(hi)}</span></div>`
+            : `<div class="eudr-ramp-missing"><span class="eudr-swatch" style="background:${rampColor(0.5)}"></span>Every plot: ${fmt(lo)}</div>`}
+          ${missing ? `<div class="eudr-ramp-missing"><span class="eudr-swatch" style="background:${NO_VALUE_COLOR}"></span>No value: ${missing} ${missing === 1 ? 'plot' : 'plots'}</div>` : ''}
+          <p class="eudr-status-note">${note} The ramp runs from the lowest to the highest value among these plots.</p>`;
+        return;
+    }
+    const items = scheme.items.map(i => `<li><button type="button" data-key="${esc(i.key)}"><span class="eudr-swatch" style="background:${i.color}"></span>${esc(i.label)}: ${i.n} ${i.n === 1 ? 'plot' : 'plots'}</button></li>`);
+    body.innerHTML = `<ul class="eudr-status-legend">${items.join('')}</ul>
+      <p class="eudr-status-note">${note} Click a class to zoom to its plots.</p>`;
+    body.querySelectorAll('button[data-key]').forEach(b => b.addEventListener('click', () => onPick?.(b.dataset.key)));
+}
+
+/**
+ * The uploaded plots as a MapLibre layer of the app's own. show(features,
+ * paint) draws them, coloured by paint = { rows, colour, text, fields } from
+ * the card of the metric in focus; paint null draws them in a neutral colour
+ * while that metric's queries run.
  */
 function createPlotMap(map) {
     const SRC = 'eudr-plots';
-    let rowsByPlot = new Map();
+    let current = null;
     let featuresById = new Map();
     let popup = null;
     const ready = () => map && (map.isStyleLoaded() || map.loaded());
@@ -151,7 +214,7 @@ function createPlotMap(map) {
         if (map.getSource(SRC)) return;
         map.addSource(SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         const color = ['coalesce', ['get', 'color'], PENDING_COLOR];
-        map.addLayer({ id: `${SRC}-fill`, type: 'fill', source: SRC, paint: { 'fill-color': color, 'fill-opacity': 0.35 } });
+        map.addLayer({ id: `${SRC}-fill`, type: 'fill', source: SRC, paint: { 'fill-color': color, 'fill-opacity': 0.45 } });
         map.addLayer({ id: `${SRC}-casing`, type: 'line', source: SRC, paint: { 'line-color': '#ffffff', 'line-width': 5 } });
         map.addLayer({ id: `${SRC}-line`, type: 'line', source: SRC, paint: { 'line-color': color, 'line-width': 2.5 } });
         // Plots of a few hectares vanish when zoomed out, so a dot marks each one there.
@@ -162,12 +225,11 @@ function createPlotMap(map) {
         });
         const onClick = (e) => {
             const id = e.features?.[0]?.properties?.plot;
-            const row = rowsByPlot.get(id);
-            const attrs = featuresById.get(id)?.properties || {};
             const Popup = globalThis.maplibregl?.Popup;
             if (!Popup) return;
             popup?.remove();
-            popup = new Popup({ maxWidth: '320px' }).setLngLat(e.lngLat).setHTML(plotPopup(id, row, attrs)).addTo(map);
+            popup = new Popup({ maxWidth: '340px' }).setLngLat(e.lngLat)
+                .setHTML(plotPopup(id, current, featuresById.get(id)?.properties || {})).addTo(map);
         };
         for (const id of [`${SRC}-fill`, `${SRC}-dot`]) {
             map.on('click', id, onClick);
@@ -175,18 +237,18 @@ function createPlotMap(map) {
             map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
         }
     };
-    const draw = (features, rows) => {
+    const draw = (features, paint) => {
         ensure();
-        rowsByPlot = new Map((rows || []).map(r => [r.plot, r]));
+        current = paint ? { ...paint, byPlot: new Map(paint.rows.map(r => [r.plot, r])) } : null;
         featuresById = new Map(features.map(f => [f.properties.__plot, f]));
         const data = {
             type: 'FeatureCollection',
             features: features.map(f => {
-                const row = rowsByPlot.get(f.properties.__plot);
+                const row = current?.byPlot.get(f.properties.__plot);
                 return {
                     type: 'Feature',
                     geometry: f.geometry,
-                    properties: { plot: f.properties.__plot, ...(row ? { color: statusOf(row.status)?.color || '#666' } : {}) },
+                    properties: { plot: f.properties.__plot, ...(row ? { color: current.colour(row) } : {}) },
                 };
             }),
         };
@@ -198,10 +260,10 @@ function createPlotMap(map) {
         for (const id of [`${SRC}-fill`, `${SRC}-casing`, `${SRC}-line`, `${SRC}-dot`]) map.moveLayer(id);
     };
     return {
-        show(features, rows) {
+        show(features, paint) {
             if (!map) return;
-            if (ready()) draw(features, rows);
-            else map.once('idle', () => draw(features, rows));
+            if (ready()) draw(features, paint);
+            else map.once('idle', () => draw(features, paint));
         },
         /** Fit the map to the named plots. */
         zoomTo(features, ids) {
@@ -216,6 +278,7 @@ function createPlotMap(map) {
         },
         clear() {
             popup?.remove();
+            current = null;
             for (const id of [SRC, `${SRC}-pts`]) map?.getSource(id)?.setData({ type: 'FeatureCollection', features: [] });
         },
     };
@@ -231,17 +294,16 @@ function centre(geometry) {
     return [(w + e) / 2, (s + n) / 2];
 }
 
-function plotPopup(id, row, attrs = {}) {
-    const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function plotPopup(id, paint, attrs = {}) {
     const line = (label, v) => (v == null || v === '' ? '' : `<tr><th>${esc(label)}</th><td>${esc(v)}</td></tr>`);
     const fileRows = Object.entries(attrs).filter(([k]) => k !== '__plot').map(([k, v]) => line(k, typeof v === 'object' ? JSON.stringify(v) : v)).join('');
     const file = fileRows ? `<div class="eudr-popup-sub">From the file</div><table>${fileRows}</table>` : '';
-    if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>The tree cover loss status shows here once the EUDR screen has run.</div>${file}</div>`;
+    const row = paint?.byPlot.get(id);
+    if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>Results for the metric in focus show here once its queries have run.</div>${file}</div>`;
+    const fields = (paint.fields || []).map(f => line(f.label, row[f.field])).join('');
     return `<div class="eudr-popup"><strong>${esc(row.plot)}</strong>
-      <div style="color:${statusOf(row.status)?.color || '#666'};font-weight:600">${esc(row.status)}</div>
-      <table>${line('Supplier', row.supplier)}${line('Commodity', row.commodity)}${line('Area (ha)', row.polygon_ha)}
-      ${line('Tree cover 2020 (%)', row.tree_cover_2020_pct)}${line('Loss after cutoff (ha)', row.loss_after_cutoff_ha)}
-      ${line('Last loss year', row.last_year)}${line('Volume (t per year)', row.tonnes)}${line('Loss per tonne (m²)', row.loss_m2_per_t)}</table>${file}</div>`;
+      <div style="color:${paint.colour(row)};font-weight:600">${esc(paint.text(row))}</div>
+      <table>${fields}</table>${file}</div>`;
 }
 
 export default {
@@ -275,14 +337,22 @@ export default {
         };
 
         const plotMap = createPlotMap(ctx.map?.map);
-        ctx.cardType('plot-status', {
+        // The plot-colour card of the metric in focus colours the map. A card
+        // names the values of the Metric setting it colours for (`focus`).
+        const focusNow = (settings) => String(settings?.focus ?? 'eudr');
+        ctx.cardType('plot-colour', {
             render(body, card, rows, helpers) {
-                renderStatusCard(body, rows, helpers, (status) => {
-                    if (plots) plotMap.zoomTo(plots.features, rows.filter(r => r.status === status).map(r => r.plot));
+                const scheme = colourScheme(card, rows);
+                const painting = (card.focus || []).includes(focusNow(helpers.settings));
+                renderColourCard(body, card, scheme, painting, (key) => {
+                    if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
                 });
-                if (plots) plotMap.show(plots.features, rows);
+                if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
             },
         });
+        // A new metric or setting: the plots go neutral until the card of the
+        // metric in focus draws them with the new results.
+        ctx.params?.subscribe?.(() => { if (plots) plotMap.show(plots.features, null); });
 
         // The last uploaded file's plots, kept until another file is read.
         let plots = null;

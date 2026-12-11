@@ -49,8 +49,11 @@ pe AS (
 SELECT c.plot, c.commodity, c.class,
        arg_max(pe.eco, pe.wt) AS ecoregion,
        round(sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0), 2) AS msa,
+       round(1 - sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0), 2) AS msa_loss_share,
        round(c.polygon_ha * (1 - sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0)), 2) AS msa_loss_ha,
        round(sum(pe.wt * f.CF_occ_avg_reg) * c.polygon_ha * 1e4 * 1e6, 3) AS glam_regional_updf,
+       -- Per hectare, for comparing plots of different sizes on the map.
+       round(sum(pe.wt * f.CF_occ_avg_reg) * 1e4 * 1e6, 4) AS glam_regional_updf_per_ha,
        round(sum(pe.wt * f.CF_occ_avg_glo) * c.polygon_ha * 1e4 * 1e9, 4) AS glam_global_npdf,
        CASE WHEN bool_or(f.quality_reg IS NULL) THEN 'No factor'
             WHEN bool_or(f.quality_reg <> 'original') THEN 'Proxy'

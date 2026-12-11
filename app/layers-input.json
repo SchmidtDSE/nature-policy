@@ -544,9 +544,48 @@
           "format": "num1"
         },
         {
-          "type": "plot-status",
+          "type": "plot-colour",
           "query": "plots",
-          "title": "Plots by status"
+          "title": "Plots by status",
+          "mode": "status",
+          "focus": [
+            "eudr",
+            "all"
+          ],
+          "popup": [
+            {
+              "field": "supplier",
+              "label": "Supplier"
+            },
+            {
+              "field": "commodity",
+              "label": "Commodity"
+            },
+            {
+              "field": "polygon_ha",
+              "label": "Area (ha)"
+            },
+            {
+              "field": "tree_cover_2020_pct",
+              "label": "Tree cover 2020 (%)"
+            },
+            {
+              "field": "loss_after_cutoff_ha",
+              "label": "Loss after cutoff (ha)"
+            },
+            {
+              "field": "last_year",
+              "label": "Last loss year"
+            },
+            {
+              "field": "tonnes",
+              "label": "Volume (t per year)"
+            },
+            {
+              "field": "loss_m2_per_t",
+              "label": "Loss per tonne (m²)"
+            }
+          ]
         },
         {
           "type": "table",
@@ -761,6 +800,49 @@
           "format": "int"
         },
         {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots by overlap",
+          "mode": "classes",
+          "focus": [
+            "sites"
+          ],
+          "field": "flags",
+          "classes": [
+            {
+              "min": 0,
+              "max": 0,
+              "label": "No overlap found",
+              "color": "#9e9e9e"
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "label": "One kind of site",
+              "color": "#f57c00"
+            },
+            {
+              "min": 2,
+              "label": "Two or three kinds of site",
+              "color": "#b3261e"
+            }
+          ],
+          "popup": [
+            {
+              "field": "protected_area",
+              "label": "Protected area"
+            },
+            {
+              "field": "kba",
+              "label": "Key Biodiversity Area"
+            },
+            {
+              "field": "community_land",
+              "label": "Indigenous or community land"
+            }
+          ]
+        },
+        {
           "type": "table",
           "query": "plots",
           "columns": [
@@ -823,6 +905,35 @@
           "field": "total_co2_kg_per_t",
           "label": "CO₂ from loss after 2020 per tonne in kilograms",
           "format": "num1"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "focus": [
+            "carbon"
+          ],
+          "field": "carbon_t_per_ha",
+          "label": "Tonnes of carbon per hectare",
+          "popup": [
+            {
+              "field": "carbon_t",
+              "label": "Tonnes of carbon on the plot"
+            },
+            {
+              "field": "carbon_on_loss_t",
+              "label": "Tonnes of carbon on loss after 2020"
+            },
+            {
+              "field": "co2_kg_per_t",
+              "label": "kg CO₂ per tonne"
+            },
+            {
+              "field": "status",
+              "label": "Tree cover loss status"
+            }
+          ]
         },
         {
           "type": "table",
@@ -894,6 +1005,35 @@
           "format": "num1"
         },
         {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "focus": [
+            "msa"
+          ],
+          "field": "msa_loss_share",
+          "label": "Share of mean species abundance lost",
+          "popup": [
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "msa",
+              "label": "Mean species abundance"
+            },
+            {
+              "field": "msa_loss_ha",
+              "label": "MSA loss (ha)"
+            },
+            {
+              "field": "msa_m2_per_t",
+              "label": "MSA loss per tonne (m²)"
+            }
+          ]
+        },
+        {
           "type": "table",
           "query": "plots",
           "columns": [
@@ -961,6 +1101,43 @@
           "field": "total_glam_regional_npdf_per_t",
           "label": "GLAM regional footprint per tonne in nPDF·yr",
           "format": "num1"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "focus": [
+            "glam"
+          ],
+          "field": "glam_regional_updf_per_ha",
+          "label": "GLAM regional footprint per hectare in µPDF·yr",
+          "popup": [
+            {
+              "field": "class",
+              "label": "GLAM class"
+            },
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "glam_regional_updf",
+              "label": "GLAM regional (µPDF·yr)"
+            },
+            {
+              "field": "glam_global_npdf",
+              "label": "GLAM global (nPDF·yr)"
+            },
+            {
+              "field": "glam_factor",
+              "label": "GLAM factor"
+            },
+            {
+              "field": "glam_regional_npdf_per_t",
+              "label": "GLAM regional per tonne (nPDF·yr)"
+            }
+          ]
         },
         {
           "type": "table",
