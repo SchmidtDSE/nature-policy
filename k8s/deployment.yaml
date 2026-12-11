@@ -1,0 +1,106 @@
+# Public deployment of the plot screen at https://eudr.nrp-nautilus.io.
+#
+# The app is static. Its SQL runs in the visitor's browser (geo-query-wasm),
+# and its chat uses the visitor's own OpenRouter key, so the pod holds no
+# secrets and proxies nothing. The repository is private, so the app's files
+# come from the eudr-content ConfigMap (scripts/generate-configmap.sh).
+# Namespace biodiversity is on NRP's list for long-running Deployments.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eudr-nginx
+  namespace: biodiversity
+data:
+  default.conf: |
+    types {
+        text/markdown md;
+        application/geo+json geojson;
+        text/plain sql;
+    }
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        charset utf-8;
+        charset_types text/markdown text/plain application/javascript application/json application/geo+json;
+        add_header Cache-Control "no-cache" always;
+        location = /health { access_log off; return 200 "ok\n"; }
+        location / { try_files $uri $uri/ =404; }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eudr
+  namespace: biodiversity
+  labels:
+    app: eudr
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: eudr
+  template:
+    metadata:
+      labels:
+        app: eudr
+    spec:
+      initContainers:
+      - name: copy-content
+        image: busybox:1.37
+        command:
+        - sh
+        - -ceu
+        - |
+          cd /content
+          for k in *; do
+            dest="/html/$(echo "$k" | sed 's|--|/|g')"
+            mkdir -p "$(dirname "$dest")"
+            cp "$k" "$dest"
+          done
+        resources:
+          requests: {cpu: "50m", memory: "32Mi"}
+          limits: {cpu: "100m", memory: "64Mi"}
+        volumeMounts:
+        - name: content
+          mountPath: /content
+          readOnly: true
+        - name: html
+          mountPath: /html
+      containers:
+      - name: nginx
+        image: nginx:1.31.9-alpine
+        ports:
+        - containerPort: 80
+        resources:
+          requests: {cpu: "100m", memory: "64Mi"}
+          limits: {cpu: "200m", memory: "128Mi"}
+        volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+          readOnly: true
+        - name: nginx-conf
+          mountPath: /etc/nginx/conf.d
+          readOnly: true
+        livenessProbe:
+          httpGet: {path: /health, port: 80}
+          initialDelaySeconds: 5
+          periodSeconds: 30
+        readinessProbe:
+          httpGet: {path: /health, port: 80}
+          initialDelaySeconds: 2
+          periodSeconds: 10
+      volumes:
+      - name: content
+        configMap:
+          name: eudr-content
+      - name: html
+        emptyDir: {}
+      - name: nginx-conf
+        configMap:
+          name: eudr-nginx

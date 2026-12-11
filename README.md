@@ -33,3 +33,13 @@ Each section's Method panel in the app shows its SQL with the current settings f
 ## Data terms
 
 Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, GLOBIO, the ecoregions and the GLAM factors are CC BY 4.0.
+
+## Deployment
+
+The app is served at https://eudr.nrp-nautilus.io from the `biodiversity` namespace on NRP Nautilus. The pod is a plain nginx server with no secrets, since the queries run in the browser and the chat uses the visitor's own OpenRouter key. The repository is private, so the app's files reach the pod in the `eudr-content` ConfigMap. After a change to `app/`:
+
+```sh
+bash scripts/generate-configmap.sh
+kubectl apply -f k8s/content-configmap.yaml
+kubectl rollout restart deployment/eudr -n biodiversity
+```

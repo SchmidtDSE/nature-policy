@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: eudr-ingress
+  namespace: biodiversity
+spec:
+  ingressClassName: haproxy
+  tls:
+  - hosts:
+    - eudr.nrp-nautilus.io
+  rules:
+  - host: eudr.nrp-nautilus.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: eudr
+            port:
+              number: 80

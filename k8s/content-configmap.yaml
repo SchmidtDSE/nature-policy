@@ -1,0 +1,2062 @@
+# DO NOT EDIT. Generated from app/ by scripts/generate-configmap.sh.
+apiVersion: v1
+data:
+  data--example-plots.geojson: |-
+    {
+     "type": "FeatureCollection",
+     "name": "Synthetic example plots",
+     "features": [
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "CI-01",
+        "supplier": "Cooperative Soubr\u00e9",
+        "commodity": "cocoa",
+        "country": "CIV",
+        "declared_ha": 3.5,
+        "example_outcome": "loss after 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -6.281409,
+           5.694295
+          ],
+          [
+           -6.280538,
+           5.694016
+          ],
+          [
+           -6.280398,
+           5.693212
+          ],
+          [
+           -6.281037,
+           5.692548
+          ],
+          [
+           -6.281818,
+           5.692646
+          ],
+          [
+           -6.282394,
+           5.693107
+          ],
+          [
+           -6.282163,
+           5.694056
+          ],
+          [
+           -6.281409,
+           5.694295
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "CI-02",
+        "supplier": "Cooperative Soubr\u00e9",
+        "commodity": "cocoa",
+        "country": "CIV",
+        "declared_ha": 2.0,
+        "example_outcome": "loss after 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -6.538459,
+           5.533374
+          ],
+          [
+           -6.537716,
+           5.533129
+          ],
+          [
+           -6.537646,
+           5.532461
+          ],
+          [
+           -6.537972,
+           5.53213
+          ],
+          [
+           -6.538807,
+           5.531969
+          ],
+          [
+           -6.539089,
+           5.532368
+          ],
+          [
+           -6.538803,
+           5.533059
+          ],
+          [
+           -6.538459,
+           5.533374
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "CI-03",
+        "supplier": "Cooperative Soubr\u00e9",
+        "commodity": "cocoa",
+        "country": "CIV",
+        "declared_ha": 6.0,
+        "example_outcome": "loss before 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -6.37887,
+           5.820722
+          ],
+          [
+           -6.378145,
+           5.820091
+          ],
+          [
+           -6.377891,
+           5.819298
+          ],
+          [
+           -6.378437,
+           5.818471
+          ],
+          [
+           -6.379616,
+           5.818458
+          ],
+          [
+           -6.380326,
+           5.819369
+          ],
+          [
+           -6.380073,
+           5.82049
+          ],
+          [
+           -6.37887,
+           5.820722
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "CI-04",
+        "supplier": "Cooperative Soubr\u00e9",
+        "commodity": "cocoa",
+        "country": "CIV",
+        "declared_ha": 4.0,
+        "example_outcome": "little tree cover"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -6.578549,
+           5.787928
+          ],
+          [
+           -6.577599,
+           5.787345
+          ],
+          [
+           -6.577634,
+           5.786494
+          ],
+          [
+           -6.578145,
+           5.785778
+          ],
+          [
+           -6.578967,
+           5.785793
+          ],
+          [
+           -6.579634,
+           5.786709
+          ],
+          [
+           -6.579399,
+           5.787254
+          ],
+          [
+           -6.578549,
+           5.787928
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "ID-01",
+        "supplier": "Riau Mill A",
+        "commodity": "oil palm",
+        "country": "IDN",
+        "declared_ha": 25.0,
+        "example_outcome": "loss after 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           101.565549,
+           0.606307
+          ],
+          [
+           101.568266,
+           0.604921
+          ],
+          [
+           101.568076,
+           0.603336
+          ],
+          [
+           101.567269,
+           0.601467
+          ],
+          [
+           101.564211,
+           0.601039
+          ],
+          [
+           101.563625,
+           0.603243
+          ],
+          [
+           101.56374,
+           0.605294
+          ],
+          [
+           101.565549,
+           0.606307
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "ID-02",
+        "supplier": "Riau Mill A",
+        "commodity": "oil palm",
+        "country": "IDN",
+        "declared_ha": 12.0,
+        "example_outcome": "loss after 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           101.203043,
+           0.502039
+          ],
+          [
+           101.204327,
+           0.50128
+          ],
+          [
+           101.204716,
+           0.499944
+          ],
+          [
+           101.203822,
+           0.498484
+          ],
+          [
+           101.202001,
+           0.498519
+          ],
+          [
+           101.201273,
+           0.4998
+          ],
+          [
+           101.201643,
+           0.501383
+          ],
+          [
+           101.203043,
+           0.502039
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "ID-03",
+        "supplier": "Riau Mill A",
+        "commodity": "oil palm",
+        "country": "IDN",
+        "declared_ha": 30.0,
+        "example_outcome": "loss before 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           101.271874,
+           0.46711
+          ],
+          [
+           101.273468,
+           0.466311
+          ],
+          [
+           101.273799,
+           0.464125
+          ],
+          [
+           101.272218,
+           0.461272
+          ],
+          [
+           101.269727,
+           0.461961
+          ],
+          [
+           101.268535,
+           0.463274
+          ],
+          [
+           101.269003,
+           0.465975
+          ],
+          [
+           101.271874,
+           0.46711
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "ID-04",
+        "supplier": "Riau Mill A",
+        "commodity": "oil palm",
+        "country": "IDN",
+        "declared_ha": 18.0,
+        "example_outcome": "little tree cover"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           101.440399,
+           0.507333
+          ],
+          [
+           101.442029,
+           0.506507
+          ],
+          [
+           101.442893,
+           0.504742
+          ],
+          [
+           101.441435,
+           0.503675
+          ],
+          [
+           101.439927,
+           0.503227
+          ],
+          [
+           101.438377,
+           0.504329
+          ],
+          [
+           101.438871,
+           0.506355
+          ],
+          [
+           101.440399,
+           0.507333
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "ID-05",
+        "supplier": "Riau Mill A",
+        "commodity": "oil palm",
+        "country": "IDN",
+        "declared_ha": 8.0,
+        "example_outcome": "intact tree cover"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           101.388657,
+           0.671938
+          ],
+          [
+           101.389723,
+           0.67173
+          ],
+          [
+           101.390273,
+           0.670413
+          ],
+          [
+           101.389268,
+           0.669389
+          ],
+          [
+           101.387916,
+           0.669262
+          ],
+          [
+           101.387257,
+           0.670408
+          ],
+          [
+           101.38755,
+           0.671595
+          ],
+          [
+           101.388657,
+           0.671938
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "PE-01",
+        "supplier": "Ucayali Cacao",
+        "commodity": "cocoa",
+        "country": "PER",
+        "declared_ha": 3.0,
+        "example_outcome": "loss after 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -74.56416,
+           -8.5049
+          ],
+          [
+           -74.563411,
+           -8.50523
+          ],
+          [
+           -74.563363,
+           -8.506047
+          ],
+          [
+           -74.563689,
+           -8.506383
+          ],
+          [
+           -74.564556,
+           -8.506483
+          ],
+          [
+           -74.565084,
+           -8.50595
+          ],
+          [
+           -74.564883,
+           -8.505195
+          ],
+          [
+           -74.56416,
+           -8.5049
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "PE-02",
+        "supplier": "Ucayali Cacao",
+        "commodity": "cocoa",
+        "country": "PER",
+        "declared_ha": 5.0,
+        "example_outcome": "loss before 2020"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -74.500782,
+           -8.286845
+          ],
+          [
+           -74.499795,
+           -8.28755
+          ],
+          [
+           -74.499846,
+           -8.28838
+          ],
+          [
+           -74.500546,
+           -8.289162
+          ],
+          [
+           -74.501241,
+           -8.28919
+          ],
+          [
+           -74.501958,
+           -8.288472
+          ],
+          [
+           -74.501823,
+           -8.287475
+          ],
+          [
+           -74.500782,
+           -8.286845
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "PE-03",
+        "supplier": "Ucayali Cacao",
+        "commodity": "cocoa",
+        "country": "PER",
+        "declared_ha": 2.5,
+        "example_outcome": "little tree cover"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -74.564794,
+           -8.411101
+          ],
+          [
+           -74.564154,
+           -8.411248
+          ],
+          [
+           -74.564001,
+           -8.412096
+          ],
+          [
+           -74.564458,
+           -8.412573
+          ],
+          [
+           -74.565041,
+           -8.412584
+          ],
+          [
+           -74.565606,
+           -8.412099
+          ],
+          [
+           -74.565508,
+           -8.411358
+          ],
+          [
+           -74.564794,
+           -8.411101
+          ]
+         ]
+        ]
+       }
+      },
+      {
+       "type": "Feature",
+       "properties": {
+        "plot_id": "PE-04",
+        "supplier": "Ucayali Cacao",
+        "commodity": "cocoa",
+        "country": "PER",
+        "declared_ha": 4.0,
+        "example_outcome": "intact tree cover"
+       },
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           -74.46843,
+           -8.252658
+          ],
+          [
+           -74.467739,
+           -8.252846
+          ],
+          [
+           -74.467309,
+           -8.253923
+          ],
+          [
+           -74.468019,
+           -8.254393
+          ],
+          [
+           -74.468834,
+           -8.254454
+          ],
+          [
+           -74.469379,
+           -8.253699
+          ],
+          [
+           -74.469334,
+           -8.253086
+          ],
+          [
+           -74.46843,
+           -8.252658
+          ]
+         ]
+        ]
+       }
+      }
+     ]
+    }
+  eudr.js: |
+    /**
+     * eudr.js — app code for the plot screen (a plugin the app lists by URL).
+     *
+     * 1. The notice. A first-visit dialog that must be acknowledged, shown again
+     *    whenever NOTICE_VERSION changes, and a one-line footer that stays.
+     * 2. Per-plot tokens. glen's uploaded-area subject gives the report the
+     *    area's cells ({{SHAPE}}) but not which plot each cell belongs to. This
+     *    plugin keeps the uploaded features and builds two tokens:
+     *      {{PLOTS}}      SQL with h0, h8, h10 and grp (the plot id), one plot per
+     *                     feature, filled with H3 resolution-10 cells by glen's
+     *                     own helper (app/shape-area.js);
+     *      {{PLOT_ATTRS}} SQL with plot, supplier, commodity and polygon_ha;
+     *      {{H0}}         a filter on the hive partition column, h0 IN (...),
+     *                     listing the resolution-0 cells of the plots' vertices.
+     *                     With literal values DuckDB opens only those partition
+     *                     files, instead of reading the footer of all 122.
+     *    A drawn area is one plot, "Drawn area", and its {{H0}} is TRUE.
+     * 3. The GLAM 1.0 factor table. The plugin fetches it from its Zenodo record
+     *    and gives it to the in-browser SQL engine as /upload/glam-cf-domain.csv,
+     *    converted from Latin-1 to UTF-8, so queries read it as {{GLAM_CF}}.
+     */
+
+    const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1';
+    const GEO_QUERY_WASM = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/geo-query-wasm@v0.8.0';
+    export const GLAM_CF_URL = 'https://zenodo.org/api/records/10114493/files/CF_domain.csv/content';
+    const GLAM_CF_NAME = 'glam-cf-domain.csv';
+    const NOTICE_VERSION = '2026-12-11';
+    const NOTICE_KEY = 'eudr-notice-accepted';
+
+    export const NOTICE_HTML = `
+    <p><strong>This is an academic research tool.</strong> It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard.</p>
+    <p>Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it.</p>
+    <p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon, protected area and Key Biodiversity Area data are licensed for non-commercial use.</p>
+    <p>The plots you upload stay in your browser. The queries run in your browser and read only public data.</p>`;
+
+    const FOOTER_TEXT = 'Academic research tool. Not a compliance certification or legal advice.';
+
+    const ID_COLUMNS = ['plot_id', 'plotid', 'plot', 'id', 'name', 'farm_id'];
+    const SUPPLIER_COLUMNS = ['supplier', 'cooperative', 'producer', 'owner'];
+    const COMMODITY_COLUMNS = ['commodity', 'crop', 'product'];
+
+    const sqlText = s => `'${String(s ?? '').replace(/'/g, "''")}'`;
+    const pick = (props, names) => {
+        const keys = Object.keys(props || {});
+        for (const n of names) {
+            const k = keys.find(x => x.toLowerCase() === n);
+            if (k && props[k] != null && String(props[k]).trim() !== '') return String(props[k]).trim();
+        }
+        return null;
+    };
+
+    function showNotice(doc, { force = false } = {}) {
+        if (!force) {
+            try { if (localStorage.getItem(NOTICE_KEY) === NOTICE_VERSION) return; } catch { /* private mode */ }
+        }
+        const wrap = doc.createElement('div');
+        wrap.className = 'eudr-notice';
+        wrap.setAttribute('role', 'dialog');
+        wrap.setAttribute('aria-modal', 'true');
+        wrap.setAttribute('aria-labelledby', 'eudr-notice-title');
+        wrap.innerHTML = `
+          <div class="eudr-notice-box">
+            <h2 id="eudr-notice-title">Notice</h2>
+            ${NOTICE_HTML}
+            <button type="button" class="eudr-notice-ok">I understand</button>
+          </div>`;
+        doc.body.appendChild(wrap);
+        const ok = wrap.querySelector('.eudr-notice-ok');
+        ok.addEventListener('click', () => {
+            try { localStorage.setItem(NOTICE_KEY, NOTICE_VERSION); } catch { /* private mode */ }
+            wrap.remove();
+        });
+        ok.focus();
+    }
+
+    function addFooter(doc) {
+        const bar = doc.createElement('div');
+        bar.className = 'eudr-footer';
+        bar.innerHTML = `${FOOTER_TEXT} <a href="#" class="eudr-footer-link">Read the notice</a>`;
+        bar.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); showNotice(doc, { force: true }); });
+        doc.body.appendChild(bar);
+    }
+
+    const CSS = `
+    .eudr-notice { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .eudr-notice-box { max-width: 560px; background: var(--glen-surface, #fff); color: var(--glen-text, #222);
+      border-radius: 8px; padding: 20px 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); font-size: 14px; line-height: 1.45; }
+    .eudr-notice-box h2 { margin: 0 0 8px; font-size: 18px; }
+    .eudr-notice-ok { margin-top: 8px; padding: 8px 16px; border: 0; border-radius: 4px;
+      background: var(--glen-primary, #2e6b3a); color: #fff; font-size: 14px; cursor: pointer; }
+    .eudr-footer { position: fixed; left: 8px; bottom: 6px; z-index: 900; max-width: calc(100vw - 16px);
+      background: rgba(255,255,255,0.92); color: #333; font-size: 12px; padding: 3px 8px; border-radius: 4px; }
+    .eudr-footer a { color: inherit; }
+    `;
+
+    /**
+     * Fetch the GLAM factor table once and give it to every SQL worker the page
+     * starts. The browser's DuckDB may read only the catalog's buckets, so the
+     * table reaches it as a file, as an upload does.
+     */
+    function giveGlamFactors(sqlWorker) {
+        let text = null;
+        const load = async () => {
+            if (text === null) {
+                const res = await fetch(GLAM_CF_URL);
+                if (!res.ok) throw new Error(`GLAM factors: HTTP ${res.status}`);
+                text = new TextDecoder('latin1').decode(await res.arrayBuffer());
+            }
+            return text;
+        };
+        const give = async (worker) => {
+            try {
+                const [{ addFile }, csv] = await Promise.all([import(`${GEO_QUERY_WASM}/src/files.js`), load()]);
+                await addFile(worker, new Blob([csv], { type: 'text/csv' }), GLAM_CF_NAME);
+            } catch (err) {
+                console.warn('[eudr] Could not give the GLAM factors to the SQL worker:', err?.message || err);
+            }
+        };
+        sqlWorker.onStart(give);
+        Promise.resolve(sqlWorker.get()).then(give);
+    }
+
+    export default {
+        name: 'eudr',
+
+        async setup(ctx) {
+            const doc = document;
+            const style = doc.createElement('style');
+            style.textContent = CSS;
+            doc.head.appendChild(style);
+            addFooter(doc);
+            showNotice(doc);
+
+            if (ctx.sqlWorker) giveGlamFactors(ctx.sqlWorker);
+
+            const [{ groupedAoi }, { areaHa }, h3] = await Promise.all([
+                import(`${GLEN}/app/shape-area.js`),
+                import(`${GLEN}/app/upload-reader.js`),
+                ctx.loadH3(),
+            ]);
+
+            // Resolution-0 cells of every vertex, as decimal ids for SQL. A plot
+            // is far smaller than a resolution-0 cell, so a plot that crosses
+            // into another one has a vertex in it.
+            const h0Filter = (feats) => {
+                const cells = new Set();
+                const visit = (c) => {
+                    if (typeof c[0] === 'number') cells.add(BigInt(`0x${h3.latLngToCell(c[1], c[0], 0)}`).toString());
+                    else c.forEach(visit);
+                };
+                feats.forEach(f => visit(f.geometry.coordinates));
+                return `h0 IN (${[...cells].join(', ')})`;
+            };
+
+            // The last uploaded file's plots, kept until another file is read.
+            let plots = null;
+            window.addEventListener('geojson-read', (e) => {
+                const rec = e.detail;
+                if (rec?.kind !== 'polygon' || !rec.geojson?.features) return;
+                const seen = new Map();
+                const feats = rec.geojson.features
+                    .filter(f => f?.geometry && (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon'))
+                    .map((f, i) => {
+                        let id = pick(f.properties, ID_COLUMNS) || `Plot ${i + 1}`;
+                        const n = (seen.get(id) || 0) + 1;
+                        seen.set(id, n);
+                        if (n > 1) id = `${id} (${n})`;
+                        return { ...f, properties: { ...f.properties, __plot: id } };
+                    });
+                if (!feats.length) { plots = null; return; }
+                const grouped = groupedAoi(feats, '__plot');
+                const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)})`);
+                plots = {
+                    name: rec.displayName || null,
+                    sql: grouped.sql,
+                    h0: h0Filter(feats),
+                    attrs: `SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha)`,
+                };
+            });
+
+            const isUpload = (subject) => plots && subject?.kind === 'plots' && String(subject?.id || '').startsWith('poly:') && subject?.name !== 'Drawn area';
+
+            ctx.reportToken('PLOTS', ({ subject }) => (isUpload(subject)
+                ? plots.sql
+                : "SELECT h0, h8, h10, 'Drawn area' AS grp FROM ({{SHAPE}})"));
+            ctx.reportToken('H0', ({ subject }) => (isUpload(subject) ? plots.h0 : 'TRUE'));
+            ctx.reportToken('PLOT_ATTRS', ({ subject }) => (isUpload(subject)
+                ? plots.attrs
+                : "SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha"));
+
+            ctx.addPrompt(`## Notice
+
+    This is an academic research tool, not a compliance certification. Never say that a product, plot, supplier or company is "compliant", "deforestation-free" or "EUDR-ready". Say what the maps show, for example "no tree cover loss after 2020 was detected in the maps used, at about 74 ha resolution". When you report a result, name the datasets and the assumptions it depends on.`);
+        },
+    };
+  geo-query-worker.js: |
+    // The geo-query-wasm worker: SQL runs in the visitor's browser, so uploaded plots never leave it.
+    import 'https://cdn.jsdelivr.net/gh/SchmidtDSE/geo-query-wasm@v0.8.0/src/worker.js';
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Open plot screen for deforestation and nature footprints</title>
+    </head>
+    <body>
+        <div id="map"></div>
+        <script type="module" src="https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/main.js"></script>
+    </body>
+    </html>
+  layers-input.json: |-
+    {
+      "catalog": "https://s3-west.nrp-nautilus.io/public-data/stac/catalog.json",
+      "titiler_url": "https://titiler.nrp-nautilus.io",
+      "view": {
+        "center": [
+          20,
+          0
+        ],
+        "zoom": 2
+      },
+      "default_basemap": "satellite",
+      "auto_approve": true,
+      "sidebar": {
+        "default_width": 560,
+        "title": "Plot screen",
+        "open": "report"
+      },
+      "tabs": {
+        "report": "Screen"
+      },
+      "header": {
+        "enabled": true,
+        "mode": "solid",
+        "title": "Open plot screen for deforestation and nature footprints",
+        "nav": [
+          {
+            "label": "Notice",
+            "href": "notice.html",
+            "icon": "info"
+          },
+          {
+            "label": "Methods",
+            "href": "https://github.com/boettiger-lab/eudr/blob/main/plan.md",
+            "icon": "info"
+          },
+          {
+            "label": "Data",
+            "href": "#data",
+            "icon": "database",
+            "external": false
+          },
+          {
+            "label": "Example plots",
+            "href": "data/example-plots.geojson",
+            "icon": "download"
+          }
+        ]
+      },
+      "llm": {
+        "user_provided": true,
+        "default_endpoint": "https://openrouter.ai/api/v1"
+      },
+      "welcome": {
+        "message": "Upload a GeoJSON file of plot polygons in the Screen tab, or try the example plots. Ask me what the results mean, or to change an assumption.",
+        "examples": [
+          "Which plots need a closer look, and why?",
+          "What would change if the tree cover threshold were 30%?",
+          "Explain how the GLAM footprint of plot ID-01 was computed."
+        ]
+      },
+      "export": true,
+      "report": {
+        "title": "Plot screen for {subject}",
+        "byline": "Boettiger Lab, UC Berkeley. Academic research tool, not a compliance certification or legal advice.",
+        "citation": "Boettiger Lab. {app}: {title}. Report generated {date}. {url}"
+      },
+      "tokens": {
+        "CUTOFF": "2020",
+        "SCREEN": {
+          "file": "sql/eudr_plots.sql"
+        },
+        "CONTEXT": {
+          "file": "sql/context_plots.sql"
+        },
+        "CARBON": {
+          "file": "sql/carbon_plots.sql"
+        },
+        "FOOTPRINT": {
+          "file": "sql/footprint_plots.sql"
+        },
+        "GLAM_CF": "read_csv('/upload/glam-cf-domain.csv', header = true, nullstr = 'NA')"
+      },
+      "subject": {
+        "label": "Plots",
+        "plural": "Plots",
+        "kinds": [
+          {
+            "id": "plots",
+            "label": "Your plots",
+            "singular": "Plots",
+            "pick": [
+              "upload",
+              "draw"
+            ]
+          }
+        ],
+        "hint": "Upload a GeoJSON file of plot polygons. Columns named plot_id, supplier and commodity are used when present. The file stays in your browser."
+      },
+      "plugins": [
+        {
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/mcp.js",
+          "options": {
+            "servers": [
+              {
+                "worker": "geo-query-worker.js",
+                "include": [
+                  "query",
+                  "register_hex_tiles",
+                  "get_hex_tile_status"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/uploads.js",
+          "options": {
+            "max_features": 5000
+          }
+        },
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/charts.js",
+        {
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/controls.js",
+          "options": {
+            "controls": [
+              {
+                "id": "tc",
+                "label": "Tree cover threshold",
+                "token": "TC_MIN",
+                "control": "segmented",
+                "default": "10",
+                "options": [
+                  {
+                    "value": "10",
+                    "label": "10%"
+                  },
+                  {
+                    "value": "30",
+                    "label": "30%"
+                  },
+                  {
+                    "value": "50",
+                    "label": "50%"
+                  }
+                ]
+              },
+              {
+                "id": "loss",
+                "label": "Loss that flags a plot",
+                "token": "LOSS_MIN",
+                "control": "segmented",
+                "default": "0.01",
+                "options": [
+                  {
+                    "value": "0.0001",
+                    "label": "Any",
+                    "tokens": {
+                      "LOSS_LABEL": "Any loss"
+                    }
+                  },
+                  {
+                    "value": "0.01",
+                    "label": "1% of cells",
+                    "tokens": {
+                      "LOSS_LABEL": "1% of plot cells"
+                    }
+                  },
+                  {
+                    "value": "0.05",
+                    "label": "5% of cells",
+                    "tokens": {
+                      "LOSS_LABEL": "5% of plot cells"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "class",
+                "label": "Land use class for GLAM",
+                "token": "CLASS",
+                "control": "select",
+                "default": "auto",
+                "options": [
+                  {
+                    "value": "auto",
+                    "label": "By commodity",
+                    "tokens": {
+                      "CLASS_LABEL": "By commodity: cocoa and coffee plantation light, oil palm and rubber plantation intense, soy cropland intense, cattle pasture intense, wood managed forest light, other cropland light"
+                    }
+                  },
+                  {
+                    "value": "Plantation_Minimal",
+                    "label": "Plantation minimal",
+                    "tokens": {
+                      "CLASS_LABEL": "Plantation Minimal"
+                    }
+                  },
+                  {
+                    "value": "Plantation_Light",
+                    "label": "Plantation light",
+                    "tokens": {
+                      "CLASS_LABEL": "Plantation Light"
+                    }
+                  },
+                  {
+                    "value": "Plantation_Intense",
+                    "label": "Plantation intense",
+                    "tokens": {
+                      "CLASS_LABEL": "Plantation Intense"
+                    }
+                  },
+                  {
+                    "value": "Cropland_Minimal",
+                    "label": "Cropland minimal",
+                    "tokens": {
+                      "CLASS_LABEL": "Cropland Minimal"
+                    }
+                  },
+                  {
+                    "value": "Cropland_Light",
+                    "label": "Cropland light",
+                    "tokens": {
+                      "CLASS_LABEL": "Cropland Light"
+                    }
+                  },
+                  {
+                    "value": "Cropland_Intense",
+                    "label": "Cropland intense",
+                    "tokens": {
+                      "CLASS_LABEL": "Cropland Intense"
+                    }
+                  },
+                  {
+                    "value": "Pasture_Minimal",
+                    "label": "Pasture minimal",
+                    "tokens": {
+                      "CLASS_LABEL": "Pasture Minimal"
+                    }
+                  },
+                  {
+                    "value": "Pasture_Light",
+                    "label": "Pasture light",
+                    "tokens": {
+                      "CLASS_LABEL": "Pasture Light"
+                    }
+                  },
+                  {
+                    "value": "Pasture_Intense",
+                    "label": "Pasture intense",
+                    "tokens": {
+                      "CLASS_LABEL": "Pasture Intense"
+                    }
+                  },
+                  {
+                    "value": "Managed_forest_Minimal",
+                    "label": "Managed forest minimal",
+                    "tokens": {
+                      "CLASS_LABEL": "Managed forest Minimal"
+                    }
+                  },
+                  {
+                    "value": "Managed_forest_Light",
+                    "label": "Managed forest light",
+                    "tokens": {
+                      "CLASS_LABEL": "Managed forest Light"
+                    }
+                  },
+                  {
+                    "value": "Managed_forest_Intense",
+                    "label": "Managed forest intense",
+                    "tokens": {
+                      "CLASS_LABEL": "Managed forest Intense"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "msa",
+                "label": "Species group for MSA",
+                "token": "MSA_GROUP",
+                "control": "segmented",
+                "default": "overall",
+                "options": [
+                  {
+                    "value": "overall",
+                    "label": "All",
+                    "tokens": {
+                      "MSA_LABEL": "Plants and warm-blooded vertebrates"
+                    }
+                  },
+                  {
+                    "value": "plants",
+                    "label": "Plants",
+                    "tokens": {
+                      "MSA_LABEL": "Plants"
+                    }
+                  },
+                  {
+                    "value": "wbvert",
+                    "label": "Vertebrates",
+                    "tokens": {
+                      "MSA_LABEL": "Warm-blooded vertebrates"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "carbon",
+                "label": "Carbon pool",
+                "token": "CARBON_LAYER",
+                "control": "segmented",
+                "default": "vulnerable-carbon-2018",
+                "options": [
+                  {
+                    "value": "vulnerable-carbon-2018",
+                    "label": "Vulnerable",
+                    "tokens": {
+                      "CARBON_LABEL": "Vulnerable carbon in 2018"
+                    }
+                  },
+                  {
+                    "value": "irrecoverable-carbon-2018",
+                    "label": "Irrecoverable",
+                    "tokens": {
+                      "CARBON_LABEL": "Irrecoverable carbon in 2018"
+                    }
+                  },
+                  {
+                    "value": "manageable-carbon-2018",
+                    "label": "Manageable",
+                    "tokens": {
+                      "CARBON_LABEL": "Manageable carbon in 2018"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/downloads.js",
+        "eudr.js"
+      ],
+      "sections": [
+        {
+          "id": "about",
+          "label": "About",
+          "in_menu": false,
+          "cards": [
+            {
+              "type": "text",
+              "html": "<p>Upload a GeoJSON file of plot polygons, or download the <a href=\"data/example-plots.geojson\" download>example plots</a> and upload them. Each section below runs on your plots in your browser, and shows its SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
+            }
+          ]
+        },
+        {
+          "id": "assumptions",
+          "label": "Assumptions",
+          "color": "#555555",
+          "blurb": "Every choice the results depend on. Change them in Settings above.",
+          "queries": {
+            "assumptions": {
+              "file": "sql/assumptions.sql"
+            }
+          },
+          "cards": [
+            {
+              "type": "table",
+              "query": "assumptions",
+              "columns": [
+                {
+                  "field": "assumption",
+                  "label": "Assumption"
+                },
+                {
+                  "field": "value",
+                  "label": "Value"
+                },
+                {
+                  "field": "basis",
+                  "label": "Basis"
+                }
+              ]
+            }
+          ],
+          "method": "This table echoes the current settings. It runs no query against data."
+        },
+        {
+          "id": "eudr",
+          "label": "Tree cover loss after 2020",
+          "color": "#b3261e",
+          "blurb": "Whether each plot had tree cover in 2020, and whether tree cover was lost after 31 December 2020.",
+          "queries": {
+            "plots": {
+              "file": "sql/eudr_table.sql"
+            },
+            "years": {
+              "file": "sql/loss_by_year.sql"
+            }
+          },
+          "cards": [
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "plots",
+              "label": "Plots",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "plots_loss",
+              "label": "Plots with loss after 2020",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "plots_clear",
+              "label": "Plots with no loss detected",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "loss_ha",
+              "label": "Estimated loss after 2020",
+              "format": "ha"
+            },
+            {
+              "type": "table",
+              "query": "plots",
+              "columns": [
+                {
+                  "field": "plot",
+                  "label": "Plot"
+                },
+                {
+                  "field": "status",
+                  "label": "Status"
+                },
+                {
+                  "field": "polygon_ha",
+                  "label": "Area (ha)",
+                  "format": "num1"
+                },
+                {
+                  "field": "tree_cover_2020_pct",
+                  "label": "Tree cover 2020 (%)",
+                  "format": "int"
+                },
+                {
+                  "field": "loss_after_cutoff_ha",
+                  "label": "Loss after 2020 (ha)",
+                  "format": "num1"
+                },
+                {
+                  "field": "last_year",
+                  "label": "Last loss year"
+                },
+                {
+                  "field": "supplier",
+                  "label": "Supplier"
+                }
+              ]
+            },
+            {
+              "type": "bar",
+              "query": "years",
+              "title": "Tree cover loss on the plots by year",
+              "category": "year",
+              "stacked": true,
+              "format": "num1",
+              "series": [
+                {
+                  "field": "before",
+                  "label": "Up to 2020",
+                  "color": "#9e9e9e"
+                },
+                {
+                  "field": "after",
+                  "label": "After 2020",
+                  "color": "#b3261e"
+                }
+              ]
+            }
+          ],
+          "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog."
+        },
+        {
+          "id": "context",
+          "label": "Protected and community lands",
+          "color": "#6a1b9a",
+          "blurb": "Plots that overlap protected areas, Key Biodiversity Areas, or Indigenous and community lands.",
+          "queries": {
+            "plots": {
+              "file": "sql/context_table.sql"
+            }
+          },
+          "cards": [
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "plots_pa",
+              "label": "Plots in protected areas",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "plots_kba",
+              "label": "Plots in Key Biodiversity Areas",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "plots_lm",
+              "label": "Plots on Indigenous or community lands",
+              "format": "int"
+            },
+            {
+              "type": "table",
+              "query": "plots",
+              "columns": [
+                {
+                  "field": "plot",
+                  "label": "Plot"
+                },
+                {
+                  "field": "protected_area",
+                  "label": "Protected area"
+                },
+                {
+                  "field": "kba",
+                  "label": "Key Biodiversity Area"
+                },
+                {
+                  "field": "community_land",
+                  "label": "Indigenous or community land"
+                }
+              ]
+            }
+          ],
+          "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0."
+        },
+        {
+          "id": "carbon",
+          "label": "Carbon",
+          "color": "#795548",
+          "blurb": "Carbon stored on the plots, and on the land estimated lost after 2020.",
+          "queries": {
+            "plots": {
+              "file": "sql/carbon_table.sql"
+            }
+          },
+          "cards": [
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_carbon_t",
+              "label": "Tonnes of carbon on the plots",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_carbon_on_loss_t",
+              "label": "Tonnes of carbon on land lost after 2020",
+              "format": "int"
+            },
+            {
+              "type": "table",
+              "query": "plots",
+              "columns": [
+                {
+                  "field": "plot",
+                  "label": "Plot"
+                },
+                {
+                  "field": "carbon_t_per_ha",
+                  "label": "t C per ha",
+                  "format": "int"
+                },
+                {
+                  "field": "carbon_t",
+                  "label": "t C on plot",
+                  "format": "int"
+                },
+                {
+                  "field": "carbon_on_loss_t",
+                  "label": "t C on loss after 2020",
+                  "format": "int"
+                }
+              ]
+            }
+          ],
+          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. It is a stock at risk, not an emissions estimate. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero."
+        },
+        {
+          "id": "footprint",
+          "label": "Biodiversity footprint",
+          "color": "#2e7d32",
+          "blurb": "Two standard footprints of one year of occupying the plots: GLOBIO mean species abundance and the UNEP GLAM 1.0 land use factors.",
+          "queries": {
+            "plots": {
+              "file": "sql/footprint_table.sql"
+            }
+          },
+          "cards": [
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_msa_loss_ha",
+              "label": "MSA loss in hectares of intact land",
+              "format": "num1"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_glam_regional_updf",
+              "label": "GLAM regional footprint in µPDF·yr",
+              "format": "num1"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_glam_global_npdf",
+              "label": "GLAM global footprint in nPDF·yr",
+              "format": "num1"
+            },
+            {
+              "type": "table",
+              "query": "plots",
+              "columns": [
+                {
+                  "field": "plot",
+                  "label": "Plot"
+                },
+                {
+                  "field": "class",
+                  "label": "GLAM class"
+                },
+                {
+                  "field": "ecoregion",
+                  "label": "Ecoregion"
+                },
+                {
+                  "field": "msa",
+                  "label": "MSA"
+                },
+                {
+                  "field": "msa_loss_ha",
+                  "label": "MSA loss (ha)",
+                  "format": "num1"
+                },
+                {
+                  "field": "glam_regional_updf",
+                  "label": "GLAM regional (µPDF·yr)"
+                },
+                {
+                  "field": "glam_global_npdf",
+                  "label": "GLAM global (nPDF·yr)"
+                },
+                {
+                  "field": "glam_factor",
+                  "label": "GLAM factor"
+                }
+              ]
+            }
+          ],
+          "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Your browser fetches the factor table, CF_domain.csv, from Zenodo when the page opens. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. Both footprints count only losses against an undisturbed reference, and neither observes species on the plot."
+        }
+      ],
+      "collections": [
+        {
+          "collection_id": "tree-cover-loss",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-forest-change/tree-cover-loss/stac-collection.json",
+          "group": "Forest change",
+          "assets": [
+            {
+              "id": "loss-year-cog",
+              "display_name": "Tree cover loss year",
+              "visible": true,
+              "colormap": "plasma",
+              "rescale": "1,25",
+              "legend_label": "Year of tree cover loss, 1 = 2001 to 25 = 2025"
+            },
+            {
+              "id": "tree-cover-2000-cog",
+              "display_name": "Tree cover in 2000",
+              "visible": false,
+              "colormap": "greens",
+              "rescale": "0,100",
+              "legend_label": "Canopy cover in 2000 (%)"
+            }
+          ]
+        },
+        {
+          "collection_id": "globio-msa-2015-overall",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-overall/stac-collection.json",
+          "group": "Biodiversity and carbon",
+          "assets": [
+            {
+              "id": "globio-msa-2015-overall-cog",
+              "display_name": "Mean species abundance 2015",
+              "visible": false,
+              "colormap": "viridis",
+              "rescale": "0,1",
+              "legend_label": "Mean species abundance"
+            }
+          ]
+        },
+        {
+          "collection_id": "irrecoverable-carbon",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-carbon/stac-collection.json",
+          "group": "Biodiversity and carbon",
+          "assets": [
+            {
+              "id": "v2-vulnerable-2018-cog",
+              "display_name": "Vulnerable carbon 2018",
+              "visible": false,
+              "colormap": "ylorbr",
+              "rescale": "0,300",
+              "legend_label": "Vulnerable carbon (Mg C per ha)"
+            }
+          ]
+        },
+        {
+          "collection_id": "wwf-ecoregions-2017",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-ecoregion/wwf-ecoregions-2017/stac-collection.json",
+          "group": "Boundaries",
+          "assets": [
+            {
+              "id": "ecoregion-pmtiles",
+              "display_name": "Ecoregions",
+              "visible": false,
+              "default_style": {
+                "fill-color": "#000000",
+                "fill-opacity": 0
+              },
+              "outline_style": {
+                "line-color": "#555555",
+                "line-width": 0.6
+              },
+              "tooltip_fields": [
+                "ECO_NAME",
+                "BIOME_NAME"
+              ]
+            }
+          ]
+        },
+        {
+          "collection_id": "wdpa",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa/stac-collection.json",
+          "group": "Boundaries",
+          "assets": [
+            {
+              "id": "wdpa-pmtiles",
+              "display_name": "Protected areas",
+              "visible": false,
+              "default_style": {
+                "fill-color": "#2E7D32",
+                "fill-opacity": 0.25
+              },
+              "outline_style": {
+                "line-color": "#1B5E20",
+                "line-width": 0.6
+              },
+              "tooltip_fields": [
+                "NAME",
+                "DESIG_ENG",
+                "IUCN_CAT"
+              ]
+            }
+          ]
+        },
+        {
+          "collection_id": "kba-2026-03-sites",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-kba/kba-2026-03/sites/stac-collection.json",
+          "group": "Boundaries",
+          "assets": [
+            {
+              "id": "sites-pmtiles",
+              "display_name": "Key Biodiversity Areas",
+              "visible": false,
+              "default_style": {
+                "fill-color": "#6A1B9A",
+                "fill-opacity": 0.2
+              },
+              "outline_style": {
+                "line-color": "#4A148C",
+                "line-width": 0.6
+              },
+              "tooltip_fields": [
+                "IntName",
+                "Country"
+              ]
+            }
+          ]
+        },
+        {
+          "collection_id": "landmark-iplc-poly",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/landmark/iplc-poly-stac.json",
+          "group": "Boundaries",
+          "assets": [
+            {
+              "id": "iplc-poly-pmtiles",
+              "display_name": "Indigenous and community lands",
+              "visible": false,
+              "default_style": {
+                "fill-color": "#BF360C",
+                "fill-opacity": 0.2
+              },
+              "outline_style": {
+                "line-color": "#BF360C",
+                "line-width": 0.6
+              },
+              "tooltip_fields": [
+                "name",
+                "country",
+                "category"
+              ]
+            }
+          ]
+        },
+        {
+          "collection_id": "overture-divisions-countries-2026-02-18",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/countries/stac-collection.json",
+          "group": "Boundaries",
+          "assets": [
+            {
+              "id": "countries-pmtiles",
+              "display_name": "Countries",
+              "visible": false,
+              "default_style": {
+                "fill-color": "#000000",
+                "fill-opacity": 0
+              },
+              "outline_style": {
+                "line-color": "#333333",
+                "line-width": 0.8
+              },
+              "tooltip_fields": [
+                "name_en"
+              ]
+            }
+          ]
+        }
+      ],
+      "max_queries_in_flight": 6
+    }
+  notice.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice</title>
+    <style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.5;color:#222}</style>
+    </head>
+    <body>
+    <h1>Notice</h1>
+
+    <p><strong>This is an academic research tool.</strong> It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard.</p>
+    <p>Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it.</p>
+    <p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon, protected area and Key Biodiversity Area data are licensed for non-commercial use.</p>
+    <p>The plots you upload stay in your browser. The queries run in your browser and read only public data.</p>
+    <h2>Licences</h2>
+    <ul>
+    <li>Hansen Global Forest Change v1.13: CC BY 4.0.</li>
+    <li>GLOBIO 4 mean species abundance: CC BY 4.0.</li>
+    <li>GLAM 1.0 land use factors (Zenodo 10114493): CC BY 4.0.</li>
+    <li>Conservation International carbon v2: CC BY-NC 4.0, non-commercial use only.</li>
+    <li>World Database on Protected Areas: UNEP-WCMC terms, non-commercial use without a licence.</li>
+    <li>Key Biodiversity Areas: KBA Partnership terms, non-commercial use without a licence; licensed through IBAT.</li>
+    <li>LandMark Indigenous and community lands: CC BY-SA 4.0.</li>
+    </ul>
+    <p>The code is open source at <a href="https://github.com/boettiger-lab/eudr">github.com/boettiger-lab/eudr</a> [private while in development], so anyone can rerun these calculations, or run them on data they hold under their own licence.</p>
+    <p><a href="./">Back to the app</a></p>
+    </body>
+    </html>
+  sql--assumptions.sql: |
+    -- Every choice the results depend on, with its current value and its basis.
+    -- The values come from the app's settings, so this table changes with them.
+    SELECT * FROM (VALUES
+      ('Cutoff date', '31 December {{CUTOFF}}', 'Set by the EU Deforestation Regulation (Article 2). Not adjustable.'),
+      ('Forest in {{CUTOFF}}', 'Hansen tree cover in 2000 less loss 2001–{{CUTOFF}}', 'A stand-in. The EU reference map, JRC Global Forest Cover 2020, is not yet in the catalog (geo-workflows#1152).'),
+      ('Tree cover threshold', '{{TC_MIN}}% mean canopy cover', 'Plots below it are reported as having little tree cover in {{CUTOFF}}. The FAO forest definition the regulation uses is 10% canopy cover on more than 0.5 ha.'),
+      ('Loss threshold', '{{LOSS_LABEL}}', 'Loss after the cutoff at or above this share of the plot cells flags the plot.'),
+      ('Loss record', 'Hansen Global Forest Change v1.13, loss years 2021–2025', 'Annual. Alerts for recent months (RADD) are not yet in the catalog (geo-workflows#1154).'),
+      ('Spatial resolution', 'H3 resolution 8, about 74 ha', 'Plots take the values of the cells they fall in, so a small plot reports loss in its surroundings. Finer cells are requested.'),
+      ('Land use class for GLAM', '{{CLASS_LABEL}}', 'Sets the GLAM occupation factor. The class changes the footprint by up to five times in our tests.'),
+      ('Species group for MSA', '{{MSA_LABEL}}', 'GLOBIO 4 mean species abundance in 2015.'),
+      ('Carbon layer', '{{CARBON_LABEL}}', 'Conservation International carbon density 2018, licensed for non-commercial use only.')
+    ) t(assumption, value, basis)
+  sql--carbon_plots.sql: |
+    -- Carbon stock on each plot, and on the land the screen estimates was lost
+    -- after the cutoff. The carbon layer holds tonnes of carbon per resolution-9
+    -- cell, and some resolution-9 cells hold no source pixel, so density is the
+    -- carbon summed over each resolution-8 cell (about 74 ha) divided by its area.
+    -- A plot takes the mean density of its cells, weighted by its share in each.
+    WITH p AS MATERIALIZED ({{PLOTS}}),
+    p8 AS (SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL),
+    c AS (
+      SELECT h0, h8, sum(carbon) / (h3_cell_area(h8, 'km^2') * 100) AS t_per_ha
+      FROM read_parquet('s3://public-carbon/{{CARBON_LAYER}}/hex/h0=*/data_0.parquet', hive_partitioning = true)
+      SEMI JOIN p8 USING (h0, h8)
+      WHERE {{H0}} AND carbon IS NOT NULL AND NOT isnan(carbon)
+      GROUP BY h0, h8
+    ),
+    d AS (
+      SELECT p8.plot, sum(p8.n * coalesce(c.t_per_ha, 0)) / sum(p8.n) AS t_per_ha
+      FROM p8 LEFT JOIN c USING (h0, h8)
+      GROUP BY p8.plot
+    ),
+    s AS (SELECT plot, polygon_ha, loss_after_cutoff_ha, status FROM ({{SCREEN}}))
+    SELECT s.plot,
+           round(d.t_per_ha, 0) AS carbon_t_per_ha,
+           round(d.t_per_ha * s.polygon_ha, 0) AS carbon_t,
+           round(d.t_per_ha * s.loss_after_cutoff_ha, 0) AS carbon_on_loss_t,
+           s.status
+    FROM s JOIN d USING (plot)
+    ORDER BY carbon_on_loss_t DESC, s.plot
+  sql--carbon_table.sql: |
+    SELECT *,
+           sum(carbon_t) OVER () AS total_carbon_t,
+           sum(carbon_on_loss_t) OVER () AS total_carbon_on_loss_t
+    FROM ({{CARBON}})
+    ORDER BY carbon_on_loss_t DESC, plot
+  sql--context_plots.sql: |
+    -- Plots that overlap protected areas (WDPA, resolution 9), Key Biodiversity
+    -- Areas (resolution 8) or Indigenous and community lands (LandMark,
+    -- resolution 10). A plot overlaps a layer when any of its resolution-10
+    -- cells falls in a cell of that layer. The hex files are matched on cell and
+    -- feature ids only, and the names are then read from each dataset's
+    -- attribute file by feature id, which reads far less data.
+    WITH p AS MATERIALIZED ({{PLOTS}}),
+    p9 AS (SELECT DISTINCT grp AS plot, h0, h3_cell_to_parent(h10, 9) AS h9 FROM p),
+    p8 AS (SELECT DISTINCT grp AS plot, h0, h8 FROM p),
+    p10 AS (SELECT DISTINCT grp AS plot, h0, h10 FROM p),
+    pa_ids AS MATERIALIZED (
+      SELECT DISTINCT p9.plot, d._cng_fid
+      FROM p9 JOIN (
+        SELECT h0, h9, _cng_fid
+        FROM read_parquet('s3://public-wdpa/wdpa/hex/h0=*/data_0.parquet', hive_partitioning = true)
+        SEMI JOIN p9 USING (h0, h9)
+        WHERE {{H0}} AND cover_frac > 0
+      ) d USING (h0, h9)
+    ),
+    kba_ids AS MATERIALIZED (
+      SELECT DISTINCT p8.plot, k._cng_fid
+      FROM p8 JOIN (
+        SELECT h0, h8, _cng_fid
+        FROM read_parquet('s3://public-kba/kba-2026-03/sites/hex/h0=*/data_0.parquet', hive_partitioning = true)
+        SEMI JOIN p8 USING (h0, h8)
+        WHERE {{H0}}
+      ) k USING (h0, h8)
+    ),
+    lm_ids AS MATERIALIZED (
+      SELECT DISTINCT p10.plot, l._cng_fid
+      FROM p10 JOIN (
+        SELECT h0, h10, _cng_fid
+        FROM read_parquet('s3://public-indigenous/landmark/iplc-poly/hex/h0=*/data_0.parquet', hive_partitioning = true)
+        SEMI JOIN p10 USING (h0, h10)
+        WHERE {{H0}}
+      ) l USING (h0, h10)
+    ),
+    pa AS (
+      SELECT i.plot, string_agg(DISTINCT w.NAME || ' (' || w.DESIG_ENG || ')', '; ') AS protected_area
+      FROM pa_ids i JOIN (
+        SELECT _cng_fid, NAME, DESIG_ENG FROM read_parquet('s3://public-wdpa/wdpa.parquet')
+        WHERE _cng_fid IN (SELECT _cng_fid FROM pa_ids)
+      ) w USING (_cng_fid)
+      GROUP BY i.plot
+    ),
+    kba AS (
+      SELECT i.plot, string_agg(DISTINCT k.IntName, '; ') AS kba
+      FROM kba_ids i JOIN (
+        SELECT _cng_fid, IntName FROM read_parquet('s3://public-kba/kba-2026-03/sites.parquet')
+        WHERE _cng_fid IN (SELECT _cng_fid FROM kba_ids)
+      ) k USING (_cng_fid)
+      GROUP BY i.plot
+    ),
+    lm AS (
+      SELECT i.plot, string_agg(DISTINCT coalesce(l.name, l.category), '; ') AS community_land
+      FROM lm_ids i JOIN (
+        SELECT _cng_fid, name, category FROM read_parquet('s3://public-indigenous/landmark/iplc-poly.parquet')
+        WHERE _cng_fid IN (SELECT _cng_fid FROM lm_ids)
+      ) l USING (_cng_fid)
+      GROUP BY i.plot
+    ),
+    plots AS (SELECT DISTINCT plot FROM p8)
+    SELECT plots.plot,
+           coalesce(pa.protected_area, '') AS protected_area,
+           coalesce(kba.kba, '') AS kba,
+           coalesce(lm.community_land, '') AS community_land,
+           (pa.plot IS NOT NULL)::INT + (kba.plot IS NOT NULL)::INT + (lm.plot IS NOT NULL)::INT AS flags
+    FROM plots LEFT JOIN pa USING (plot) LEFT JOIN kba USING (plot) LEFT JOIN lm USING (plot)
+  sql--context_table.sql: |
+    SELECT *,
+           count(*) FILTER (WHERE protected_area <> '') OVER () AS plots_pa,
+           count(*) FILTER (WHERE kba <> '') OVER () AS plots_kba,
+           count(*) FILTER (WHERE community_land <> '') OVER () AS plots_lm
+    FROM ({{CONTEXT}})
+    ORDER BY flags DESC, plot
+  sql--eudr_plots.sql: |
+    -- EUDR screen, one row per plot. Hansen tree cover 2000 and annual loss are
+    -- read at H3 resolution 8 (about 74 ha), so a plot gets the values of the
+    -- cells it falls in, weighted by the share of the plot in each cell. Loss is
+    -- the share of those cells lost, and the hectares lost on the plot assume the
+    -- loss is spread evenly over each cell.
+    WITH p AS MATERIALIZED ({{PLOTS}}),
+    w AS (
+      SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL
+    ),
+    wt AS (
+      SELECT *, n / sum(n) OVER (PARTITION BY plot) AS wt FROM w
+    ),
+    tc AS (
+      SELECT t.h0, t.h8, t.tree_cover_2000 AS tc
+      FROM read_parquet('s3://public-forest-change/tree-cover-loss/tree-cover-2000/hex/h0=*/data_0.parquet', hive_partitioning = true) t
+      SEMI JOIN w USING (h0, h8)
+      WHERE {{H0}}
+    ),
+    ls AS (
+      SELECT l.h0, l.h8,
+             sum(l.frac) FILTER (WHERE l.loss_year <= {{CUTOFF}} - 2000) AS pre,
+             sum(l.frac) FILTER (WHERE l.loss_year > {{CUTOFF}} - 2000) AS post,
+             max(l.loss_year) FILTER (WHERE l.loss_year > {{CUTOFF}} - 2000) AS last_year
+      FROM read_parquet('s3://public-forest-change/tree-cover-loss/loss-year/hex/h0=*/data_0.parquet', hive_partitioning = true) l
+      SEMI JOIN w USING (h0, h8)
+      WHERE {{H0}} AND l.loss_year BETWEEN 1 AND 25
+      GROUP BY ALL
+    ),
+    s AS (
+      SELECT wt.plot,
+             sum(wt.wt * coalesce(tc.tc, 0)) AS tc2000,
+             sum(wt.wt * coalesce(ls.pre, 0)) AS pre,
+             sum(wt.wt * coalesce(ls.post, 0)) AS post,
+             max(ls.last_year) + 2000 AS last_year
+      FROM wt LEFT JOIN tc USING (h0, h8) LEFT JOIN ls USING (h0, h8)
+      GROUP BY wt.plot
+    ),
+    a AS ({{PLOT_ATTRS}})
+    SELECT s.plot,
+           a.supplier,
+           a.commodity,
+           round(a.polygon_ha, 1) AS polygon_ha,
+           round(s.tc2000, 0) AS tree_cover_2000_pct,
+           round(s.tc2000 * greatest(1 - s.pre, 0), 0) AS tree_cover_2020_pct,
+           round(s.post, 3) AS loss_after_cutoff_share,
+           round(s.post * a.polygon_ha, 1) AS loss_after_cutoff_ha,
+           CAST(s.last_year AS VARCHAR) AS last_year,
+           CASE
+             WHEN s.post >= {{LOSS_MIN}} THEN 'Tree cover loss after {{CUTOFF}}'
+             WHEN s.tc2000 * greatest(1 - s.pre, 0) < {{TC_MIN}} THEN 'Little tree cover in {{CUTOFF}}'
+             ELSE 'No loss after {{CUTOFF}} detected'
+           END AS status
+    FROM s LEFT JOIN a USING (plot)
+    ORDER BY CASE WHEN s.post >= {{LOSS_MIN}} THEN 0 ELSE 1 END, s.post DESC, s.plot
+  sql--eudr_table.sql: |
+    -- The screen's rows, with the totals over all plots on every row for the
+    -- number cards, so the section runs the screen once.
+    SELECT *,
+           count(*) OVER () AS plots,
+           count(*) FILTER (WHERE status LIKE 'Tree cover loss%') OVER () AS plots_loss,
+           count(*) FILTER (WHERE status LIKE 'No loss%') OVER () AS plots_clear,
+           count(*) FILTER (WHERE status LIKE 'Little tree cover%') OVER () AS plots_open,
+           sum(loss_after_cutoff_ha) OVER () AS loss_ha
+    FROM ({{SCREEN}})
+    ORDER BY CASE WHEN status LIKE 'Tree cover loss%' THEN 0 ELSE 1 END, loss_after_cutoff_share DESC, plot
+  sql--footprint_plots.sql: |
+    -- Two biodiversity footprints for one year of occupying each plot.
+    -- MSA loss: the plot's area times one minus GLOBIO 4 mean species abundance
+    -- in 2015, in hectare-equivalents of intact land lost (MSA.ha).
+    -- GLAM 1.0: the plot's area times the occupation factor for its ecoregion
+    -- and land use class (Scherer et al. 2023), joined to the 2017 ecoregions by
+    -- name. Regional results are millionths of the ecoregion's species times
+    -- years (micro PDF.yr); global results billionths of all species (nano PDF.yr).
+    WITH p AS MATERIALIZED ({{PLOTS}}),
+    w AS (SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL),
+    wt AS (SELECT *, n / sum(n) OVER (PARTITION BY plot) AS wt FROM w),
+    a AS ({{PLOT_ATTRS}}),
+    cls AS (
+      SELECT plot, commodity, polygon_ha,
+             CASE WHEN '{{CLASS}}' <> 'auto' THEN '{{CLASS}}'
+                  ELSE CASE lower(coalesce(commodity, ''))
+                         WHEN 'oil palm' THEN 'Plantation_Intense'
+                         WHEN 'rubber' THEN 'Plantation_Intense'
+                         WHEN 'cocoa' THEN 'Plantation_Light'
+                         WHEN 'coffee' THEN 'Plantation_Light'
+                         WHEN 'soy' THEN 'Cropland_Intense'
+                         WHEN 'cattle' THEN 'Pasture_Intense'
+                         WHEN 'wood' THEN 'Managed_forest_Light'
+                         ELSE 'Cropland_Light' END
+             END AS class
+      FROM a
+    ),
+    msa AS (
+      SELECT m.h0, m.h8, m.msa
+      FROM read_parquet('s3://public-globio/globio-msa-2015-{{MSA_GROUP}}/hex/h0=*/data_0.parquet', hive_partitioning = true) m
+      SEMI JOIN w USING (h0, h8)
+      WHERE {{H0}} AND m.msa BETWEEN 0 AND 1
+    ),
+    eco AS (
+      SELECT e.h0, e.h8, any_value(e.ECO_NAME) AS eco
+      FROM read_parquet('s3://public-ecoregion/ecoregion/hex/h0=*/data_0.parquet', hive_partitioning = true) e
+      SEMI JOIN w USING (h0, h8)
+      WHERE {{H0}}
+      GROUP BY ALL
+    ),
+    cf AS (
+      SELECT eco_name, habitat, CF_occ_avg_reg, CF_occ_avg_glo, quality_reg
+      FROM {{GLAM_CF}}
+      WHERE habitat IN (SELECT class FROM cls)
+    ),
+    pe AS (
+      SELECT wt.plot, wt.wt, msa.msa, eco.eco
+      FROM wt LEFT JOIN msa USING (h0, h8) LEFT JOIN eco USING (h0, h8)
+    )
+    SELECT c.plot, c.commodity, c.class,
+           arg_max(pe.eco, pe.wt) AS ecoregion,
+           round(sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0), 2) AS msa,
+           round(c.polygon_ha * (1 - sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0)), 2) AS msa_loss_ha,
+           round(sum(pe.wt * f.CF_occ_avg_reg) * c.polygon_ha * 1e4 * 1e6, 3) AS glam_regional_updf,
+           round(sum(pe.wt * f.CF_occ_avg_glo) * c.polygon_ha * 1e4 * 1e9, 4) AS glam_global_npdf,
+           CASE WHEN bool_or(f.quality_reg IS NULL) THEN 'No factor'
+                WHEN bool_or(f.quality_reg <> 'original') THEN 'Proxy'
+                ELSE 'Original' END AS glam_factor
+    FROM cls c
+    JOIN pe USING (plot)
+    LEFT JOIN cf f ON lower(strip_accents(trim(pe.eco))) = lower(strip_accents(trim(f.eco_name))) AND f.habitat = c.class
+    GROUP BY c.plot, c.commodity, c.class, c.polygon_ha
+    ORDER BY c.plot
+  sql--footprint_table.sql: |
+    SELECT *,
+           sum(msa_loss_ha) OVER () AS total_msa_loss_ha,
+           sum(glam_regional_updf) OVER () AS total_glam_regional_updf,
+           sum(glam_global_npdf) OVER () AS total_glam_global_npdf
+    FROM ({{FOOTPRINT}})
+    ORDER BY plot
+  sql--loss_by_year.sql: |
+    -- Tree cover loss on the plots by year, in hectares. Each plot takes the
+    -- share of its resolution-8 cells lost in a year, times the plot's area,
+    -- which assumes loss is spread evenly over each cell.
+    WITH p AS MATERIALIZED ({{PLOTS}}),
+    w AS (SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL),
+    wt AS (SELECT *, n / sum(n) OVER (PARTITION BY plot) AS wt FROM w),
+    a AS ({{PLOT_ATTRS}}),
+    ls AS (
+      SELECT l.h0, l.h8, l.loss_year, l.frac
+      FROM read_parquet('s3://public-forest-change/tree-cover-loss/loss-year/hex/h0=*/data_0.parquet', hive_partitioning = true) l
+      SEMI JOIN w USING (h0, h8)
+      WHERE {{H0}} AND l.loss_year BETWEEN 1 AND 25
+    )
+    SELECT (2000 + ls.loss_year)::VARCHAR AS year,
+           sum(ls.frac * wt.wt * a.polygon_ha) FILTER (WHERE ls.loss_year <= {{CUTOFF}} - 2000) AS before,
+           sum(ls.frac * wt.wt * a.polygon_ha) FILTER (WHERE ls.loss_year > {{CUTOFF}} - 2000) AS after
+    FROM wt JOIN ls USING (h0, h8) JOIN a USING (plot)
+    GROUP BY ls.loss_year
+    ORDER BY ls.loss_year
+  system-prompt.md: |
+    <!-- App guidance only. Paths, columns and coded values come from the lookup
+         tools (get_schema, get_stac_details) at runtime. -->
+
+    ## Purpose
+
+    This app screens a set of plots, the user's uploaded polygons, against open global maps. The Screen tab runs five analyses on the plots: an EUDR screen for tree cover loss after 31 December 2020, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon on the plots, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). The user should need no expertise. Your job is to explain the results, choose sensible assumptions for them, say what you chose and why, and help them check any number.
+
+    ## Assumptions
+
+    - The assumptions are the Settings controls: tree cover threshold (`TC_MIN`), the loss that flags a plot (`LOSS_MIN`), the GLAM land use class (`CLASS`), the MSA species group (`MSA_GROUP`) and the carbon pool (`CARBON_LAYER`). The Assumptions section of the Screen tab lists them with their basis.
+    - When the user's description of their plots suggests a different setting, such as shade-grown cocoa (GLAM plantation minimal) or full-sun cocoa (plantation intense), propose the change, give your reason in one sentence, and make it with `create_control` and `value` only after the user agrees. Say how much the result changed.
+    - Never hide an assumption. If a result depends on a choice the user has not seen, name it.
+
+    ## Method
+
+    - Tree cover loss is not deforestation. Hansen loss includes plantation harvest and replanting, fire and storms.
+    - The forest layers are read at H3 resolution 8 (about 74 ha). A small plot reports loss in its surroundings as well as on the plot. Say so whenever you report loss for a plot smaller than about 50 ha.
+    - The EU reference forest map (JRC Global Forest Cover 2020), the JRC Tropical Moist Forest record, deforestation alerts and the EU country risk list are not yet in the catalog. Do not substitute other layers for them without saying so.
+    - GLAM and MSA footprints count only losses against an undisturbed reference. Neither observes species on the plot.
+
+    ## Licences
+
+    Carbon (CC BY-NC 4.0), WDPA and KBA data are for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, GLOBIO and the GLAM factors are CC BY 4.0. Mention the terms when the user asks about using the results commercially.
+kind: ConfigMap
+metadata:
+  name: eudr-content
+  namespace: biodiversity
