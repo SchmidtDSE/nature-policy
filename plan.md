@@ -16,7 +16,21 @@
 
 **EUDR is the right first module because it is the narrowest and the most urgent.** It applies to large and medium operators from 30 December 2026 and to micro and small operators from 30 June 2027 ([EC simplification review](https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation), [Hogan Lovells](https://www.hoganlovells.com/en/publications/eu-deforestation-regulation-commission-publishes-simplification-package-ahead-of-december-2026)). Its question is per plot and binary: was there forest on this plot on 31 December 2020, and has it been lost since? The broader footprint metrics then reuse the same subject, upload path and report.
 
-**What we offer that others do not is openness of the whole calculation.** LandGriffon publishes its code and layers but works at landscape scale. Iceberg Data Lab publishes methodology guides but sells proprietary scores at company level. We would show every number with the SQL that produced it, the dataset versions it read and each assumption the agent made, and let the user change any of them and rerun.
+**What we offer that others do not is openness of the whole calculation.** LandGriffon publishes its code and layers but works at landscape scale, and its EUDR alerts are computed in a private warehouse. Iceberg Data Lab publishes methodology guides but sells proprietary scores at company level. We would show every number with the SQL that produced it, the dataset versions it read and each assumption the agent made, and let the user change any of them and rerun. The rationale is set out in the next section.
+
+## Rationale
+
+**Claims about deforestation, biodiversity footprints and biodiversity credits are now checked mostly by trust in an expert or a brand.** A firm pays a provider to run its plots or its portfolio through proprietary models and data, and receives a score or a certificate that no one outside the provider can recompute. A buyer, a regulator or the public can only accept or reject the provider's reputation.
+
+**The calculations themselves are simple.** Most are spatial joins and sums over a small number of public global layers: Hansen forest loss, the JRC forest maps, GLOBIO MSA, the GLAM factors, protected areas and species ranges. Each provider rebuilds the same pipeline over the same layers. This duplication has lasted because querying global layers was tedious with the infrastructure available, and because the market was small.
+
+**We propose open and verifiable calculations as the alternative.** Every number comes with the SQL that computed it, the versions of the datasets it read and the assumptions behind it, so that anyone can rerun it and get the same answer. GLEN is built from small open parts (a STAC catalog of cloud-native layers, a DuckDB query server and report configuration in JSON and SQL) that anyone can inspect and reassemble. An assessment method is then an open protocol that others can read, test and dispute.
+
+**The aim is to lower the cost of checking a claim.** When an independent check takes minutes on public infrastructure, public agencies, NGOs, journalists, researchers and smaller firms can audit claims as well as firms with large budgets.
+
+**Open code does not require that every dataset is open.** Where a method reads restricted data, we carry the data's terms into the app and its exports, and we will add the option to drop that data or to point users to the licensed product. Because the code is open, a licensee can run the same method on their own licensed copy, and anyone holding the same licence can replicate the result.
+
+**This is an academic project. It does not certify compliance.** The disclaimers below make this plain to every user and in every output.
 
 ## Reviewed tools
 
@@ -201,6 +215,27 @@
 - When the query server is used, an app-specific server (as `wallacea-mcp` and `cacao-mcp`) with logging limited to timing would serve users who cannot run in the browser.
 - The model sees summaries and plot ids, not coordinates, unless the user allows it. Open-weight models on NRP avoid sending data to a commercial provider.
 
+### Disclaimers
+
+**Every app shows a notice on first visit, and the same statement stays attached to every result.** A user must acknowledge the notice before uploading plots, and it appears again when the notice's version changes.
+
+The notice reads:
+
+> This is an academic research tool. It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard. Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it. Some datasets have their own terms of use, which are listed under Data and apply to your use of the results.
+
+**The durable statements sit where a result can travel without the app.**
+
+- **Footer** of every page, in one sentence, with a link to the full notice.
+- **Head of every report and export,** printed or saved, with the date, the method versions and the dataset versions.
+- **Metadata of every data export** (CSV, GeoJSON and parquet), as a `disclaimer` field beside the dataset licences.
+- **Method pages,** with the known limitations of the method and of each layer it reads.
+- **Wording of results.** A plot status says what the maps show, such as "no tree cover loss detected after 2020 in the maps used". No result is labelled "compliant" or "deforestation-free". The system prompt tells the agent to use the same wording and never to state that a product complies.
+- **Repository README and the app's About page,** with the same statement as the notice.
+
+**Restricted datasets bring their own notices.** Each analysis declares the datasets it reads. The app takes each dataset's licence and required attribution from its STAC record and shows them under Data, in the report and in exports. A dataset whose terms forbid commercial use carries that restriction into every result that used it.
+
+**Users will be able to drop restricted data.** A setting runs each analysis on openly licensed data only, and the report says which sections change or disappear. Where a restricted layer has a licensed source, such as IBAT for KBAs and STAR or IUCN for Red List data, the method page links to it. A licensee can then run the open code on their own copy.
+
 ## Data needs
 
 **The catalog already holds most of the layers the footprint analyses need.** Held: Hansen loss 2001–2025 and tree cover 2000, GLOBIO 4 MSA for 2015 and 2050, irrecoverable carbon, WDPA and OECMs, KBAs, LandMark, ICCA, IUCN ranges and habitat codes, the Lumbierres habitat map, ecoregions 2017, canopy height 2020, Copernicus land cover 2019, human modification, GHS population and the corruption perceptions index.
@@ -209,17 +244,17 @@
 
 | Layer | Used by | Issue | Priority |
 |---|---|---|---|
-| JRC Global Forest Cover 2020 | EUDR forest in 2020 | To file | First |
+| JRC Global Forest Cover 2020 | EUDR forest in 2020 | geo-workflows#1152 | First |
 | JRC Tropical Moist Forest | EUDR, attribution | geo-workflows#823 | First |
-| EU country risk benchmarking list | EUDR | To file; a small table | First |
+| EU country risk benchmarking list | EUDR | geo-workflows#1153; a small table | First |
 | Natural forest and natural lands 2020 (SBTN, WRI) | EUDR, attribution | geo-workflows#978 | First |
-| Deforestation alerts (GLAD-L, GLAD-S2, RADD, DIST-ALERT) | EUDR recent loss | To file; updated weekly, so it needs a refresh job | Second |
-| Commodity extent: oil palm, soy, cocoa, coffee, rubber, cattle; MapSPAM | Attribution, site condition, agent's class choice | geo-workflows#977 | Second |
+| Deforestation alerts (RADD, GFW integrated alerts, OPERA DIST) | EUDR recent loss | geo-workflows#1154 and #736; updated weekly, so it needs a refresh job | Second |
+| Commodity extent: oil palm, soy, cocoa, coffee, rubber, cattle; MapSPAM | Attribution, site condition, agent's class choice | geo-workflows#977 and #501 | Second |
 | LandGriffon layers | Benchmark for attribution | geo-workflows#824 | Second |
 | BII | Biodiversity alternative to MSA | geo-workflows#435 | Second |
-| GLAM 1.0 factors and Olson 2001 ecoregions | GLAM footprint | Read from Zenodo now; mirror and crosswalk | Second |
+| GLAM 1.0 factors and Olson 2001 ecoregions | GLAM footprint | geo-workflows#1155 | Second |
 | Facilities and trade flows | Supplier mapping above farm level | geo-workflows#979 | Third |
-| WRI Aqueduct | Water risk | To file | Third |
+| WRI Aqueduct | Water risk | geo-workflows#433 | Third |
 | FAOSTAT trade, EXIOBASE | Sourcing with no known origin | To file | Third |
 
 **Licences limit who may use some results.** Hansen, GLOBIO and the GLAM factors are CC BY. IUCN ranges, KBA data and PREDICTS are non-commercial or restricted [verify each], so analyses that read them cannot serve commercial users without a licence. Each method's page should state the licences of what it reads, and the export should repeat them.
@@ -234,13 +269,17 @@
 - Analyses loaded from another repository as section bundles, so one method serves several apps.
 - An export with a methods appendix: assumptions, SQL, dataset versions and licences.
 - Finer H3 resolution or raster reads for plots of a few hectares, in geo-query.
+- A first-visit notice that the user must acknowledge, versioned in the app's config, and a footer line.
+- Dataset licences and attributions read from STAC into the Data panel, the report and every export.
+- A setting that excludes restricted datasets and marks the sections that depend on them.
 
 ## Phases
 
 **Phase 1 is the EUDR plot screen in January–February 2027.**
 
-- Ingest JRC GFC2020, TMF, natural lands and the country risk list.
+- Ingest JRC GFC2020 (geo-workflows#1152), TMF (#823), natural lands (#978) and the country risk list (#1153).
 - Build the screen as v5 sections over uploaded plots, with the geometry checks and the context flags.
+- Add the first-visit notice, the footer and the disclaimer in every report and export before anyone outside the lab uses it.
 - Test it against Whisp on a shared set of plots, including plots on cocoa in Peru and oil palm in Sumatra.
 - Deliverable: a private app on NRP and a method page.
 
@@ -259,8 +298,8 @@
 ## Open questions
 
 1. **Who the first users are.** An EUDR screen serves importers and their suppliers; the footprints serve LCA practitioners and investors. NatureTrace and BioPrint are candidate partners for the second.
-2. **Liability.** A free EUDR screen may be read as a compliance certificate. The app's wording, terms and the "maps disagree" status need care.
-3. **Commercial use.** Whether to offer a path for commercial users of the restricted layers, as NatureTrace's plan assumes.
+2. **Liability.** A free EUDR screen may still be read as a compliance certificate despite the disclaimers. The notice and the wording of results should be reviewed by the university's counsel before a public release.
+3. **Restricted layers.** Which analyses still work on open data alone, and whether any restricted layer can be replaced by an open one, such as range-rarity richness from open species data in place of STAR.
 4. **Alerts.** Whether weekly alerts justify a standing refresh job, or whether annual Hansen and TMF updates suffice for a first version.
 5. **Hosting user data.** Browser-only queries, a private query server per partner, or both.
 6. **Agreement with LandGriffon.** Whether to adopt its layers as they are, or to recompute attribution from our own SQL and use its layers as a check.
