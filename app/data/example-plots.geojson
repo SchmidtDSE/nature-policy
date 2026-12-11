@@ -1,0 +1,656 @@
+{
+ "type": "FeatureCollection",
+ "name": "Synthetic example plots",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "CI-01",
+    "supplier": "Cooperative Soubr\u00e9",
+    "commodity": "cocoa",
+    "country": "CIV",
+    "declared_ha": 3.5,
+    "example_outcome": "loss after 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.281409,
+       5.694295
+      ],
+      [
+       -6.280538,
+       5.694016
+      ],
+      [
+       -6.280398,
+       5.693212
+      ],
+      [
+       -6.281037,
+       5.692548
+      ],
+      [
+       -6.281818,
+       5.692646
+      ],
+      [
+       -6.282394,
+       5.693107
+      ],
+      [
+       -6.282163,
+       5.694056
+      ],
+      [
+       -6.281409,
+       5.694295
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "CI-02",
+    "supplier": "Cooperative Soubr\u00e9",
+    "commodity": "cocoa",
+    "country": "CIV",
+    "declared_ha": 2.0,
+    "example_outcome": "loss after 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.538459,
+       5.533374
+      ],
+      [
+       -6.537716,
+       5.533129
+      ],
+      [
+       -6.537646,
+       5.532461
+      ],
+      [
+       -6.537972,
+       5.53213
+      ],
+      [
+       -6.538807,
+       5.531969
+      ],
+      [
+       -6.539089,
+       5.532368
+      ],
+      [
+       -6.538803,
+       5.533059
+      ],
+      [
+       -6.538459,
+       5.533374
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "CI-03",
+    "supplier": "Cooperative Soubr\u00e9",
+    "commodity": "cocoa",
+    "country": "CIV",
+    "declared_ha": 6.0,
+    "example_outcome": "loss before 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.37887,
+       5.820722
+      ],
+      [
+       -6.378145,
+       5.820091
+      ],
+      [
+       -6.377891,
+       5.819298
+      ],
+      [
+       -6.378437,
+       5.818471
+      ],
+      [
+       -6.379616,
+       5.818458
+      ],
+      [
+       -6.380326,
+       5.819369
+      ],
+      [
+       -6.380073,
+       5.82049
+      ],
+      [
+       -6.37887,
+       5.820722
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "CI-04",
+    "supplier": "Cooperative Soubr\u00e9",
+    "commodity": "cocoa",
+    "country": "CIV",
+    "declared_ha": 4.0,
+    "example_outcome": "little tree cover"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6.578549,
+       5.787928
+      ],
+      [
+       -6.577599,
+       5.787345
+      ],
+      [
+       -6.577634,
+       5.786494
+      ],
+      [
+       -6.578145,
+       5.785778
+      ],
+      [
+       -6.578967,
+       5.785793
+      ],
+      [
+       -6.579634,
+       5.786709
+      ],
+      [
+       -6.579399,
+       5.787254
+      ],
+      [
+       -6.578549,
+       5.787928
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "ID-01",
+    "supplier": "Riau Mill A",
+    "commodity": "oil palm",
+    "country": "IDN",
+    "declared_ha": 25.0,
+    "example_outcome": "loss after 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.565549,
+       0.606307
+      ],
+      [
+       101.568266,
+       0.604921
+      ],
+      [
+       101.568076,
+       0.603336
+      ],
+      [
+       101.567269,
+       0.601467
+      ],
+      [
+       101.564211,
+       0.601039
+      ],
+      [
+       101.563625,
+       0.603243
+      ],
+      [
+       101.56374,
+       0.605294
+      ],
+      [
+       101.565549,
+       0.606307
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "ID-02",
+    "supplier": "Riau Mill A",
+    "commodity": "oil palm",
+    "country": "IDN",
+    "declared_ha": 12.0,
+    "example_outcome": "loss after 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.203043,
+       0.502039
+      ],
+      [
+       101.204327,
+       0.50128
+      ],
+      [
+       101.204716,
+       0.499944
+      ],
+      [
+       101.203822,
+       0.498484
+      ],
+      [
+       101.202001,
+       0.498519
+      ],
+      [
+       101.201273,
+       0.4998
+      ],
+      [
+       101.201643,
+       0.501383
+      ],
+      [
+       101.203043,
+       0.502039
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "ID-03",
+    "supplier": "Riau Mill A",
+    "commodity": "oil palm",
+    "country": "IDN",
+    "declared_ha": 30.0,
+    "example_outcome": "loss before 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.271874,
+       0.46711
+      ],
+      [
+       101.273468,
+       0.466311
+      ],
+      [
+       101.273799,
+       0.464125
+      ],
+      [
+       101.272218,
+       0.461272
+      ],
+      [
+       101.269727,
+       0.461961
+      ],
+      [
+       101.268535,
+       0.463274
+      ],
+      [
+       101.269003,
+       0.465975
+      ],
+      [
+       101.271874,
+       0.46711
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "ID-04",
+    "supplier": "Riau Mill A",
+    "commodity": "oil palm",
+    "country": "IDN",
+    "declared_ha": 18.0,
+    "example_outcome": "little tree cover"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.440399,
+       0.507333
+      ],
+      [
+       101.442029,
+       0.506507
+      ],
+      [
+       101.442893,
+       0.504742
+      ],
+      [
+       101.441435,
+       0.503675
+      ],
+      [
+       101.439927,
+       0.503227
+      ],
+      [
+       101.438377,
+       0.504329
+      ],
+      [
+       101.438871,
+       0.506355
+      ],
+      [
+       101.440399,
+       0.507333
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "ID-05",
+    "supplier": "Riau Mill A",
+    "commodity": "oil palm",
+    "country": "IDN",
+    "declared_ha": 8.0,
+    "example_outcome": "intact tree cover"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.388657,
+       0.671938
+      ],
+      [
+       101.389723,
+       0.67173
+      ],
+      [
+       101.390273,
+       0.670413
+      ],
+      [
+       101.389268,
+       0.669389
+      ],
+      [
+       101.387916,
+       0.669262
+      ],
+      [
+       101.387257,
+       0.670408
+      ],
+      [
+       101.38755,
+       0.671595
+      ],
+      [
+       101.388657,
+       0.671938
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "PE-01",
+    "supplier": "Ucayali Cacao",
+    "commodity": "cocoa",
+    "country": "PER",
+    "declared_ha": 3.0,
+    "example_outcome": "loss after 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.56416,
+       -8.5049
+      ],
+      [
+       -74.563411,
+       -8.50523
+      ],
+      [
+       -74.563363,
+       -8.506047
+      ],
+      [
+       -74.563689,
+       -8.506383
+      ],
+      [
+       -74.564556,
+       -8.506483
+      ],
+      [
+       -74.565084,
+       -8.50595
+      ],
+      [
+       -74.564883,
+       -8.505195
+      ],
+      [
+       -74.56416,
+       -8.5049
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "PE-02",
+    "supplier": "Ucayali Cacao",
+    "commodity": "cocoa",
+    "country": "PER",
+    "declared_ha": 5.0,
+    "example_outcome": "loss before 2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.500782,
+       -8.286845
+      ],
+      [
+       -74.499795,
+       -8.28755
+      ],
+      [
+       -74.499846,
+       -8.28838
+      ],
+      [
+       -74.500546,
+       -8.289162
+      ],
+      [
+       -74.501241,
+       -8.28919
+      ],
+      [
+       -74.501958,
+       -8.288472
+      ],
+      [
+       -74.501823,
+       -8.287475
+      ],
+      [
+       -74.500782,
+       -8.286845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "PE-03",
+    "supplier": "Ucayali Cacao",
+    "commodity": "cocoa",
+    "country": "PER",
+    "declared_ha": 2.5,
+    "example_outcome": "little tree cover"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.564794,
+       -8.411101
+      ],
+      [
+       -74.564154,
+       -8.411248
+      ],
+      [
+       -74.564001,
+       -8.412096
+      ],
+      [
+       -74.564458,
+       -8.412573
+      ],
+      [
+       -74.565041,
+       -8.412584
+      ],
+      [
+       -74.565606,
+       -8.412099
+      ],
+      [
+       -74.565508,
+       -8.411358
+      ],
+      [
+       -74.564794,
+       -8.411101
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "PE-04",
+    "supplier": "Ucayali Cacao",
+    "commodity": "cocoa",
+    "country": "PER",
+    "declared_ha": 4.0,
+    "example_outcome": "intact tree cover"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.46843,
+       -8.252658
+      ],
+      [
+       -74.467739,
+       -8.252846
+      ],
+      [
+       -74.467309,
+       -8.253923
+      ],
+      [
+       -74.468019,
+       -8.254393
+      ],
+      [
+       -74.468834,
+       -8.254454
+      ],
+      [
+       -74.469379,
+       -8.253699
+      ],
+      [
+       -74.469334,
+       -8.253086
+      ],
+      [
+       -74.46843,
+       -8.252658
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

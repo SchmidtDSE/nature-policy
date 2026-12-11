@@ -1,0 +1,35 @@
+# Open plot screen
+
+This repository holds an academic prototype for screening plots of land against open global maps, and the plan it comes from. A user uploads plot polygons and gets, for each plot, tree cover loss after the EU Deforestation Regulation cutoff of 31 December 2020, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon stock, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). Every query, dataset and assumption is shown in the app, and the assumptions can be changed there.
+
+The results are not a compliance certification, an audit or legal advice. `plan.md` sets out why we are building this, what it covers and what it does not yet cover.
+
+## Application
+
+`app/` is a GLEN v5 application (SchmidtDSE/glen v5.1.1). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens and the GLAM factor table.
+
+The queries run in the visitor's browser with DuckDB WebAssembly (SchmidtDSE/geo-query-wasm), and they read public H3-indexed parquet files from the lab's data catalog. Uploaded plots stay in the browser.
+
+To run it locally:
+
+```sh
+cd app
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000, accept the notice, and upload `data/example-plots.geojson` under Plots. A screen of the 13 example plots takes about two minutes.
+
+## Methods
+
+| Section | Data | Resolution |
+|---|---|---|
+| Tree cover loss after 2020 | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
+| Protected and community lands | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
+| Carbon | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
+| Biodiversity footprint | GLOBIO 4 MSA 2015, RESOLVE ecoregions 2017, GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
+
+Each section's Method panel in the app shows its SQL with the current settings filled in. The forest layers stand in for the EU reference map (JRC Global Forest Cover 2020) until it is in the catalog (boettiger-lab/geo-workflows#1152).
+
+## Data terms
+
+Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, GLOBIO, the ecoregions and the GLAM factors are CC BY 4.0.
