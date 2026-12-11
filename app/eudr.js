@@ -18,9 +18,11 @@
  *                     files, instead of reading the footer of all 122.
  *    A drawn area is one plot, "Drawn area", and its {{H0}} is TRUE.
  * 3. The plot map. The card type `plot-colour` takes its section query's rows
- *    (so nothing runs twice), draws a legend, and, when its section's metric
- *    is the one in focus, colours the uploaded plots on the map: by status,
- *    by classes or on a ramp. Clicking a plot shows that section's fields.
+ *    (so nothing runs twice) and draws a legend. One such card colours the
+ *    uploaded plots on the map, by status, by classes or on a ramp: the one
+ *    the reader chose, else the first metric on show in the Metrics menu.
+ *    Clicking a plot shows that section's fields. {{METRICS}} lists the
+ *    metrics on show, for the assumptions table.
  */
 
 const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1';
@@ -112,6 +114,8 @@ const CSS = `
 .eudr-ramp { height: 12px; border-radius: 3px; }
 .eudr-ramp-ends { display: flex; justify-content: space-between; font-size: 13px; margin-top: 2px; }
 .eudr-ramp-missing { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 6px; }
+.eudr-paint { border: 1px solid currentColor; border-radius: 4px; background: none; color: var(--report-c, #1565c0);
+  font: inherit; font-weight: 600; padding: 2px 8px; margin-right: 4px; cursor: pointer; }
 .eudr-popup { font-size: 13px; }
 .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
 .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
@@ -176,10 +180,10 @@ function colourScheme(card, rows) {
 }
 
 /** The card's legend, drawn in its report section. */
-function renderColourCard(body, card, scheme, painting, onPick) {
+function renderColourCard(body, card, scheme, painting, onPick, onPaint) {
     const note = painting
         ? 'The map colours each plot by this metric. Click a plot to see its results.'
-        : 'Choose this metric in Settings to colour the plots on the map by it.';
+        : '<button type="button" class="eudr-paint">Colour the map by this metric</button>';
     if (scheme.ramp) {
         const { lo, hi, missing } = scheme.ramp;
         const fmt = (v) => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : Number(v.toPrecision(3)).toString());
@@ -190,12 +194,14 @@ function renderColourCard(body, card, scheme, painting, onPick) {
             : `<div class="eudr-ramp-missing"><span class="eudr-swatch" style="background:${rampColor(0.5)}"></span>Every plot: ${fmt(lo)}</div>`}
           ${missing ? `<div class="eudr-ramp-missing"><span class="eudr-swatch" style="background:${NO_VALUE_COLOR}"></span>No value: ${missing} ${missing === 1 ? 'plot' : 'plots'}</div>` : ''}
           <p class="eudr-status-note">${note} The ramp runs from the lowest to the highest value among these plots.</p>`;
+        body.querySelector('.eudr-paint')?.addEventListener('click', () => onPaint?.());
         return;
     }
     const items = scheme.items.map(i => `<li><button type="button" data-key="${esc(i.key)}"><span class="eudr-swatch" style="background:${i.color}"></span>${esc(i.label)}: ${i.n} ${i.n === 1 ? 'plot' : 'plots'}</button></li>`);
     body.innerHTML = `<ul class="eudr-status-legend">${items.join('')}</ul>
       <p class="eudr-status-note">${note} Click a class to zoom to its plots.</p>`;
     body.querySelectorAll('button[data-key]').forEach(b => b.addEventListener('click', () => onPick?.(b.dataset.key)));
+    body.querySelector('.eudr-paint')?.addEventListener('click', () => onPaint?.());
 }
 
 /**
@@ -337,22 +343,49 @@ export default {
         };
 
         const plotMap = createPlotMap(ctx.map?.map);
-        // The plot-colour card of the metric in focus colours the map. A card
-        // names the values of the Metric setting it colours for (`focus`).
-        const focusNow = (settings) => String(settings?.focus ?? 'eudr');
+        // One metric colours the map: the one the reader chose with a card's
+        // button while its section is on, else the first section on show in
+        // the Metrics menu that has a plot-colour card.
+        const MAP_SECTIONS = ['eudr', 'context', 'carbon', 'msa', 'glam'];
+        // Assumption rows are tagged by metric (sql/assumptions.sql).
+        const METRIC_TAGS = { eudr: 'eudr', suppliers: 'eudr', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
+        const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
+        let chosen = null;
+        const painter = () => {
+            const on = shown();
+            if (chosen && on.includes(chosen)) return chosen;
+            return MAP_SECTIONS.find(id => on.includes(id)) || null;
+        };
+        const drawn = new Map();   // section id → the card's last { body, card, rows, helpers }
+        const drawCard = ({ body, card, rows, helpers }) => {
+            const scheme = colourScheme(card, rows);
+            const painting = card.section === painter();
+            renderColourCard(body, card, scheme, painting, (key) => {
+                if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
+            }, () => { chosen = card.section; redraw(); });
+            if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
+        };
+        const redraw = () => {
+            const p = painter();
+            if (plots && !drawn.has(p)) plotMap.show(plots.features, null);
+            for (const st of drawn.values()) drawCard(st);
+        };
         ctx.cardType('plot-colour', {
             render(body, card, rows, helpers) {
-                const scheme = colourScheme(card, rows);
-                const painting = (card.focus || []).includes(focusNow(helpers.settings));
-                renderColourCard(body, card, scheme, painting, (key) => {
-                    if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
-                });
-                if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
+                const st = { body, card, rows, helpers };
+                drawn.set(card.section, st);
+                drawCard(st);
             },
         });
-        // A new metric or setting: the plots go neutral until the card of the
-        // metric in focus draws them with the new results.
-        ctx.params?.subscribe?.(() => { if (plots) plotMap.show(plots.features, null); });
+        // A new setting: the plots go neutral until the colouring card draws
+        // them with the new results.
+        ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); });
+        // Metrics turned on or off: another card may colour the map now.
+        ctx.onReady?.(() => ctx.report?.onSections?.(() => redraw()));
+        ctx.reportToken('METRICS', () => {
+            const tags = [...new Set(shown().map(id => METRIC_TAGS[id]).filter(Boolean))];
+            return `[${(tags.length ? tags : ['none']).map(t => `'${t}'`).join(', ')}]`;
+        });
 
         // The last uploaded file's plots, kept until another file is read.
         let plots = null;

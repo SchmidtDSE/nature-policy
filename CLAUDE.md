@@ -6,7 +6,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 - `app/layers-input.json` holds the report: settings (controls), sections, cards, tokens and map layers. Edit it with a short Python script that loads and dumps the JSON, so the file stays valid.
 - `app/sql/` holds every query. `*_plots.sql` files are tokens (`{{SCREEN}}`, `{{CONTEXT}}`, `{{CARBON}}`, `{{FOOTPRINT}}`) that the `*_table.sql` section queries select from. A section's number cards read window totals from its table query, so each section runs one query.
-- `app/eudr.js` builds the per-plot tokens (`{{PLOTS}}`, `{{PLOT_ATTRS}}`, `{{H0}}`), the notice and footer, the map of plots coloured by the metric in focus (card type `plot-colour`, one per metric section, whose `focus` lists the Metric values it colours for), and the GLAM factor table.
+- `app/eudr.js` builds the per-plot tokens (`{{PLOTS}}`, `{{PLOT_ATTRS}}`, `{{H0}}`), the notice and footer, the `{{METRICS}}` token that filters the assumptions to the sections on show in the Metrics menu (`report.section_menu`), the map of plots coloured by one metric (card type `plot-colour`, one per metric section, naming its `section`), and the GLAM factor table.
 - `scripts/make_example_plots.py` writes `app/data/example-plots.geojson`, which is invented data.
 
 ## Conventions
@@ -19,7 +19,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 ## Testing
 
-Serve `app/` with `python3 -m http.server` and load it in a headless browser (Playwright). Accept the notice, upload `app/data/example-plots.geojson` through the Screen tab, and wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with the Metric setting on all metrics. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
+Serve `app/` with `python3 -m http.server` and load it in a headless browser (Playwright). Accept the notice, upload `app/data/example-plots.geojson` through the Screen tab, and wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with every metric on. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
 
 ## Deployment
 

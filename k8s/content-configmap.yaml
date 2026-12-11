@@ -692,9 +692,11 @@ data:
      *                     files, instead of reading the footer of all 122.
      *    A drawn area is one plot, "Drawn area", and its {{H0}} is TRUE.
      * 3. The plot map. The card type `plot-colour` takes its section query's rows
-     *    (so nothing runs twice), draws a legend, and, when its section's metric
-     *    is the one in focus, colours the uploaded plots on the map: by status,
-     *    by classes or on a ramp. Clicking a plot shows that section's fields.
+     *    (so nothing runs twice) and draws a legend. One such card colours the
+     *    uploaded plots on the map, by status, by classes or on a ramp: the one
+     *    the reader chose, else the first metric on show in the Metrics menu.
+     *    Clicking a plot shows that section's fields. {{METRICS}} lists the
+     *    metrics on show, for the assumptions table.
      */
 
     const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1';
@@ -786,6 +788,8 @@ data:
     .eudr-ramp { height: 12px; border-radius: 3px; }
     .eudr-ramp-ends { display: flex; justify-content: space-between; font-size: 13px; margin-top: 2px; }
     .eudr-ramp-missing { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 6px; }
+    .eudr-paint { border: 1px solid currentColor; border-radius: 4px; background: none; color: var(--report-c, #1565c0);
+      font: inherit; font-weight: 600; padding: 2px 8px; margin-right: 4px; cursor: pointer; }
     .eudr-popup { font-size: 13px; }
     .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
     .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
@@ -850,10 +854,10 @@ data:
     }
 
     /** The card's legend, drawn in its report section. */
-    function renderColourCard(body, card, scheme, painting, onPick) {
+    function renderColourCard(body, card, scheme, painting, onPick, onPaint) {
         const note = painting
             ? 'The map colours each plot by this metric. Click a plot to see its results.'
-            : 'Choose this metric in Settings to colour the plots on the map by it.';
+            : '<button type="button" class="eudr-paint">Colour the map by this metric</button>';
         if (scheme.ramp) {
             const { lo, hi, missing } = scheme.ramp;
             const fmt = (v) => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : Number(v.toPrecision(3)).toString());
@@ -864,12 +868,14 @@ data:
                 : `<div class="eudr-ramp-missing"><span class="eudr-swatch" style="background:${rampColor(0.5)}"></span>Every plot: ${fmt(lo)}</div>`}
               ${missing ? `<div class="eudr-ramp-missing"><span class="eudr-swatch" style="background:${NO_VALUE_COLOR}"></span>No value: ${missing} ${missing === 1 ? 'plot' : 'plots'}</div>` : ''}
               <p class="eudr-status-note">${note} The ramp runs from the lowest to the highest value among these plots.</p>`;
+            body.querySelector('.eudr-paint')?.addEventListener('click', () => onPaint?.());
             return;
         }
         const items = scheme.items.map(i => `<li><button type="button" data-key="${esc(i.key)}"><span class="eudr-swatch" style="background:${i.color}"></span>${esc(i.label)}: ${i.n} ${i.n === 1 ? 'plot' : 'plots'}</button></li>`);
         body.innerHTML = `<ul class="eudr-status-legend">${items.join('')}</ul>
           <p class="eudr-status-note">${note} Click a class to zoom to its plots.</p>`;
         body.querySelectorAll('button[data-key]').forEach(b => b.addEventListener('click', () => onPick?.(b.dataset.key)));
+        body.querySelector('.eudr-paint')?.addEventListener('click', () => onPaint?.());
     }
 
     /**
@@ -1011,22 +1017,49 @@ data:
             };
 
             const plotMap = createPlotMap(ctx.map?.map);
-            // The plot-colour card of the metric in focus colours the map. A card
-            // names the values of the Metric setting it colours for (`focus`).
-            const focusNow = (settings) => String(settings?.focus ?? 'eudr');
+            // One metric colours the map: the one the reader chose with a card's
+            // button while its section is on, else the first section on show in
+            // the Metrics menu that has a plot-colour card.
+            const MAP_SECTIONS = ['eudr', 'context', 'carbon', 'msa', 'glam'];
+            // Assumption rows are tagged by metric (sql/assumptions.sql).
+            const METRIC_TAGS = { eudr: 'eudr', suppliers: 'eudr', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
+            const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
+            let chosen = null;
+            const painter = () => {
+                const on = shown();
+                if (chosen && on.includes(chosen)) return chosen;
+                return MAP_SECTIONS.find(id => on.includes(id)) || null;
+            };
+            const drawn = new Map();   // section id → the card's last { body, card, rows, helpers }
+            const drawCard = ({ body, card, rows, helpers }) => {
+                const scheme = colourScheme(card, rows);
+                const painting = card.section === painter();
+                renderColourCard(body, card, scheme, painting, (key) => {
+                    if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
+                }, () => { chosen = card.section; redraw(); });
+                if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
+            };
+            const redraw = () => {
+                const p = painter();
+                if (plots && !drawn.has(p)) plotMap.show(plots.features, null);
+                for (const st of drawn.values()) drawCard(st);
+            };
             ctx.cardType('plot-colour', {
                 render(body, card, rows, helpers) {
-                    const scheme = colourScheme(card, rows);
-                    const painting = (card.focus || []).includes(focusNow(helpers.settings));
-                    renderColourCard(body, card, scheme, painting, (key) => {
-                        if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
-                    });
-                    if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
+                    const st = { body, card, rows, helpers };
+                    drawn.set(card.section, st);
+                    drawCard(st);
                 },
             });
-            // A new metric or setting: the plots go neutral until the card of the
-            // metric in focus draws them with the new results.
-            ctx.params?.subscribe?.(() => { if (plots) plotMap.show(plots.features, null); });
+            // A new setting: the plots go neutral until the colouring card draws
+            // them with the new results.
+            ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); });
+            // Metrics turned on or off: another card may colour the map now.
+            ctx.onReady?.(() => ctx.report?.onSections?.(() => redraw()));
+            ctx.reportToken('METRICS', () => {
+                const tags = [...new Set(shown().map(id => METRIC_TAGS[id]).filter(Boolean))];
+                return `[${(tags.length ? tags : ['none']).map(t => `'${t}'`).join(', ')}]`;
+            });
 
             // The last uploaded file's plots, kept until another file is read.
             let plots = null;
@@ -1155,7 +1188,10 @@ data:
       "report": {
         "title": "Plot screen for {subject}",
         "byline": "Boettiger Lab, UC Berkeley. Academic research tool, not a compliance certification or legal advice.",
-        "citation": "Boettiger Lab. {app}: {title}. Report generated {date}. {url}"
+        "citation": "Boettiger Lab. {app}: {title}. Report generated {date}. {url}",
+        "section_menu": {
+          "label": "Metrics"
+        }
       },
       "tokens": {
         "CUTOFF": "2020",
@@ -1225,39 +1261,6 @@ data:
           "options": {
             "controls": [
               {
-                "id": "focus",
-                "label": "Metric",
-                "token": "FOCUS",
-                "control": "select",
-                "default": "eudr",
-                "options": [
-                  {
-                    "value": "eudr",
-                    "label": "EUDR tree cover loss screen"
-                  },
-                  {
-                    "value": "sites",
-                    "label": "Protected and community lands"
-                  },
-                  {
-                    "value": "carbon",
-                    "label": "Carbon"
-                  },
-                  {
-                    "value": "msa",
-                    "label": "Mean species abundance"
-                  },
-                  {
-                    "value": "glam",
-                    "label": "GLAM land use footprint"
-                  },
-                  {
-                    "value": "all",
-                    "label": "All metrics"
-                  }
-                ]
-              },
-              {
                 "id": "tc",
                 "label": "Tree cover threshold",
                 "token": "TC_MIN",
@@ -1276,14 +1279,7 @@ data:
                     "value": "50",
                     "label": "50%"
                   }
-                ],
-                "when": {
-                  "focus": [
-                    "all",
-                    "eudr",
-                    "carbon"
-                  ]
-                }
+                ]
               },
               {
                 "id": "loss",
@@ -1313,14 +1309,7 @@ data:
                       "LOSS_LABEL": "5% of plot cells"
                     }
                   }
-                ],
-                "when": {
-                  "focus": [
-                    "all",
-                    "eudr",
-                    "carbon"
-                  ]
-                }
+                ]
               },
               {
                 "id": "class",
@@ -1420,13 +1409,7 @@ data:
                       "CLASS_LABEL": "Managed forest Intense"
                     }
                   }
-                ],
-                "when": {
-                  "focus": [
-                    "all",
-                    "glam"
-                  ]
-                }
+                ]
               },
               {
                 "id": "msa",
@@ -1456,13 +1439,7 @@ data:
                       "MSA_LABEL": "Warm-blooded vertebrates"
                     }
                   }
-                ],
-                "when": {
-                  "focus": [
-                    "all",
-                    "msa"
-                  ]
-                }
+                ]
               },
               {
                 "id": "carbon",
@@ -1492,13 +1469,7 @@ data:
                       "CARBON_LABEL": "Manageable carbon in 2018"
                     }
                   }
-                ],
-                "when": {
-                  "focus": [
-                    "all",
-                    "carbon"
-                  ]
-                }
+                ]
               },
               {
                 "id": "amort",
@@ -1521,14 +1492,7 @@ data:
                       "AMORT_LABEL": "20 years, as in the GHG Protocol"
                     }
                   }
-                ],
-                "when": {
-                  "focus": [
-                    "all",
-                    "eudr",
-                    "carbon"
-                  ]
-                }
+                ]
               }
             ]
           }
@@ -1578,7 +1542,8 @@ data:
               ]
             }
           ],
-          "method": "This table echoes the current settings. It runs no query against data."
+          "method": "This table echoes the current settings. It runs no query against data.",
+          "in_menu": false
         },
         {
           "id": "eudr",
@@ -1641,10 +1606,6 @@ data:
               "query": "plots",
               "title": "Plots by status",
               "mode": "status",
-              "focus": [
-                "eudr",
-                "all"
-              ],
               "popup": [
                 {
                   "field": "supplier",
@@ -1678,7 +1639,8 @@ data:
                   "field": "loss_m2_per_t",
                   "label": "Loss per tonne (m²)"
                 }
-              ]
+              ],
+              "section": "eudr"
             },
             {
               "type": "table",
@@ -1748,13 +1710,7 @@ data:
               ]
             }
           ],
-          "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume.",
-          "when": {
-            "focus": [
-              "all",
-              "eudr"
-            ]
-          }
+          "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume."
         },
         {
           "id": "suppliers",
@@ -1852,13 +1808,7 @@ data:
               ]
             }
           ],
-          "method": "Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload.",
-          "when": {
-            "focus": [
-              "all",
-              "eudr"
-            ]
-          }
+          "method": "Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload."
         },
         {
           "id": "context",
@@ -1897,9 +1847,6 @@ data:
               "query": "plots",
               "title": "Plots by overlap",
               "mode": "classes",
-              "focus": [
-                "sites"
-              ],
               "field": "flags",
               "classes": [
                 {
@@ -1933,7 +1880,8 @@ data:
                   "field": "community_land",
                   "label": "Indigenous or community land"
                 }
-              ]
+              ],
+              "section": "context"
             },
             {
               "type": "table",
@@ -1958,14 +1906,7 @@ data:
               ]
             }
           ],
-          "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0.",
-          "when": {
-            "focus": [
-              "all",
-              "eudr",
-              "sites"
-            ]
-          }
+          "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0."
         },
         {
           "id": "carbon",
@@ -2004,9 +1945,6 @@ data:
               "query": "plots",
               "title": "Plots on the map",
               "mode": "ramp",
-              "focus": [
-                "carbon"
-              ],
               "field": "carbon_t_per_ha",
               "label": "Tonnes of carbon per hectare",
               "popup": [
@@ -2026,7 +1964,8 @@ data:
                   "field": "status",
                   "label": "Tree cover loss status"
                 }
-              ]
+              ],
+              "section": "carbon"
             },
             {
               "type": "table",
@@ -2064,17 +2003,11 @@ data:
               ]
             }
           ],
-          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. It is a stock at risk, not an emissions estimate. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume.",
-          "when": {
-            "focus": [
-              "all",
-              "carbon"
-            ]
-          }
+          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. It is a stock at risk, not an emissions estimate. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
         },
         {
           "id": "msa",
-          "label": "Mean species abundance footprint",
+          "label": "Mean species abundance",
           "color": "#2e7d32",
           "blurb": "The GLOBIO mean species abundance lost on the plots, against an undisturbed reference.",
           "queries": {
@@ -2102,9 +2035,6 @@ data:
               "query": "plots",
               "title": "Plots on the map",
               "mode": "ramp",
-              "focus": [
-                "msa"
-              ],
               "field": "msa_loss_share",
               "label": "Share of mean species abundance lost",
               "popup": [
@@ -2124,7 +2054,8 @@ data:
                   "field": "msa_m2_per_t",
                   "label": "MSA loss per tonne (m²)"
                 }
-              ]
+              ],
+              "section": "msa"
             },
             {
               "type": "table",
@@ -2155,17 +2086,11 @@ data:
               ]
             }
           ],
-          "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. MSA is the mean abundance of original species relative to their abundance in undisturbed land, so MSA loss is in hectare-equivalents of intact land lost. It counts only losses against that reference and does not observe species on the plot. MSA loss per tonne divides one year of occupation by the plot's annual volume, so it is not amortised.",
-          "when": {
-            "focus": [
-              "all",
-              "msa"
-            ]
-          }
+          "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. MSA is the mean abundance of original species relative to their abundance in undisturbed land, so MSA loss is in hectare-equivalents of intact land lost. It counts only losses against that reference and does not observe species on the plot. MSA loss per tonne divides one year of occupation by the plot's annual volume, so it is not amortised."
         },
         {
           "id": "glam",
-          "label": "GLAM land use footprint",
+          "label": "GLAM footprint",
           "color": "#00796b",
           "blurb": "The UNEP GLAM 1.0 footprint of one year of occupying the plots, as the potentially disappeared fraction of species.",
           "queries": {
@@ -2200,9 +2125,6 @@ data:
               "query": "plots",
               "title": "Plots on the map",
               "mode": "ramp",
-              "focus": [
-                "glam"
-              ],
               "field": "glam_regional_updf_per_ha",
               "label": "GLAM regional footprint per hectare in µPDF·yr",
               "popup": [
@@ -2230,7 +2152,8 @@ data:
                   "field": "glam_regional_npdf_per_t",
                   "label": "GLAM regional per tonne (nPDF·yr)"
                 }
-              ]
+              ],
+              "section": "glam"
             },
             {
               "type": "table",
@@ -2273,13 +2196,7 @@ data:
               ]
             }
           ],
-          "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised.",
-          "when": {
-            "focus": [
-              "all",
-              "glam"
-            ]
-          }
+          "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
         }
       ],
       "collections": [
@@ -2521,7 +2438,8 @@ data:
   sql--assumptions.sql: |
     -- Every choice the results depend on, with its current value and its basis.
     -- The values come from the app's settings, so this table changes with them.
-    -- Each row lists the metrics it applies to, and only the chosen metric's rows show.
+    -- Each row lists the metrics it applies to, and only the rows of the metrics on
+    -- show in the Metrics menu appear ({{METRICS}}, from app/eudr.js).
     SELECT assumption, value, basis FROM (VALUES
       ('Cutoff date', '31 December {{CUTOFF}}', 'Set by the EU Deforestation Regulation (Article 2). Not adjustable.', 'eudr carbon'),
       ('Forest in {{CUTOFF}}', 'Hansen tree cover in 2000 less loss 2001–{{CUTOFF}}', 'A stand-in. The EU reference map, JRC Global Forest Cover 2020, is not yet in the catalog (geo-workflows#1152).', 'eudr carbon'),
@@ -2536,7 +2454,7 @@ data:
       ('Allocation', 'All of a plot''s results go to its volume', 'Each plot is taken to produce one commodity. Co-products and intercropping are not split.', 'eudr carbon msa glam'),
       ('Amortisation of loss', '{{AMORT_LABEL}}', 'Loss after the cutoff and its carbon are divided by this many years before dividing by annual volume. The GHG Protocol Land Sector and Removals Guidance spreads land use change over 20 years. MSA and GLAM are footprints of one year of occupation and are not amortised.', 'eudr carbon')
     ) t(assumption, value, basis, metrics)
-    WHERE '{{FOCUS}}' = 'all' OR list_contains(string_split(metrics, ' '), '{{FOCUS}}')
+    WHERE list_has_any(string_split(metrics, ' '), {{METRICS}})
   sql--carbon_plots.sql: |
     -- Carbon stock on each plot, and on the land the screen estimates was lost
     -- after the cutoff. The carbon layer holds tonnes of carbon per resolution-9
@@ -2859,9 +2777,9 @@ data:
 
     This app screens a set of plots, the user's uploaded polygons, against open global maps. The Screen tab runs five analyses on the plots: an EUDR screen for tree cover loss after 31 December 2020, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon on the plots, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). The map colours each plot by its screen status, and a Suppliers section sums the screen over each supplier's plots. The user should need no expertise. Your job is to explain the results, choose sensible assumptions for them, say what you chose and why, and help them check any number.
 
-    ## Metric
+    ## Metrics
 
-    The Metric setting (`FOCUS`) chooses which sections show: the EUDR tree cover loss screen with the supplier rollup and protected and community lands, protected and community lands alone, carbon, mean species abundance, the GLAM footprint, or all metrics. Hidden sections do not run, and only the settings and assumptions of the chosen metric show. When the user asks about a metric that is hidden, switch to it with `create_control` and `value`, and say so.
+    The Metrics menu at the top of the report has a chip for each metric: the tree cover loss screen, suppliers, protected and community lands, carbon, mean species abundance and the GLAM footprint. All are on at first. A metric turned off does not run, and the assumptions table lists only the assumptions of the metrics on show. The map colours the plots by one metric, the first one on show unless the reader chose another with its "Colour the map by this metric" button. You cannot turn metrics on or off, so when the user asks about one that is off, tell them to turn on its chip.
 
     ## Assumptions
 
