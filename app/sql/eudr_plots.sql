@@ -44,6 +44,10 @@ SELECT s.plot,
        round(s.tc2000 * greatest(1 - s.pre, 0), 0) AS tree_cover_2020_pct,
        round(s.post, 3) AS loss_after_cutoff_share,
        round(s.post * a.polygon_ha, 1) AS loss_after_cutoff_ha,
+       a.tonnes,
+       -- Loss after the cutoff per tonne of annual volume, in square metres,
+       -- spread over the amortisation period.
+       round(s.post * a.polygon_ha * 1e4 / {{AMORT}} / a.tonnes, 2) AS loss_m2_per_t,
        CAST(s.last_year AS VARCHAR) AS last_year,
        CASE
          WHEN s.post >= {{LOSS_MIN}} THEN 'Tree cover loss after {{CUTOFF}}'

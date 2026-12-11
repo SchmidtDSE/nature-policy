@@ -10,6 +10,7 @@
     "commodity": "cocoa",
     "country": "CIV",
     "declared_ha": 3.5,
+    "tonnes": 2.0,
     "example_outcome": "loss after 2020"
    },
    "geometry": {
@@ -60,6 +61,7 @@
     "commodity": "cocoa",
     "country": "CIV",
     "declared_ha": 2.0,
+    "tonnes": 1.1,
     "example_outcome": "loss after 2020"
    },
    "geometry": {
@@ -110,6 +112,7 @@
     "commodity": "cocoa",
     "country": "CIV",
     "declared_ha": 6.0,
+    "tonnes": 3.1,
     "example_outcome": "loss before 2020"
    },
    "geometry": {
@@ -160,6 +163,7 @@
     "commodity": "cocoa",
     "country": "CIV",
     "declared_ha": 4.0,
+    "tonnes": 1.8,
     "example_outcome": "little tree cover"
    },
    "geometry": {
@@ -210,6 +214,7 @@
     "commodity": "oil palm",
     "country": "IDN",
     "declared_ha": 25.0,
+    "tonnes": 448.0,
     "example_outcome": "loss after 2020"
    },
    "geometry": {
@@ -260,6 +265,7 @@
     "commodity": "oil palm",
     "country": "IDN",
     "declared_ha": 12.0,
+    "tonnes": 242.6,
     "example_outcome": "loss after 2020"
    },
    "geometry": {
@@ -310,6 +316,7 @@
     "commodity": "oil palm",
     "country": "IDN",
     "declared_ha": 30.0,
+    "tonnes": 504.7,
     "example_outcome": "loss before 2020"
    },
    "geometry": {
@@ -360,6 +367,7 @@
     "commodity": "oil palm",
     "country": "IDN",
     "declared_ha": 18.0,
+    "tonnes": 252.6,
     "example_outcome": "little tree cover"
    },
    "geometry": {
@@ -410,6 +418,7 @@
     "commodity": "oil palm",
     "country": "IDN",
     "declared_ha": 8.0,
+    "tonnes": 123.5,
     "example_outcome": "intact tree cover"
    },
    "geometry": {
@@ -460,6 +469,7 @@
     "commodity": "cocoa",
     "country": "PER",
     "declared_ha": 3.0,
+    "tonnes": 2.4,
     "example_outcome": "loss after 2020"
    },
    "geometry": {
@@ -510,6 +520,7 @@
     "commodity": "cocoa",
     "country": "PER",
     "declared_ha": 5.0,
+    "tonnes": 4.7,
     "example_outcome": "loss before 2020"
    },
    "geometry": {
@@ -560,6 +571,7 @@
     "commodity": "cocoa",
     "country": "PER",
     "declared_ha": 2.5,
+    "tonnes": 1.7,
     "example_outcome": "little tree cover"
    },
    "geometry": {
@@ -610,6 +622,7 @@
     "commodity": "cocoa",
     "country": "PER",
     "declared_ha": 4.0,
+    "tonnes": 3.6,
     "example_outcome": "intact tree cover"
    },
    "geometry": {

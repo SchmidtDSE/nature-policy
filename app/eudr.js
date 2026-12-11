@@ -9,7 +9,9 @@
  *      {{PLOTS}}      SQL with h0, h8, h10 and grp (the plot id), one plot per
  *                     feature, filled with H3 resolution-10 cells by glen's
  *                     own helper (app/shape-area.js);
- *      {{PLOT_ATTRS}} SQL with plot, supplier, commodity and polygon_ha;
+ *      {{PLOT_ATTRS}} SQL with plot, supplier, commodity, polygon_ha and
+ *                     tonnes (annual volume, from a column such as tonnes,
+ *                     or NULL);
  *      {{H0}}         a filter on the hive partition column, h0 IN (...),
  *                     listing the resolution-0 cells of the plots' vertices.
  *                     With literal values DuckDB opens only those partition
@@ -42,6 +44,12 @@ const FOOTER_TEXT = 'Academic research tool. Not a compliance certification or l
 const ID_COLUMNS = ['plot_id', 'plotid', 'plot', 'id', 'name', 'farm_id'];
 const SUPPLIER_COLUMNS = ['supplier', 'cooperative', 'producer', 'owner'];
 const COMMODITY_COLUMNS = ['commodity', 'crop', 'product'];
+// Annual volume in tonnes. A value that is not a number is read as missing.
+const VOLUME_COLUMNS = ['tonnes', 'tonnage', 'volume_t', 'quantity_t', 'volume', 'quantity'];
+const sqlNumber = (v) => {
+    const n = Number(String(v ?? '').replace(/,/g, ''));
+    return v != null && String(v).trim() !== '' && Number.isFinite(n) && n > 0 ? String(n) : 'NULL';
+};
 
 const sqlText = s => `'${String(s ?? '').replace(/'/g, "''")}'`;
 const pick = (props, names) => {
@@ -142,7 +150,8 @@ const STATUSES = [
     { key: 'clear', prefix: 'No loss', color: '#2e7d32' },
     { key: 'open', prefix: 'Little tree cover', color: '#9e9e9e' },
 ];
-const PENDING_COLOR = '#f2c94c';
+// Plots with no screen result: the screen is running, or another metric is in focus.
+const PENDING_COLOR = '#1565c0';
 const statusOf = (text) => STATUSES.find(st => String(text || '').startsWith(st.prefix)) || null;
 
 /** The legend of statuses with their counts, drawn in the report card. */
@@ -257,12 +266,12 @@ function plotPopup(id, row, attrs = {}) {
     const line = (label, v) => (v == null || v === '' ? '' : `<tr><th>${esc(label)}</th><td>${esc(v)}</td></tr>`);
     const fileRows = Object.entries(attrs).filter(([k]) => k !== '__plot').map(([k, v]) => line(k, typeof v === 'object' ? JSON.stringify(v) : v)).join('');
     const file = fileRows ? `<div class="eudr-popup-sub">From the file</div><table>${fileRows}</table>` : '';
-    if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>The screen has not finished.</div>${file}</div>`;
+    if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>The tree cover loss status shows here once the EUDR screen has run.</div>${file}</div>`;
     return `<div class="eudr-popup"><strong>${esc(row.plot)}</strong>
       <div style="color:${statusOf(row.status)?.color || '#666'};font-weight:600">${esc(row.status)}</div>
       <table>${line('Supplier', row.supplier)}${line('Commodity', row.commodity)}${line('Area (ha)', row.polygon_ha)}
       ${line('Tree cover 2020 (%)', row.tree_cover_2020_pct)}${line('Loss after cutoff (ha)', row.loss_after_cutoff_ha)}
-      ${line('Last loss year', row.last_year)}</table>${file}</div>`;
+      ${line('Last loss year', row.last_year)}${line('Volume (t per year)', row.tonnes)}${line('Loss per tonne (m²)', row.loss_m2_per_t)}</table>${file}</div>`;
 }
 
 export default {
@@ -324,13 +333,13 @@ export default {
                 });
             if (!feats.length) { plots = null; plotMap.clear(); return; }
             const grouped = groupedAoi(feats, '__plot');
-            const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)})`);
+            const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)}, ${sqlNumber(pick(f.properties, VOLUME_COLUMNS))})`);
             plots = {
                 features: feats,
                 name: rec.displayName || null,
                 sql: grouped.sql,
                 h0: h0Filter(feats),
-                attrs: `SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha)`,
+                attrs: `SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`,
             };
             // The plugin's own layer replaces glen's drawing of the file, so a
             // click opens one popup, with the results and the file's columns.
@@ -346,7 +355,7 @@ export default {
         ctx.reportToken('H0', ({ subject }) => (isUpload(subject) ? plots.h0 : 'TRUE'));
         ctx.reportToken('PLOT_ATTRS', ({ subject }) => (isUpload(subject)
             ? plots.attrs
-            : "SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha"));
+            : "SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha, CAST(NULL AS DOUBLE) AS tonnes"));
 
         ctx.addPrompt(`## Notice
 

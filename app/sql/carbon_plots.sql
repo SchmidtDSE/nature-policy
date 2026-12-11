@@ -17,11 +17,15 @@ d AS (
   FROM p8 LEFT JOIN c USING (h0, h8)
   GROUP BY p8.plot
 ),
-s AS (SELECT plot, polygon_ha, loss_after_cutoff_ha, status FROM ({{SCREEN}}))
+s AS (SELECT plot, polygon_ha, loss_after_cutoff_ha, tonnes, status FROM ({{SCREEN}}))
 SELECT s.plot,
        round(d.t_per_ha, 0) AS carbon_t_per_ha,
        round(d.t_per_ha * s.polygon_ha, 0) AS carbon_t,
        round(d.t_per_ha * s.loss_after_cutoff_ha, 0) AS carbon_on_loss_t,
+       s.tonnes,
+       -- Carbon on land lost after the cutoff as CO2 (44/12 of carbon), in kg
+       -- per tonne of annual volume, spread over the amortisation period.
+       round(d.t_per_ha * s.loss_after_cutoff_ha * 44 / 12 * 1000 / {{AMORT}} / s.tonnes, 1) AS co2_kg_per_t,
        s.status
 FROM s JOIN d USING (plot)
 ORDER BY carbon_on_loss_t DESC, s.plot

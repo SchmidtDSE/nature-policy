@@ -14,6 +14,7 @@ data:
         "commodity": "cocoa",
         "country": "CIV",
         "declared_ha": 3.5,
+        "tonnes": 2.0,
         "example_outcome": "loss after 2020"
        },
        "geometry": {
@@ -64,6 +65,7 @@ data:
         "commodity": "cocoa",
         "country": "CIV",
         "declared_ha": 2.0,
+        "tonnes": 1.1,
         "example_outcome": "loss after 2020"
        },
        "geometry": {
@@ -114,6 +116,7 @@ data:
         "commodity": "cocoa",
         "country": "CIV",
         "declared_ha": 6.0,
+        "tonnes": 3.1,
         "example_outcome": "loss before 2020"
        },
        "geometry": {
@@ -164,6 +167,7 @@ data:
         "commodity": "cocoa",
         "country": "CIV",
         "declared_ha": 4.0,
+        "tonnes": 1.8,
         "example_outcome": "little tree cover"
        },
        "geometry": {
@@ -214,6 +218,7 @@ data:
         "commodity": "oil palm",
         "country": "IDN",
         "declared_ha": 25.0,
+        "tonnes": 448.0,
         "example_outcome": "loss after 2020"
        },
        "geometry": {
@@ -264,6 +269,7 @@ data:
         "commodity": "oil palm",
         "country": "IDN",
         "declared_ha": 12.0,
+        "tonnes": 242.6,
         "example_outcome": "loss after 2020"
        },
        "geometry": {
@@ -314,6 +320,7 @@ data:
         "commodity": "oil palm",
         "country": "IDN",
         "declared_ha": 30.0,
+        "tonnes": 504.7,
         "example_outcome": "loss before 2020"
        },
        "geometry": {
@@ -364,6 +371,7 @@ data:
         "commodity": "oil palm",
         "country": "IDN",
         "declared_ha": 18.0,
+        "tonnes": 252.6,
         "example_outcome": "little tree cover"
        },
        "geometry": {
@@ -414,6 +422,7 @@ data:
         "commodity": "oil palm",
         "country": "IDN",
         "declared_ha": 8.0,
+        "tonnes": 123.5,
         "example_outcome": "intact tree cover"
        },
        "geometry": {
@@ -464,6 +473,7 @@ data:
         "commodity": "cocoa",
         "country": "PER",
         "declared_ha": 3.0,
+        "tonnes": 2.4,
         "example_outcome": "loss after 2020"
        },
        "geometry": {
@@ -514,6 +524,7 @@ data:
         "commodity": "cocoa",
         "country": "PER",
         "declared_ha": 5.0,
+        "tonnes": 4.7,
         "example_outcome": "loss before 2020"
        },
        "geometry": {
@@ -564,6 +575,7 @@ data:
         "commodity": "cocoa",
         "country": "PER",
         "declared_ha": 2.5,
+        "tonnes": 1.7,
         "example_outcome": "little tree cover"
        },
        "geometry": {
@@ -614,6 +626,7 @@ data:
         "commodity": "cocoa",
         "country": "PER",
         "declared_ha": 4.0,
+        "tonnes": 3.6,
         "example_outcome": "intact tree cover"
        },
        "geometry": {
@@ -670,7 +683,9 @@ data:
      *      {{PLOTS}}      SQL with h0, h8, h10 and grp (the plot id), one plot per
      *                     feature, filled with H3 resolution-10 cells by glen's
      *                     own helper (app/shape-area.js);
-     *      {{PLOT_ATTRS}} SQL with plot, supplier, commodity and polygon_ha;
+     *      {{PLOT_ATTRS}} SQL with plot, supplier, commodity, polygon_ha and
+     *                     tonnes (annual volume, from a column such as tonnes,
+     *                     or NULL);
      *      {{H0}}         a filter on the hive partition column, h0 IN (...),
      *                     listing the resolution-0 cells of the plots' vertices.
      *                     With literal values DuckDB opens only those partition
@@ -703,6 +718,12 @@ data:
     const ID_COLUMNS = ['plot_id', 'plotid', 'plot', 'id', 'name', 'farm_id'];
     const SUPPLIER_COLUMNS = ['supplier', 'cooperative', 'producer', 'owner'];
     const COMMODITY_COLUMNS = ['commodity', 'crop', 'product'];
+    // Annual volume in tonnes. A value that is not a number is read as missing.
+    const VOLUME_COLUMNS = ['tonnes', 'tonnage', 'volume_t', 'quantity_t', 'volume', 'quantity'];
+    const sqlNumber = (v) => {
+        const n = Number(String(v ?? '').replace(/,/g, ''));
+        return v != null && String(v).trim() !== '' && Number.isFinite(n) && n > 0 ? String(n) : 'NULL';
+    };
 
     const sqlText = s => `'${String(s ?? '').replace(/'/g, "''")}'`;
     const pick = (props, names) => {
@@ -803,7 +824,8 @@ data:
         { key: 'clear', prefix: 'No loss', color: '#2e7d32' },
         { key: 'open', prefix: 'Little tree cover', color: '#9e9e9e' },
     ];
-    const PENDING_COLOR = '#f2c94c';
+    // Plots with no screen result: the screen is running, or another metric is in focus.
+    const PENDING_COLOR = '#1565c0';
     const statusOf = (text) => STATUSES.find(st => String(text || '').startsWith(st.prefix)) || null;
 
     /** The legend of statuses with their counts, drawn in the report card. */
@@ -918,12 +940,12 @@ data:
         const line = (label, v) => (v == null || v === '' ? '' : `<tr><th>${esc(label)}</th><td>${esc(v)}</td></tr>`);
         const fileRows = Object.entries(attrs).filter(([k]) => k !== '__plot').map(([k, v]) => line(k, typeof v === 'object' ? JSON.stringify(v) : v)).join('');
         const file = fileRows ? `<div class="eudr-popup-sub">From the file</div><table>${fileRows}</table>` : '';
-        if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>The screen has not finished.</div>${file}</div>`;
+        if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>The tree cover loss status shows here once the EUDR screen has run.</div>${file}</div>`;
         return `<div class="eudr-popup"><strong>${esc(row.plot)}</strong>
           <div style="color:${statusOf(row.status)?.color || '#666'};font-weight:600">${esc(row.status)}</div>
           <table>${line('Supplier', row.supplier)}${line('Commodity', row.commodity)}${line('Area (ha)', row.polygon_ha)}
           ${line('Tree cover 2020 (%)', row.tree_cover_2020_pct)}${line('Loss after cutoff (ha)', row.loss_after_cutoff_ha)}
-          ${line('Last loss year', row.last_year)}</table>${file}</div>`;
+          ${line('Last loss year', row.last_year)}${line('Volume (t per year)', row.tonnes)}${line('Loss per tonne (m²)', row.loss_m2_per_t)}</table>${file}</div>`;
     }
 
     export default {
@@ -985,13 +1007,13 @@ data:
                     });
                 if (!feats.length) { plots = null; plotMap.clear(); return; }
                 const grouped = groupedAoi(feats, '__plot');
-                const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)})`);
+                const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)}, ${sqlNumber(pick(f.properties, VOLUME_COLUMNS))})`);
                 plots = {
                     features: feats,
                     name: rec.displayName || null,
                     sql: grouped.sql,
                     h0: h0Filter(feats),
-                    attrs: `SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha)`,
+                    attrs: `SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`,
                 };
                 // The plugin's own layer replaces glen's drawing of the file, so a
                 // click opens one popup, with the results and the file's columns.
@@ -1007,7 +1029,7 @@ data:
             ctx.reportToken('H0', ({ subject }) => (isUpload(subject) ? plots.h0 : 'TRUE'));
             ctx.reportToken('PLOT_ATTRS', ({ subject }) => (isUpload(subject)
                 ? plots.attrs
-                : "SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha"));
+                : "SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha, CAST(NULL AS DOUBLE) AS tonnes"));
 
             ctx.addPrompt(`## Notice
 
@@ -1158,6 +1180,39 @@ data:
           "options": {
             "controls": [
               {
+                "id": "focus",
+                "label": "Metric",
+                "token": "FOCUS",
+                "control": "select",
+                "default": "eudr",
+                "options": [
+                  {
+                    "value": "eudr",
+                    "label": "EUDR tree cover loss screen"
+                  },
+                  {
+                    "value": "sites",
+                    "label": "Protected and community lands"
+                  },
+                  {
+                    "value": "carbon",
+                    "label": "Carbon"
+                  },
+                  {
+                    "value": "msa",
+                    "label": "Mean species abundance"
+                  },
+                  {
+                    "value": "glam",
+                    "label": "GLAM land use footprint"
+                  },
+                  {
+                    "value": "all",
+                    "label": "All metrics"
+                  }
+                ]
+              },
+              {
                 "id": "tc",
                 "label": "Tree cover threshold",
                 "token": "TC_MIN",
@@ -1176,7 +1231,14 @@ data:
                     "value": "50",
                     "label": "50%"
                   }
-                ]
+                ],
+                "when": {
+                  "focus": [
+                    "all",
+                    "eudr",
+                    "carbon"
+                  ]
+                }
               },
               {
                 "id": "loss",
@@ -1206,7 +1268,14 @@ data:
                       "LOSS_LABEL": "5% of plot cells"
                     }
                   }
-                ]
+                ],
+                "when": {
+                  "focus": [
+                    "all",
+                    "eudr",
+                    "carbon"
+                  ]
+                }
               },
               {
                 "id": "class",
@@ -1306,7 +1375,13 @@ data:
                       "CLASS_LABEL": "Managed forest Intense"
                     }
                   }
-                ]
+                ],
+                "when": {
+                  "focus": [
+                    "all",
+                    "glam"
+                  ]
+                }
               },
               {
                 "id": "msa",
@@ -1336,7 +1411,13 @@ data:
                       "MSA_LABEL": "Warm-blooded vertebrates"
                     }
                   }
-                ]
+                ],
+                "when": {
+                  "focus": [
+                    "all",
+                    "msa"
+                  ]
+                }
               },
               {
                 "id": "carbon",
@@ -1366,7 +1447,43 @@ data:
                       "CARBON_LABEL": "Manageable carbon in 2018"
                     }
                   }
-                ]
+                ],
+                "when": {
+                  "focus": [
+                    "all",
+                    "carbon"
+                  ]
+                }
+              },
+              {
+                "id": "amort",
+                "label": "Years to spread loss over",
+                "token": "AMORT",
+                "control": "segmented",
+                "default": "20",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1 year",
+                    "tokens": {
+                      "AMORT_LABEL": "1 year, so all loss falls on one year of volume"
+                    }
+                  },
+                  {
+                    "value": "20",
+                    "label": "20 years",
+                    "tokens": {
+                      "AMORT_LABEL": "20 years, as in the GHG Protocol"
+                    }
+                  }
+                ],
+                "when": {
+                  "focus": [
+                    "all",
+                    "eudr",
+                    "carbon"
+                  ]
+                }
               }
             ]
           }
@@ -1461,6 +1578,20 @@ data:
               "format": "ha"
             },
             {
+              "type": "number",
+              "query": "plots",
+              "field": "pct_tonnes_loss",
+              "label": "Share of volume from plots with loss (%)",
+              "format": "int"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_loss_m2_per_t",
+              "label": "Loss after 2020 per tonne in square metres",
+              "format": "num1"
+            },
+            {
               "type": "plot-status",
               "query": "plots",
               "title": "Plots by status"
@@ -1499,6 +1630,16 @@ data:
                 {
                   "field": "supplier",
                   "label": "Supplier"
+                },
+                {
+                  "field": "tonnes",
+                  "label": "Volume (t per year)",
+                  "format": "num1"
+                },
+                {
+                  "field": "loss_m2_per_t",
+                  "label": "Loss per tonne (m²)",
+                  "format": "num1"
                 }
               ]
             },
@@ -1523,7 +1664,13 @@ data:
               ]
             }
           ],
-          "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog."
+          "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume.",
+          "when": {
+            "focus": [
+              "all",
+              "eudr"
+            ]
+          }
         },
         {
           "id": "suppliers",
@@ -1602,11 +1749,32 @@ data:
                   "field": "loss_ha",
                   "label": "Estimated loss after 2020 (ha)",
                   "format": "num1"
+                },
+                {
+                  "field": "tonnes",
+                  "label": "Volume (t per year)",
+                  "format": "num1"
+                },
+                {
+                  "field": "pct_tonnes_loss",
+                  "label": "Share of volume from plots with loss (%)",
+                  "format": "int"
+                },
+                {
+                  "field": "loss_m2_per_t",
+                  "label": "Loss per tonne (m²)",
+                  "format": "num1"
                 }
               ]
             }
           ],
-          "method": "Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload."
+          "method": "Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload.",
+          "when": {
+            "focus": [
+              "all",
+              "eudr"
+            ]
+          }
         },
         {
           "id": "context",
@@ -1663,7 +1831,14 @@ data:
               ]
             }
           ],
-          "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0."
+          "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0.",
+          "when": {
+            "focus": [
+              "all",
+              "eudr",
+              "sites"
+            ]
+          }
         },
         {
           "id": "carbon",
@@ -1691,6 +1866,13 @@ data:
               "format": "int"
             },
             {
+              "type": "number",
+              "query": "plots",
+              "field": "total_co2_kg_per_t",
+              "label": "CO₂ from loss after 2020 per tonne in kilograms",
+              "format": "num1"
+            },
+            {
               "type": "table",
               "query": "plots",
               "columns": [
@@ -1712,17 +1894,33 @@ data:
                   "field": "carbon_on_loss_t",
                   "label": "t C on loss after 2020",
                   "format": "int"
+                },
+                {
+                  "field": "tonnes",
+                  "label": "Volume (t per year)",
+                  "format": "num1"
+                },
+                {
+                  "field": "co2_kg_per_t",
+                  "label": "kg CO₂ per tonne",
+                  "format": "num1"
                 }
               ]
             }
           ],
-          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. It is a stock at risk, not an emissions estimate. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero."
+          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. It is a stock at risk, not an emissions estimate. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume.",
+          "when": {
+            "focus": [
+              "all",
+              "carbon"
+            ]
+          }
         },
         {
-          "id": "footprint",
-          "label": "Biodiversity footprint",
+          "id": "msa",
+          "label": "Mean species abundance footprint",
           "color": "#2e7d32",
-          "blurb": "Two standard footprints of one year of occupying the plots: GLOBIO mean species abundance and the UNEP GLAM 1.0 land use factors.",
+          "blurb": "The GLOBIO mean species abundance lost on the plots, against an undisturbed reference.",
           "queries": {
             "plots": {
               "file": "sql/footprint_table.sql"
@@ -1739,6 +1937,61 @@ data:
             {
               "type": "number",
               "query": "plots",
+              "field": "total_msa_m2_per_t",
+              "label": "MSA loss per tonne in square metres",
+              "format": "num1"
+            },
+            {
+              "type": "table",
+              "query": "plots",
+              "columns": [
+                {
+                  "field": "plot",
+                  "label": "Plot"
+                },
+                {
+                  "field": "ecoregion",
+                  "label": "Ecoregion"
+                },
+                {
+                  "field": "msa",
+                  "label": "MSA"
+                },
+                {
+                  "field": "msa_loss_ha",
+                  "label": "MSA loss (ha)",
+                  "format": "num1"
+                },
+                {
+                  "field": "msa_m2_per_t",
+                  "label": "MSA loss per tonne (m²)",
+                  "format": "num1"
+                }
+              ]
+            }
+          ],
+          "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. MSA is the mean abundance of original species relative to their abundance in undisturbed land, so MSA loss is in hectare-equivalents of intact land lost. It counts only losses against that reference and does not observe species on the plot. MSA loss per tonne divides one year of occupation by the plot's annual volume, so it is not amortised.",
+          "when": {
+            "focus": [
+              "all",
+              "msa"
+            ]
+          }
+        },
+        {
+          "id": "glam",
+          "label": "GLAM land use footprint",
+          "color": "#00796b",
+          "blurb": "The UNEP GLAM 1.0 footprint of one year of occupying the plots, as the potentially disappeared fraction of species.",
+          "queries": {
+            "plots": {
+              "file": "sql/footprint_table.sql"
+            }
+          },
+          "cards": [
+            {
+              "type": "number",
+              "query": "plots",
               "field": "total_glam_regional_updf",
               "label": "GLAM regional footprint in µPDF·yr",
               "format": "num1"
@@ -1748,6 +2001,13 @@ data:
               "query": "plots",
               "field": "total_glam_global_npdf",
               "label": "GLAM global footprint in nPDF·yr",
+              "format": "num1"
+            },
+            {
+              "type": "number",
+              "query": "plots",
+              "field": "total_glam_regional_npdf_per_t",
+              "label": "GLAM regional footprint per tonne in nPDF·yr",
               "format": "num1"
             },
             {
@@ -1767,15 +2027,6 @@ data:
                   "label": "Ecoregion"
                 },
                 {
-                  "field": "msa",
-                  "label": "MSA"
-                },
-                {
-                  "field": "msa_loss_ha",
-                  "label": "MSA loss (ha)",
-                  "format": "num1"
-                },
-                {
                   "field": "glam_regional_updf",
                   "label": "GLAM regional (µPDF·yr)"
                 },
@@ -1786,11 +2037,27 @@ data:
                 {
                   "field": "glam_factor",
                   "label": "GLAM factor"
+                },
+                {
+                  "field": "glam_regional_npdf_per_t",
+                  "label": "GLAM regional per tonne (nPDF·yr)",
+                  "format": "num1"
+                },
+                {
+                  "field": "glam_global_ppdf_per_t",
+                  "label": "GLAM global per tonne (pPDF·yr)",
+                  "format": "num1"
                 }
               ]
             }
           ],
-          "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Your browser fetches the factor table, CF_domain.csv, from Zenodo when the page opens. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. Both footprints count only losses against an undisturbed reference, and neither observes species on the plot."
+          "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). Your browser fetches the factor table, CF_domain.csv, from Zenodo when the page opens. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised.",
+          "when": {
+            "focus": [
+              "all",
+              "glam"
+            ]
+          }
         }
       ],
       "collections": [
@@ -2032,17 +2299,22 @@ data:
   sql--assumptions.sql: |
     -- Every choice the results depend on, with its current value and its basis.
     -- The values come from the app's settings, so this table changes with them.
-    SELECT * FROM (VALUES
-      ('Cutoff date', '31 December {{CUTOFF}}', 'Set by the EU Deforestation Regulation (Article 2). Not adjustable.'),
-      ('Forest in {{CUTOFF}}', 'Hansen tree cover in 2000 less loss 2001–{{CUTOFF}}', 'A stand-in. The EU reference map, JRC Global Forest Cover 2020, is not yet in the catalog (geo-workflows#1152).'),
-      ('Tree cover threshold', '{{TC_MIN}}% mean canopy cover', 'Plots below it are reported as having little tree cover in {{CUTOFF}}. The FAO forest definition the regulation uses is 10% canopy cover on more than 0.5 ha.'),
-      ('Loss threshold', '{{LOSS_LABEL}}', 'Loss after the cutoff at or above this share of the plot cells flags the plot.'),
-      ('Loss record', 'Hansen Global Forest Change v1.13, loss years 2021–2025', 'Annual. Alerts for recent months (RADD) are not yet in the catalog (geo-workflows#1154).'),
-      ('Spatial resolution', 'H3 resolution 8, about 74 ha', 'Plots take the values of the cells they fall in, so a small plot reports loss in its surroundings. Finer cells are requested.'),
-      ('Land use class for GLAM', '{{CLASS_LABEL}}', 'Sets the GLAM occupation factor. The class changes the footprint by up to five times in our tests.'),
-      ('Species group for MSA', '{{MSA_LABEL}}', 'GLOBIO 4 mean species abundance in 2015.'),
-      ('Carbon layer', '{{CARBON_LABEL}}', 'Conservation International carbon density 2018, licensed for non-commercial use only.')
-    ) t(assumption, value, basis)
+    -- Each row lists the metrics it applies to, and only the chosen metric's rows show.
+    SELECT assumption, value, basis FROM (VALUES
+      ('Cutoff date', '31 December {{CUTOFF}}', 'Set by the EU Deforestation Regulation (Article 2). Not adjustable.', 'eudr carbon'),
+      ('Forest in {{CUTOFF}}', 'Hansen tree cover in 2000 less loss 2001–{{CUTOFF}}', 'A stand-in. The EU reference map, JRC Global Forest Cover 2020, is not yet in the catalog (geo-workflows#1152).', 'eudr carbon'),
+      ('Tree cover threshold', '{{TC_MIN}}% mean canopy cover', 'Plots below it are reported as having little tree cover in {{CUTOFF}}. The FAO forest definition the regulation uses is 10% canopy cover on more than 0.5 ha.', 'eudr carbon'),
+      ('Loss threshold', '{{LOSS_LABEL}}', 'Loss after the cutoff at or above this share of the plot cells flags the plot.', 'eudr carbon'),
+      ('Loss record', 'Hansen Global Forest Change v1.13, loss years 2021–2025', 'Annual. Alerts for recent months (RADD) are not yet in the catalog (geo-workflows#1154).', 'eudr carbon'),
+      ('Spatial resolution', 'H3 resolution 8, about 74 ha, and 9 to 10 for protected and community lands', 'Plots take the values of the cells they fall in, so a small plot reports conditions in its surroundings. Finer cells are requested.', 'eudr sites carbon msa glam'),
+      ('Land use class for GLAM', '{{CLASS_LABEL}}', 'Sets the GLAM occupation factor. The class changes the footprint by up to five times in our tests.', 'glam'),
+      ('Species group for MSA', '{{MSA_LABEL}}', 'GLOBIO 4 mean species abundance in 2015.', 'msa'),
+      ('Carbon layer', '{{CARBON_LABEL}}', 'Conservation International carbon density 2018, licensed for non-commercial use only.', 'carbon'),
+      ('Volume', 'Tonnes per year from each plot, read from the upload', 'Read from a column named tonnes, tonnage, volume_t, quantity_t, volume or quantity. Plots without one have no per-tonne results and are left out of per-tonne totals.', 'eudr carbon msa glam'),
+      ('Allocation', 'All of a plot''s results go to its volume', 'Each plot is taken to produce one commodity. Co-products and intercropping are not split.', 'eudr carbon msa glam'),
+      ('Amortisation of loss', '{{AMORT_LABEL}}', 'Loss after the cutoff and its carbon are divided by this many years before dividing by annual volume. The GHG Protocol Land Sector and Removals Guidance spreads land use change over 20 years. MSA and GLAM are footprints of one year of occupation and are not amortised.', 'eudr carbon')
+    ) t(assumption, value, basis, metrics)
+    WHERE '{{FOCUS}}' = 'all' OR list_contains(string_split(metrics, ' '), '{{FOCUS}}')
   sql--carbon_plots.sql: |
     -- Carbon stock on each plot, and on the land the screen estimates was lost
     -- after the cutoff. The carbon layer holds tonnes of carbon per resolution-9
@@ -2063,18 +2335,24 @@ data:
       FROM p8 LEFT JOIN c USING (h0, h8)
       GROUP BY p8.plot
     ),
-    s AS (SELECT plot, polygon_ha, loss_after_cutoff_ha, status FROM ({{SCREEN}}))
+    s AS (SELECT plot, polygon_ha, loss_after_cutoff_ha, tonnes, status FROM ({{SCREEN}}))
     SELECT s.plot,
            round(d.t_per_ha, 0) AS carbon_t_per_ha,
            round(d.t_per_ha * s.polygon_ha, 0) AS carbon_t,
            round(d.t_per_ha * s.loss_after_cutoff_ha, 0) AS carbon_on_loss_t,
+           s.tonnes,
+           -- Carbon on land lost after the cutoff as CO2 (44/12 of carbon), in kg
+           -- per tonne of annual volume, spread over the amortisation period.
+           round(d.t_per_ha * s.loss_after_cutoff_ha * 44 / 12 * 1000 / {{AMORT}} / s.tonnes, 1) AS co2_kg_per_t,
            s.status
     FROM s JOIN d USING (plot)
     ORDER BY carbon_on_loss_t DESC, s.plot
   sql--carbon_table.sql: |
     SELECT *,
            sum(carbon_t) OVER () AS total_carbon_t,
-           sum(carbon_on_loss_t) OVER () AS total_carbon_on_loss_t
+           sum(carbon_on_loss_t) OVER () AS total_carbon_on_loss_t,
+           round(sum(carbon_on_loss_t) FILTER (WHERE tonnes IS NOT NULL) OVER () * 44 / 12 * 1000 / {{AMORT}}
+                 / nullif(sum(tonnes) OVER (), 0), 1) AS total_co2_kg_per_t
     FROM ({{CARBON}})
     ORDER BY carbon_on_loss_t DESC, plot
   sql--context_plots.sql: |
@@ -2200,6 +2478,10 @@ data:
            round(s.tc2000 * greatest(1 - s.pre, 0), 0) AS tree_cover_2020_pct,
            round(s.post, 3) AS loss_after_cutoff_share,
            round(s.post * a.polygon_ha, 1) AS loss_after_cutoff_ha,
+           a.tonnes,
+           -- Loss after the cutoff per tonne of annual volume, in square metres,
+           -- spread over the amortisation period.
+           round(s.post * a.polygon_ha * 1e4 / {{AMORT}} / a.tonnes, 2) AS loss_m2_per_t,
            CAST(s.last_year AS VARCHAR) AS last_year,
            CASE
              WHEN s.post >= {{LOSS_MIN}} THEN 'Tree cover loss after {{CUTOFF}}'
@@ -2210,13 +2492,19 @@ data:
     ORDER BY CASE WHEN s.post >= {{LOSS_MIN}} THEN 0 ELSE 1 END, s.post DESC, s.plot
   sql--eudr_table.sql: |
     -- The screen's rows, with the totals over all plots on every row for the
-    -- number cards, so the section runs the screen once.
+    -- number cards, so the section runs the screen once. Volume totals count only
+    -- plots with a volume in the upload.
     SELECT *,
            count(*) OVER () AS plots,
            count(*) FILTER (WHERE status LIKE 'Tree cover loss%') OVER () AS plots_loss,
            count(*) FILTER (WHERE status LIKE 'No loss%') OVER () AS plots_clear,
            count(*) FILTER (WHERE status LIKE 'Little tree cover%') OVER () AS plots_open,
-           sum(loss_after_cutoff_ha) OVER () AS loss_ha
+           sum(loss_after_cutoff_ha) OVER () AS loss_ha,
+           sum(tonnes) OVER () AS total_tonnes,
+           round(100 * sum(tonnes) FILTER (WHERE status LIKE 'Tree cover loss%') OVER ()
+                 / nullif(sum(tonnes) OVER (), 0), 0) AS pct_tonnes_loss,
+           round(sum(loss_after_cutoff_ha) FILTER (WHERE tonnes IS NOT NULL) OVER () * 1e4 / {{AMORT}}
+                 / nullif(sum(tonnes) OVER (), 0), 2) AS total_loss_m2_per_t
     FROM ({{SCREEN}})
     ORDER BY CASE WHEN status LIKE 'Tree cover loss%' THEN 0 ELSE 1 END, loss_after_cutoff_share DESC, plot
   sql--footprint_plots.sql: |
@@ -2232,7 +2520,7 @@ data:
     wt AS (SELECT *, n / sum(n) OVER (PARTITION BY plot) AS wt FROM w),
     a AS ({{PLOT_ATTRS}}),
     cls AS (
-      SELECT plot, commodity, polygon_ha,
+      SELECT plot, commodity, polygon_ha, tonnes,
              CASE WHEN '{{CLASS}}' <> 'auto' THEN '{{CLASS}}'
                   ELSE CASE lower(coalesce(commodity, ''))
                          WHEN 'oil palm' THEN 'Plantation_Intense'
@@ -2276,17 +2564,25 @@ data:
            round(sum(pe.wt * f.CF_occ_avg_glo) * c.polygon_ha * 1e4 * 1e9, 4) AS glam_global_npdf,
            CASE WHEN bool_or(f.quality_reg IS NULL) THEN 'No factor'
                 WHEN bool_or(f.quality_reg <> 'original') THEN 'Proxy'
-                ELSE 'Original' END AS glam_factor
+                ELSE 'Original' END AS glam_factor,
+           c.tonnes,
+           -- Per tonne of annual volume: MSA loss in square metres, GLAM regional
+           -- in nano PDF.yr and GLAM global in pico PDF.yr.
+           round(c.polygon_ha * (1 - sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0)) * 1e4 / c.tonnes, 1) AS msa_m2_per_t,
+           round(sum(pe.wt * f.CF_occ_avg_reg) * c.polygon_ha * 1e4 * 1e9 / c.tonnes, 2) AS glam_regional_npdf_per_t,
+           round(sum(pe.wt * f.CF_occ_avg_glo) * c.polygon_ha * 1e4 * 1e12 / c.tonnes, 1) AS glam_global_ppdf_per_t
     FROM cls c
     JOIN pe USING (plot)
     LEFT JOIN cf f ON lower(strip_accents(trim(pe.eco))) = lower(strip_accents(trim(f.eco_name))) AND f.habitat = c.class
-    GROUP BY c.plot, c.commodity, c.class, c.polygon_ha
+    GROUP BY c.plot, c.commodity, c.class, c.polygon_ha, c.tonnes
     ORDER BY c.plot
   sql--footprint_table.sql: |
     SELECT *,
            sum(msa_loss_ha) OVER () AS total_msa_loss_ha,
            sum(glam_regional_updf) OVER () AS total_glam_regional_updf,
-           sum(glam_global_npdf) OVER () AS total_glam_global_npdf
+           sum(glam_global_npdf) OVER () AS total_glam_global_npdf,
+           round(sum(msa_loss_ha) FILTER (WHERE tonnes IS NOT NULL) OVER () * 1e4 / nullif(sum(tonnes) OVER (), 0), 1) AS total_msa_m2_per_t,
+           round(sum(glam_regional_updf) FILTER (WHERE tonnes IS NOT NULL) OVER () * 1e3 / nullif(sum(tonnes) OVER (), 0), 2) AS total_glam_regional_npdf_per_t
     FROM ({{FOOTPRINT}})
     ORDER BY plot
   sql--loss_by_year.sql: |
@@ -2310,8 +2606,9 @@ data:
     GROUP BY ls.loss_year
     ORDER BY ls.loss_year
   sql--suppliers.sql: |
-    -- The screen rolled up by supplier: plots and hectares by status. A plot with
-    -- no supplier in the upload is counted under "No supplier given".
+    -- The screen rolled up by supplier: plots, hectares and volume by status. A
+    -- plot with no supplier in the upload is counted under "No supplier given".
+    -- Volume and loss per tonne count only plots with a volume in the upload.
     WITH s AS ({{SCREEN}})
     SELECT coalesce(nullif(supplier, ''), 'No supplier given') AS supplier,
            string_agg(DISTINCT nullif(commodity, ''), ', ') AS commodities,
@@ -2322,7 +2619,10 @@ data:
            count(*) FILTER (WHERE status LIKE 'Little tree cover%') AS plots_open,
            round(100.0 * count(*) FILTER (WHERE status LIKE 'Tree cover loss%') / count(*), 0) AS pct_plots_loss,
            round(sum(polygon_ha) FILTER (WHERE status LIKE 'Tree cover loss%'), 1) AS area_loss_ha,
-           round(sum(loss_after_cutoff_ha), 1) AS loss_ha
+           round(sum(loss_after_cutoff_ha), 1) AS loss_ha,
+           round(sum(tonnes), 1) AS tonnes,
+           round(100 * sum(tonnes) FILTER (WHERE status LIKE 'Tree cover loss%') / nullif(sum(tonnes), 0), 0) AS pct_tonnes_loss,
+           round(sum(loss_after_cutoff_ha) FILTER (WHERE tonnes IS NOT NULL) * 1e4 / {{AMORT}} / nullif(sum(tonnes), 0), 2) AS loss_m2_per_t
     FROM s
     GROUP BY ALL
     ORDER BY pct_plots_loss DESC, plots DESC, supplier
@@ -2333,6 +2633,10 @@ data:
     ## Purpose
 
     This app screens a set of plots, the user's uploaded polygons, against open global maps. The Screen tab runs five analyses on the plots: an EUDR screen for tree cover loss after 31 December 2020, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon on the plots, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). The map colours each plot by its screen status, and a Suppliers section sums the screen over each supplier's plots. The user should need no expertise. Your job is to explain the results, choose sensible assumptions for them, say what you chose and why, and help them check any number.
+
+    ## Metric
+
+    The Metric setting (`FOCUS`) chooses which sections show: the EUDR tree cover loss screen with the supplier rollup and protected and community lands, protected and community lands alone, carbon, mean species abundance, the GLAM footprint, or all metrics. Hidden sections do not run, and only the settings and assumptions of the chosen metric show. When the user asks about a metric that is hidden, switch to it with `create_control` and `value`, and say so.
 
     ## Assumptions
 

@@ -10,7 +10,7 @@ w AS (SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL),
 wt AS (SELECT *, n / sum(n) OVER (PARTITION BY plot) AS wt FROM w),
 a AS ({{PLOT_ATTRS}}),
 cls AS (
-  SELECT plot, commodity, polygon_ha,
+  SELECT plot, commodity, polygon_ha, tonnes,
          CASE WHEN '{{CLASS}}' <> 'auto' THEN '{{CLASS}}'
               ELSE CASE lower(coalesce(commodity, ''))
                      WHEN 'oil palm' THEN 'Plantation_Intense'
@@ -54,9 +54,15 @@ SELECT c.plot, c.commodity, c.class,
        round(sum(pe.wt * f.CF_occ_avg_glo) * c.polygon_ha * 1e4 * 1e9, 4) AS glam_global_npdf,
        CASE WHEN bool_or(f.quality_reg IS NULL) THEN 'No factor'
             WHEN bool_or(f.quality_reg <> 'original') THEN 'Proxy'
-            ELSE 'Original' END AS glam_factor
+            ELSE 'Original' END AS glam_factor,
+       c.tonnes,
+       -- Per tonne of annual volume: MSA loss in square metres, GLAM regional
+       -- in nano PDF.yr and GLAM global in pico PDF.yr.
+       round(c.polygon_ha * (1 - sum(pe.wt * pe.msa) / nullif(sum(pe.wt) FILTER (WHERE pe.msa IS NOT NULL), 0)) * 1e4 / c.tonnes, 1) AS msa_m2_per_t,
+       round(sum(pe.wt * f.CF_occ_avg_reg) * c.polygon_ha * 1e4 * 1e9 / c.tonnes, 2) AS glam_regional_npdf_per_t,
+       round(sum(pe.wt * f.CF_occ_avg_glo) * c.polygon_ha * 1e4 * 1e12 / c.tonnes, 1) AS glam_global_ppdf_per_t
 FROM cls c
 JOIN pe USING (plot)
 LEFT JOIN cf f ON lower(strip_accents(trim(pe.eco))) = lower(strip_accents(trim(f.eco_name))) AND f.habitat = c.class
-GROUP BY c.plot, c.commodity, c.class, c.polygon_ha
+GROUP BY c.plot, c.commodity, c.class, c.polygon_ha, c.tonnes
 ORDER BY c.plot

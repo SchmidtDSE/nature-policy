@@ -5,6 +5,10 @@ resolution-8 cell chosen from the catalog's Hansen layers so that the example
 covers each outcome of the screen: tree cover lost after 2020, intact tree
 cover, loss before 2020 and land with little tree cover in 2000. The cells and
 the SQL that chose them are recorded in app/data/README.md.
+
+Each plot also has an invented annual volume, `tonnes`: its declared area
+times a typical yield (YIELD_T_PER_HA) times a random factor between 0.8 and
+1.2. Cocoa is dry beans and oil palm is fresh fruit bunches.
 """
 import json
 import math
@@ -29,6 +33,11 @@ PLOTS = [
 ]
 
 
+# Typical yields in tonnes per hectare per year, by commodity and country:
+# dry cocoa beans in Côte d'Ivoire and Peru, oil palm fresh fruit bunches in Indonesia.
+YIELD_T_PER_HA = {("cocoa", "CIV"): 0.5, ("cocoa", "PER"): 0.8, ("oil palm", "IDN"): 17.0}
+
+
 def polygon(lat, lng, ha, rng):
     """An irregular heptagon of about `ha` hectares centred on (lat, lng)."""
     r_m = math.sqrt(ha * 1e4 / math.pi)
@@ -46,12 +55,15 @@ def polygon(lat, lng, ha, rng):
 
 def main():
     rng = random.Random(2020)
+    volume_rng = random.Random(2021)
     feats = []
     for pid, sup, com, iso, lat, lng, ha, outcome in PLOTS:
         feats.append({
             "type": "Feature",
             "properties": {"plot_id": pid, "supplier": sup, "commodity": com, "country": iso,
-                           "declared_ha": ha, "example_outcome": outcome},
+                           "declared_ha": ha,
+                           "tonnes": round(ha * YIELD_T_PER_HA[(com, iso)] * volume_rng.uniform(0.8, 1.2), 1),
+                           "example_outcome": outcome},
             "geometry": polygon(lat, lng, ha, rng),
         })
     out = Path(__file__).resolve().parent.parent / "app" / "data" / "example-plots.geojson"
