@@ -1,9 +1,11 @@
 # Public deployment of the plot screen at https://eudr.nrp-nautilus.io.
 #
-# The app is static. Its SQL runs in the visitor's browser (geo-query-wasm),
-# and its chat uses the visitor's own OpenRouter key, so the pod holds no
-# secrets and proxies nothing. The repository is private, so the app's files
-# come from the eudr-content ConfigMap (scripts/generate-configmap.sh).
+# The report's SQL runs on the lab's geo-query server in this namespace
+# (mcp-server-duckdb). nginx proxies /api/mcp to it and attaches its bearer
+# token, so the browser never holds the token. The chat uses the visitor's own
+# OpenRouter key. The repository is private, so the app's files come from the
+# eudr-content ConfigMap (scripts/generate-configmap.sh). The shared nginx
+# snippets are glen-template's nginx-v3, fetched by commit (glen-ops#340).
 # Namespace biodiversity is on NRP's list for long-running Deployments.
 apiVersion: v1
 kind: ConfigMap
@@ -11,21 +13,16 @@ metadata:
   name: eudr-nginx
   namespace: biodiversity
 data:
-  default.conf: |
-    types {
-        text/markdown md;
-        application/geo+json geojson;
-        text/plain sql;
-    }
+  nginx.conf.template: |
+    include /etc/nginx/glen/limits.conf;
+
     server {
         listen 80;
         server_name _;
-        root /usr/share/nginx/html;
-        charset utf-8;
-        charset_types text/markdown text/plain application/javascript application/json application/geo+json;
-        add_header Cache-Control "no-cache" always;
-        location = /health { access_log off; return 200 "ok\n"; }
-        location / { try_files $uri $uri/ =404; }
+
+        include /etc/nginx/glen/base.conf;
+        include /etc/nginx/glen/mcp.conf;
+        include /etc/nginx/glen/spa.conf;
     }
 ---
 apiVersion: apps/v1
@@ -52,7 +49,7 @@ spec:
     spec:
       initContainers:
       - name: copy-content
-        image: busybox:1.37
+        image: alpine/git:2.52.0
         command:
         - sh
         - -ceu
@@ -63,37 +60,64 @@ spec:
             mkdir -p "$(dirname "$dest")"
             cp "$k" "$dest"
           done
+          git init -q /tmp/glen
+          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git 1f2240f3dc7e514458338f17e1106b8300042abb  # nginx-v3
+          git -C /tmp/glen checkout -q FETCH_HEAD
+          cp /tmp/glen/nginx/* /glen-nginx/
         resources:
-          requests: {cpu: "50m", memory: "32Mi"}
-          limits: {cpu: "100m", memory: "64Mi"}
+          requests: {cpu: "100m", memory: "128Mi"}
+          limits: {cpu: "200m", memory: "256Mi"}
         volumeMounts:
         - name: content
           mountPath: /content
           readOnly: true
         - name: html
           mountPath: /html
+        - name: glen-nginx
+          mountPath: /glen-nginx
       containers:
       - name: nginx
         image: nginx:1.31.9-alpine
         ports:
         - containerPort: 80
+        env:
+        - name: TMPDIR
+          value: "/tmp"
+        - name: GLEN_APP
+          value: "eudr"
+        - name: MCP_UPSTREAM
+          value: "http://mcp-server-duckdb.biodiversity.svc.cluster.local:8000"
+        - name: MCP_HOST
+          value: "duckdb-mcp.nrp-nautilus.io"
+        - name: MCP_TILES_SOURCE
+          value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
+        - name: MCP_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: duckdb-mcp-auth
+              key: MCP_AUTH_TOKEN
+        command: ["sh", "/glen-nginx/render.sh"]
         resources:
-          requests: {cpu: "100m", memory: "64Mi"}
-          limits: {cpu: "200m", memory: "128Mi"}
+          requests: {cpu: "100m", memory: "128Mi"}
+          limits: {cpu: "500m", memory: "256Mi"}
         volumeMounts:
         - name: html
           mountPath: /usr/share/nginx/html
+        - name: nginx-template
+          mountPath: /nginx-template
           readOnly: true
-        - name: nginx-conf
+        - name: nginx-conf-d
           mountPath: /etc/nginx/conf.d
+        - name: glen-nginx
+          mountPath: /glen-nginx
           readOnly: true
         livenessProbe:
           httpGet: {path: /health, port: 80}
-          initialDelaySeconds: 5
+          initialDelaySeconds: 10
           periodSeconds: 30
         readinessProbe:
           httpGet: {path: /health, port: 80}
-          initialDelaySeconds: 2
+          initialDelaySeconds: 5
           periodSeconds: 10
       volumes:
       - name: content
@@ -101,6 +125,10 @@ spec:
           name: eudr-content
       - name: html
         emptyDir: {}
-      - name: nginx-conf
+      - name: nginx-template
         configMap:
           name: eudr-nginx
+      - name: nginx-conf-d
+        emptyDir: {}
+      - name: glen-nginx
+        emptyDir: {}

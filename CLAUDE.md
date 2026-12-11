@@ -11,7 +11,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 ## Conventions
 
-- Queries run in the browser with DuckDB WebAssembly and may read only the catalog's buckets. Every read of an `h0=*` hex dataset needs `WHERE {{H0}}` after its `SEMI JOIN`, or the browser opens every partition and a screen takes minutes.
+- Queries run on the lab's geo-query server in the `biodiversity` namespace, through the app's own `/api/mcp` route, which attaches the server's token. The plots travel inside the SQL (`{{PLOTS}}`), and the uploaded file stays in the browser in a geo-query-wasm worker that runs no queries. Every read of an `h0=*` hex dataset needs `WHERE {{H0}}` after its `SEMI JOIN`, so that only the plots' partitions are opened.
 - Every assumption a result depends on is a setting, a row of `app/sql/assumptions.sql` and a sentence in its section's method text. Keep the three in step.
 - The app never says a plot or supplier is "compliant" or "deforestation-free". It is not a compliance certification.
 - Headings, titles and labels are plain noun phrases with no commas, colons or parentheticals. Text is in complete sentences.
@@ -19,7 +19,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 ## Testing
 
-Serve `app/` with `python3 -m http.server` and load it in a headless browser (Playwright). Accept the notice, upload `app/data/example-plots.geojson` through the Screen tab, and wait for every card to leave "Loading…". The 13 example plots take about two minutes with the Metric setting on all metrics. Check that no card says "This did not load".
+Serve `app/` with `python3 -m http.server` and load it in a headless browser (Playwright). Accept the notice, upload `app/data/example-plots.geojson` through the Screen tab, and wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with the Metric setting on all metrics. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
 
 ## Deployment
 

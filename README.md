@@ -8,7 +8,7 @@ The results are not a compliance certification, an audit or legal advice. `plan.
 
 `app/` is a GLEN v5 application (SchmidtDSE/glen v5.1.1). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the map of plots coloured by status and the GLAM factor table.
 
-The queries run in the visitor's browser with DuckDB WebAssembly (SchmidtDSE/geo-query-wasm), and they read public H3-indexed parquet files from the lab's data catalog. Uploaded plots stay in the browser.
+The queries run on the lab's geo-query server on NRP, and they read public H3-indexed parquet files from the lab's data catalog. The uploaded file stays in the browser. The plots' coordinates reach the server only inside the SQL of each query.
 
 To run it locally:
 
@@ -17,7 +17,7 @@ cd app
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000, accept the notice, and upload `data/example-plots.geojson` under Plots. A screen of the 13 example plots takes about two minutes.
+Then open http://localhost:8000, accept the notice, and upload `data/example-plots.geojson` under Plots. A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
 
 ## Methods
 
@@ -40,7 +40,7 @@ Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. La
 
 ## Deployment
 
-The app is served at https://eudr.nrp-nautilus.io from the `biodiversity` namespace on NRP Nautilus. The pod is a plain nginx server with no secrets, since the queries run in the browser and the chat uses the visitor's own OpenRouter key. The repository is private, so the app's files reach the pod in the `eudr-content` ConfigMap. After a change to `app/`:
+The app is served at https://eudr.nrp-nautilus.io from the `biodiversity` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `mcp-server-duckdb` query server in the same namespace and attaches that server's token from the `duckdb-mcp-auth` Secret. The chat uses the visitor's own OpenRouter key. The repository is private, so the app's files reach the pod in the `eudr-content` ConfigMap. After a change to `app/`:
 
 ```sh
 bash scripts/generate-configmap.sh

@@ -78,7 +78,7 @@
     "FOOTPRINT": {
       "file": "sql/footprint_plots.sql"
     },
-    "GLAM_CF": "read_csv('/upload/glam-cf-domain.csv', header = true, nullstr = 'NA')"
+    "GLAM_CF": "read_csv('https://zenodo.org/api/records/10114493/files/CF_domain.csv/content', encoding = 'latin-1', header = true, nullstr = 'NA')"
   },
   "subject": {
     "label": "Plots",
@@ -102,11 +102,17 @@
       "options": {
         "servers": [
           {
-            "worker": "geo-query-worker.js",
+            "url": "https://eudr.nrp-nautilus.io/api/mcp",
             "include": [
               "query",
               "register_hex_tiles",
               "get_hex_tile_status"
+            ]
+          },
+          {
+            "worker": "geo-query-worker.js",
+            "include": [
+              "query"
             ]
           }
         ]
@@ -115,7 +121,8 @@
     {
       "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/uploads.js",
       "options": {
-        "max_features": 5000
+        "max_features": 5000,
+        "storage": "browser"
       }
     },
     "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/draw.js",
@@ -444,7 +451,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>Upload a GeoJSON file of plot polygons, or download the <a href=\"data/example-plots.geojson\" download>example plots</a> and upload them. Each section below runs on your plots in your browser, and shows its SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
+          "html": "<p>Upload a GeoJSON file of plot polygons, or download the <a href=\"data/example-plots.geojson\" download>example plots</a> and upload them. Each section below runs its SQL on your plots on the lab's query server, and shows that SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
         }
       ]
     },
@@ -996,7 +1003,7 @@
           ]
         }
       ],
-      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). Your browser fetches the factor table, CF_domain.csv, from Zenodo when the page opens. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised.",
+      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised.",
       "when": {
         "focus": [
           "all",
