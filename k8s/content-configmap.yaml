@@ -1569,6 +1569,38 @@ data:
           ]
         },
         {
+          "collection_id": "fdap-2025b-cocoa-peru-2024",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-commodities/fdap-2025b/cocoa-peru-2024/stac-collection.json",
+          "group": "Cocoa",
+          "assets": [
+            {
+              "id": "cocoa-peru-2024-cog",
+              "display_name": "Cocoa probability in Peru in 2024",
+              "visible": false,
+              "legend_label": "Probability of cocoa trees"
+            }
+          ]
+        },
+        {
+          "collection_id": "cacao-ucayali",
+          "collection_url": "https://s3-west.nrp-nautilus.io/public-commodities/cacao-ucayali/collection.json",
+          "group": "Cocoa",
+          "assets": [
+            {
+              "id": "cacao-ucayali-pmtiles",
+              "display_name": "Cacao reference plots in Ucayali and Huánuco",
+              "visible": false,
+              "tooltip_fields": [
+                "COBERTURA",
+                "PROV",
+                "DIST",
+                "AREA",
+                "FECHA"
+              ]
+            }
+          ]
+        },
+        {
           "collection_id": "globio-msa-2015-overall",
           "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-overall/stac-collection.json",
           "group": "Biodiversity and carbon",
