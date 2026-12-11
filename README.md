@@ -29,7 +29,7 @@ Then open http://localhost:8000, accept the notice, and upload `data/example-plo
 | GLAM biodiversity footprint | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
 | Carbon emissions | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
 
-The Metrics menu at the top of the report turns each of these sections on or off, and a section turned off does not run. The map colours the plots by the first metric on show, or by the one whose "Colour the map by this metric" button was pressed. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
+Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Metrics menu at the top of the report turns each of these sections on or off, and a section turned off does not run. The map colours the plots by the first metric on show, or by the one whose "Colour the map by this metric" button was pressed. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
 
 Each section's Method panel in the app shows its SQL with the current settings filled in. The forest layers stand in for the EU reference map (JRC Global Forest Cover 2020) until it is in the catalog (boettiger-lab/geo-workflows#1152).
 

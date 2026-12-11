@@ -6,7 +6,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 - `app/layers-input.json` holds the report: settings (controls), sections, cards, tokens and map layers. Edit it with a short Python script that loads and dumps the JSON, so the file stays valid.
 - `app/sql/` holds every query. `*_plots.sql` files are tokens (`{{SCREEN}}`, `{{CONTEXT}}`, `{{CARBON}}`, `{{FOOTPRINT}}`) that the `*_table.sql` section queries select from. A section's number cards read window totals from its table query, so each section runs one query.
-- `app/eudr.js` builds the per-plot tokens (`{{PLOTS}}`, `{{PLOT_ATTRS}}`, `{{H0}}`), the notice and footer, the `{{METRICS}}` token that filters the assumptions to the sections on show in the Metrics menu (`report.section_menu`), the map of plots coloured by one metric (card type `plot-colour`, one per metric section, naming its `section`), and the GLAM factor table.
+- `app/eudr.js` builds the per-plot tokens (`{{PLOTS}}`, `{{PLOT_ATTRS}}`, `{{H0}}`) from an upload or from the areas drawn so far, which it makes the report's subject itself because glen's draw tool keeps one polygon, the notice and footer, the `{{METRICS}}` token that filters the assumptions to the sections on show in the Metrics menu (`report.section_menu`), the map of plots coloured by one metric (card type `plot-colour`, one per metric section, naming its `section`), and the GLAM factor table.
 - `scripts/make_example_plots.py` writes `app/data/example-plots.geojson`, which is invented data.
 
 ## Conventions

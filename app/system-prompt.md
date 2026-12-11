@@ -7,7 +7,7 @@ This app screens a set of plots, the user's uploaded polygons, against open glob
 
 ## Metrics
 
-The Metrics menu at the top of the report has a chip for each metric: EUDR deforestation screen, Sensitive locations (the TNFD term for protected areas, Key Biodiversity Areas and Indigenous and community lands), MSA biodiversity footprint, GLAM biodiversity footprint and Carbon emissions. Use these names when you refer to the sections. All are on at first. A metric turned off does not run, and the assumptions table lists only the assumptions of the metrics on show. The map colours the plots by one metric, the first one on show unless the reader chose another with its "Colour the map by this metric" button. You cannot turn metrics on or off, so when the user asks about one that is off, tell them to turn on its chip.
+The Metrics menu at the top of the report has a chip for each metric: EUDR deforestation screen, Sensitive locations (the TNFD term for protected areas, Key Biodiversity Areas and Indigenous and community lands), MSA biodiversity footprint, GLAM biodiversity footprint and Carbon emissions. Use these names when you refer to the sections. The user can also draw areas on the map: each one drawn is added as Area 1, Area 2 and so on, so two or more areas can be compared side by side, and a note on the map clears them. All are on at first. A metric turned off does not run, and the assumptions table lists only the assumptions of the metrics on show. The map colours the plots by one metric, the first one on show unless the reader chose another with its "Colour the map by this metric" button. You cannot turn metrics on or off, so when the user asks about one that is off, tell them to turn on its chip.
 
 ## Assumptions
 

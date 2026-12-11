@@ -116,6 +116,9 @@ const CSS = `
 .eudr-ramp-missing { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 6px; }
 .eudr-paint { border: 1px solid currentColor; border-radius: 4px; background: none; color: var(--report-c, #1565c0);
   font: inherit; font-weight: 600; padding: 2px 8px; margin-right: 4px; cursor: pointer; }
+.eudr-areas { position: absolute; top: 10px; left: 56px; z-index: 5; max-width: 260px; background: rgba(255,255,255,0.95);
+  color: #222; font-size: 13px; padding: 6px 10px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+.eudr-areas button { margin-top: 4px; border: 1px solid #888; border-radius: 4px; background: #fff; font: inherit; padding: 2px 8px; cursor: pointer; }
 .eudr-popup { font-size: 13px; }
 .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
 .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
@@ -290,6 +293,24 @@ function createPlotMap(map) {
     };
 }
 
+/** A note on the map with the number of drawn areas and a button to clear them. */
+function createAreaBox(map, onClear) {
+    if (!map) return { update() {} };
+    const box = document.createElement('div');
+    box.className = 'eudr-areas';
+    box.hidden = true;
+    map.getContainer().appendChild(box);
+    return {
+        update(n = 0) {
+            box.hidden = !n;
+            if (!n) return;
+            box.innerHTML = `<div>${n === 1 ? 'One area is drawn. Draw another to compare them.' : `${n} areas are drawn. Draw another to add it.`}</div>
+              <button type="button">Clear drawn areas</button>`;
+            box.querySelector('button').addEventListener('click', onClear);
+        },
+    };
+}
+
 /** The centre of a polygon's bounding box, where its dot goes. */
 function centre(geometry) {
     let w = 180, s = 90, e = -180, n = -90;
@@ -389,11 +410,9 @@ export default {
 
         // The last uploaded file's plots, kept until another file is read.
         let plots = null;
-        window.addEventListener('geojson-read', (e) => {
-            const rec = e.detail;
-            if (rec?.kind !== 'polygon' || !rec.geojson?.features) return;
+        const setPlots = (features, name) => {
             const seen = new Map();
-            const feats = rec.geojson.features
+            const feats = features
                 .filter(f => f?.geometry && (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon'))
                 .map((f, i) => {
                     let id = pick(f.properties, ID_COLUMNS) || `Plot ${i + 1}`;
@@ -402,20 +421,57 @@ export default {
                     if (n > 1) id = `${id} (${n})`;
                     return { ...f, properties: { ...f.properties, __plot: id } };
                 });
-            if (!feats.length) { plots = null; plotMap.clear(); return; }
+            if (!feats.length) { plots = null; plotMap.clear(); return null; }
             const grouped = groupedAoi(feats, '__plot');
             const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)}, ${sqlNumber(pick(f.properties, VOLUME_COLUMNS))})`);
             plots = {
                 features: feats,
-                name: rec.displayName || null,
+                name,
                 sql: grouped.sql,
                 h0: h0Filter(feats),
                 attrs: typedAttrs(`SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`),
             };
+            plotMap.show(feats, null);
+            return feats;
+        };
+
+        window.addEventListener('geojson-read', (e) => {
+            const rec = e.detail;
+            if (rec?.kind !== 'polygon' || !rec.geojson?.features) return;
+            drawnAreas.length = 0;
+            areaBox.update();
+            setPlots(rec.geojson.features, rec.displayName || null);
             // The plugin's own layer replaces glen's drawing of the file, so a
             // click opens one popup, with the results and the file's columns.
             if (rec.layerId) { try { ctx.map?.hideLayer(rec.layerId); } catch { /* still drawn */ } }
-            plotMap.show(feats, null);
+        });
+
+        // Drawn areas. glen's draw tool keeps one polygon, so the plugin keeps
+        // each one drawn as Area 1, Area 2 and so on, and makes them the
+        // report's subject as if they were an uploaded file of plots. Every
+        // section then has a row per area, and the map colours them.
+        const drawnAreas = [];
+        const areaBox = createAreaBox(ctx.map?.map, () => {
+            drawnAreas.length = 0;
+            areaBox.update();
+            plots = null;
+            plotMap.clear();
+            ctx.report?.clear?.({ source: 'draw' });
+        });
+        window.addEventListener('region-drawn', () => {
+            const geoms = ctx.draw?.getGeometries?.() || [];
+            if (!geoms.length) return;
+            drawnAreas.push(geoms[geoms.length - 1]);
+            // glen makes its own subject from the one polygon on this event;
+            // the plugin's subject comes after it, so the report keeps the newer one.
+            setTimeout(() => {
+                try { ctx.draw?.draw?.deleteAll(); } catch { /* glen's copy stays drawn */ }
+                const feats = setPlots(drawnAreas.map((geometry, i) => ({ type: 'Feature', properties: { name: `Area ${i + 1}` }, geometry })), 'Drawn areas');
+                areaBox.update(drawnAreas.length);
+                const kind = ctx.report?.shapeKinds?.find(k => k.pick?.includes('draw'))?.id;
+                // source 'map' keeps the view, so the next area can be drawn where the last one was.
+                if (feats) ctx.report?.chooseShape?.(null, { features: feats, name: 'Drawn areas', kind, source: 'map' });
+            }, 0);
         });
 
         const isUpload = (subject) => plots && subject?.kind === 'plots' && String(subject?.id || '').startsWith('poly:') && subject?.name !== 'Drawn area';
