@@ -1556,9 +1556,7 @@ data:
               "id": "loss-year-cog",
               "display_name": "Tree cover loss year",
               "visible": true,
-              "colormap": "plasma",
-              "rescale": "1,25",
-              "legend_label": "Year of tree cover loss, 1 = 2001 to 25 = 2025"
+              "legend_label": "Year of tree cover loss"
             },
             {
               "id": "tree-cover-2000-cog",
