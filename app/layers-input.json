@@ -382,7 +382,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>Upload a GeoJSON file of plot polygons, or download the <a href=\"data/example-plots.geojson\" download>example plots</a> and upload them. Each section below runs its SQL on your plots on the lab's query server, and shows that SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
+          "html": "<p>Upload a GeoJSON file of plot polygons, or load the <a href=\"data/example-plots.geojson\" data-example=\"Example plots\">13 example plots</a>. Each section below runs its SQL on your plots on the lab's query server, and shows that SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
         }
       ]
     },
