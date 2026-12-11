@@ -2241,7 +2241,7 @@ data:
           ]
         }
       ],
-      "max_queries_in_flight": 6
+      "max_queries_in_flight": 16
     }
   notice.html: |
     <!DOCTYPE html>
