@@ -428,6 +428,11 @@
           "format": "ha"
         },
         {
+          "type": "plot-status",
+          "query": "plots",
+          "title": "Plots by status"
+        },
+        {
           "type": "table",
           "query": "plots",
           "columns": [
@@ -486,6 +491,89 @@
         }
       ],
       "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog."
+    },
+    {
+      "id": "suppliers",
+      "label": "Suppliers",
+      "color": "#6d4c41",
+      "blurb": "The tree cover loss screen summed over each supplier's plots.",
+      "queries": {
+        "suppliers": {
+          "file": "sql/suppliers.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "bar",
+          "query": "suppliers",
+          "title": "Plots by supplier and status",
+          "category": "supplier",
+          "stacked": true,
+          "format": "int",
+          "series": [
+            {
+              "field": "plots_loss",
+              "label": "Tree cover loss after 2020",
+              "color": "#b3261e"
+            },
+            {
+              "field": "plots_clear",
+              "label": "No loss after 2020 detected",
+              "color": "#2e7d32"
+            },
+            {
+              "field": "plots_open",
+              "label": "Little tree cover in 2020",
+              "color": "#9e9e9e"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "suppliers",
+          "columns": [
+            {
+              "field": "supplier",
+              "label": "Supplier"
+            },
+            {
+              "field": "commodities",
+              "label": "Commodity"
+            },
+            {
+              "field": "plots",
+              "label": "Plots",
+              "format": "int"
+            },
+            {
+              "field": "area_ha",
+              "label": "Area (ha)",
+              "format": "num1"
+            },
+            {
+              "field": "plots_loss",
+              "label": "Plots with loss",
+              "format": "int"
+            },
+            {
+              "field": "pct_plots_loss",
+              "label": "Share of plots with loss (%)",
+              "format": "int"
+            },
+            {
+              "field": "area_loss_ha",
+              "label": "Area of plots with loss (ha)",
+              "format": "num1"
+            },
+            {
+              "field": "loss_ha",
+              "label": "Estimated loss after 2020 (ha)",
+              "format": "num1"
+            }
+          ]
+        }
+      ],
+      "method": "Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload."
     },
     {
       "id": "context",

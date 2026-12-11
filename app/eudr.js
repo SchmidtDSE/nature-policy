@@ -15,7 +15,11 @@
  *                     With literal values DuckDB opens only those partition
  *                     files, instead of reading the footer of all 122.
  *    A drawn area is one plot, "Drawn area", and its {{H0}} is TRUE.
- * 3. The GLAM 1.0 factor table. The plugin fetches it from its Zenodo record
+ * 3. The plot map. The card type `plot-status` takes the screen's rows (the
+ *    section query it names, so the screen is not run twice), shows the
+ *    count of plots by status, and colours the uploaded plots on the map by
+ *    status. Clicking a plot shows its row.
+ * 4. The GLAM 1.0 factor table. The plugin fetches it from its Zenodo record
  *    and gives it to the in-browser SQL engine as /upload/glam-cf-domain.csv,
  *    converted from Latin-1 to UTF-8, so queries read it as {{GLAM_CF}}.
  */
@@ -92,6 +96,17 @@ const CSS = `
 .eudr-footer { position: fixed; left: 8px; bottom: 6px; z-index: 900; max-width: calc(100vw - 16px);
   background: rgba(255,255,255,0.92); color: #333; font-size: 12px; padding: 3px 8px; border-radius: 4px; }
 .eudr-footer a { color: inherit; }
+.eudr-status-legend { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.eudr-status-legend li { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.eudr-status-legend button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 2px 0;
+  font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.eudr-status-legend button:hover { text-decoration: underline; }
+.eudr-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+.eudr-status-note { margin: 8px 0 0; font-size: 13px; color: var(--glen-muted, #555); }
+.eudr-popup { font-size: 13px; }
+.eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
+.eudr-popup table { margin-top: 4px; border-collapse: collapse; }
+.eudr-popup th { text-align: left; font-weight: 500; padding: 1px 8px 1px 0; color: #555; }
 `;
 
 /**
@@ -119,6 +134,135 @@ function giveGlamFactors(sqlWorker) {
     };
     sqlWorker.onStart(give);
     Promise.resolve(sqlWorker.get()).then(give);
+}
+
+/** Screen statuses, in legend order, by the start of their text. */
+const STATUSES = [
+    { key: 'loss', prefix: 'Tree cover loss', color: '#b3261e' },
+    { key: 'clear', prefix: 'No loss', color: '#2e7d32' },
+    { key: 'open', prefix: 'Little tree cover', color: '#9e9e9e' },
+];
+const PENDING_COLOR = '#f2c94c';
+const statusOf = (text) => STATUSES.find(st => String(text || '').startsWith(st.prefix)) || null;
+
+/** The legend of statuses with their counts, drawn in the report card. */
+function renderStatusCard(body, rows, { escapeHtml }, onPick) {
+    const counts = new Map();
+    for (const r of rows) counts.set(r.status, (counts.get(r.status) || 0) + 1);
+    const items = [...counts.entries()]
+        .sort((a, b) => STATUSES.indexOf(statusOf(a[0])) - STATUSES.indexOf(statusOf(b[0])))
+        .map(([text, n]) => `<li><button type="button" data-status="${escapeHtml(text)}"><span class="eudr-swatch" style="background:${statusOf(text)?.color || '#666'}"></span>${escapeHtml(text)}: ${n} ${n === 1 ? 'plot' : 'plots'}</button></li>`);
+    body.innerHTML = `<ul class="eudr-status-legend">${items.join('')}</ul>
+      <p class="eudr-status-note">The map colours each plot by its status. Click a status to zoom to its plots, and click a plot to see its results.</p>`;
+    body.querySelectorAll('button[data-status]').forEach(b => b.addEventListener('click', () => onPick?.(b.dataset.status)));
+}
+
+/**
+ * The uploaded plots as a MapLibre layer of the app's own, coloured by the
+ * screen's status. show(features, rows) draws them; rows null means the
+ * screen has not finished, and the plots are drawn in a neutral colour.
+ */
+function createPlotMap(map) {
+    const SRC = 'eudr-plots';
+    let rowsByPlot = new Map();
+    let featuresById = new Map();
+    let popup = null;
+    const ready = () => map && (map.isStyleLoaded() || map.loaded());
+    const ensure = () => {
+        if (map.getSource(SRC)) return;
+        map.addSource(SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        const color = ['coalesce', ['get', 'color'], PENDING_COLOR];
+        map.addLayer({ id: `${SRC}-fill`, type: 'fill', source: SRC, paint: { 'fill-color': color, 'fill-opacity': 0.35 } });
+        map.addLayer({ id: `${SRC}-casing`, type: 'line', source: SRC, paint: { 'line-color': '#ffffff', 'line-width': 5 } });
+        map.addLayer({ id: `${SRC}-line`, type: 'line', source: SRC, paint: { 'line-color': color, 'line-width': 2.5 } });
+        // Plots of a few hectares vanish when zoomed out, so a dot marks each one there.
+        map.addSource(`${SRC}-pts`, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map.addLayer({
+            id: `${SRC}-dot`, type: 'circle', source: `${SRC}-pts`, maxzoom: 13,
+            paint: { 'circle-color': color, 'circle-radius': 6, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 },
+        });
+        const onClick = (e) => {
+            const id = e.features?.[0]?.properties?.plot;
+            const row = rowsByPlot.get(id);
+            const attrs = featuresById.get(id)?.properties || {};
+            const Popup = globalThis.maplibregl?.Popup;
+            if (!Popup) return;
+            popup?.remove();
+            popup = new Popup({ maxWidth: '320px' }).setLngLat(e.lngLat).setHTML(plotPopup(id, row, attrs)).addTo(map);
+        };
+        for (const id of [`${SRC}-fill`, `${SRC}-dot`]) {
+            map.on('click', id, onClick);
+            map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+            map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+        }
+    };
+    const draw = (features, rows) => {
+        ensure();
+        rowsByPlot = new Map((rows || []).map(r => [r.plot, r]));
+        featuresById = new Map(features.map(f => [f.properties.__plot, f]));
+        const data = {
+            type: 'FeatureCollection',
+            features: features.map(f => {
+                const row = rowsByPlot.get(f.properties.__plot);
+                return {
+                    type: 'Feature',
+                    geometry: f.geometry,
+                    properties: { plot: f.properties.__plot, ...(row ? { color: statusOf(row.status)?.color || '#666' } : {}) },
+                };
+            }),
+        };
+        map.getSource(SRC).setData(data);
+        map.getSource(`${SRC}-pts`).setData({
+            type: 'FeatureCollection',
+            features: data.features.map(f => ({ type: 'Feature', geometry: { type: 'Point', coordinates: centre(f.geometry) }, properties: f.properties })),
+        });
+        for (const id of [`${SRC}-fill`, `${SRC}-casing`, `${SRC}-line`, `${SRC}-dot`]) map.moveLayer(id);
+    };
+    return {
+        show(features, rows) {
+            if (!map) return;
+            if (ready()) draw(features, rows);
+            else map.once('idle', () => draw(features, rows));
+        },
+        /** Fit the map to the named plots. */
+        zoomTo(features, ids) {
+            if (!map || !ids.length) return;
+            const want = new Set(ids);
+            let w = 180, s = 90, e = -180, n = -90;
+            const visit = (c) => {
+                if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(visit);
+            };
+            features.filter(f => want.has(f.properties.__plot)).forEach(f => visit(f.geometry.coordinates));
+            if (w <= e) map.fitBounds([[w, s], [e, n]], { padding: 60, maxZoom: 15, duration: 800 });
+        },
+        clear() {
+            popup?.remove();
+            for (const id of [SRC, `${SRC}-pts`]) map?.getSource(id)?.setData({ type: 'FeatureCollection', features: [] });
+        },
+    };
+}
+
+/** The centre of a polygon's bounding box, where its dot goes. */
+function centre(geometry) {
+    let w = 180, s = 90, e = -180, n = -90;
+    const visit = (c) => {
+        if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(visit);
+    };
+    visit(geometry.coordinates);
+    return [(w + e) / 2, (s + n) / 2];
+}
+
+function plotPopup(id, row, attrs = {}) {
+    const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const line = (label, v) => (v == null || v === '' ? '' : `<tr><th>${esc(label)}</th><td>${esc(v)}</td></tr>`);
+    const fileRows = Object.entries(attrs).filter(([k]) => k !== '__plot').map(([k, v]) => line(k, typeof v === 'object' ? JSON.stringify(v) : v)).join('');
+    const file = fileRows ? `<div class="eudr-popup-sub">From the file</div><table>${fileRows}</table>` : '';
+    if (!row) return `<div class="eudr-popup"><strong>${esc(id)}</strong><div>The screen has not finished.</div>${file}</div>`;
+    return `<div class="eudr-popup"><strong>${esc(row.plot)}</strong>
+      <div style="color:${statusOf(row.status)?.color || '#666'};font-weight:600">${esc(row.status)}</div>
+      <table>${line('Supplier', row.supplier)}${line('Commodity', row.commodity)}${line('Area (ha)', row.polygon_ha)}
+      ${line('Tree cover 2020 (%)', row.tree_cover_2020_pct)}${line('Loss after cutoff (ha)', row.loss_after_cutoff_ha)}
+      ${line('Last loss year', row.last_year)}</table>${file}</div>`;
 }
 
 export default {
@@ -153,6 +297,16 @@ export default {
             return `h0 IN (${[...cells].join(', ')})`;
         };
 
+        const plotMap = createPlotMap(ctx.map?.map);
+        ctx.cardType('plot-status', {
+            render(body, card, rows, helpers) {
+                renderStatusCard(body, rows, helpers, (status) => {
+                    if (plots) plotMap.zoomTo(plots.features, rows.filter(r => r.status === status).map(r => r.plot));
+                });
+                if (plots) plotMap.show(plots.features, rows);
+            },
+        });
+
         // The last uploaded file's plots, kept until another file is read.
         let plots = null;
         window.addEventListener('geojson-read', (e) => {
@@ -168,15 +322,20 @@ export default {
                     if (n > 1) id = `${id} (${n})`;
                     return { ...f, properties: { ...f.properties, __plot: id } };
                 });
-            if (!feats.length) { plots = null; return; }
+            if (!feats.length) { plots = null; plotMap.clear(); return; }
             const grouped = groupedAoi(feats, '__plot');
             const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)})`);
             plots = {
+                features: feats,
                 name: rec.displayName || null,
                 sql: grouped.sql,
                 h0: h0Filter(feats),
                 attrs: `SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha)`,
             };
+            // The plugin's own layer replaces glen's drawing of the file, so a
+            // click opens one popup, with the results and the file's columns.
+            if (rec.layerId) { try { ctx.map?.hideLayer(rec.layerId); } catch { /* still drawn */ } }
+            plotMap.show(feats, null);
         });
 
         const isUpload = (subject) => plots && subject?.kind === 'plots' && String(subject?.id || '').startsWith('poly:') && subject?.name !== 'Drawn area';

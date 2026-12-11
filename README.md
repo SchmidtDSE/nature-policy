@@ -6,7 +6,7 @@ The results are not a compliance certification, an audit or legal advice. `plan.
 
 ## Application
 
-`app/` is a GLEN v5 application (SchmidtDSE/glen v5.1.1). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens and the GLAM factor table.
+`app/` is a GLEN v5 application (SchmidtDSE/glen v5.1.1). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the map of plots coloured by status and the GLAM factor table.
 
 The queries run in the visitor's browser with DuckDB WebAssembly (SchmidtDSE/geo-query-wasm), and they read public H3-indexed parquet files from the lab's data catalog. Uploaded plots stay in the browser.
 
@@ -24,6 +24,7 @@ Then open http://localhost:8000, accept the notice, and upload `data/example-plo
 | Section | Data | Resolution |
 |---|---|---|
 | Tree cover loss after 2020 | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
+| Suppliers | The tree cover loss screen, summed over each supplier's plots | As above |
 | Protected and community lands | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
 | Carbon | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
 | Biodiversity footprint | GLOBIO 4 MSA 2015, RESOLVE ecoregions 2017, GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
