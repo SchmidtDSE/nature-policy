@@ -11,7 +11,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 ## Conventions
 
-- Queries run on the lab's geo-query server in the `biodiversity` namespace, through the app's own `/api/mcp` route, which attaches the server's token. The plots travel inside the SQL (`{{PLOTS}}`), and the uploaded file stays in the browser in a geo-query-wasm worker that runs no queries. Every read of an `h0=*` hex dataset needs `WHERE {{H0}}` after its `SEMI JOIN`, so that only the plots' partitions are opened.
+- Queries run on the lab's geo-query server in the `schmidtdse` namespace, through the app's own `/api/mcp` route, which attaches the server's token. The plots travel inside the SQL (`{{PLOTS}}`), and the uploaded file stays in the browser in a geo-query-wasm worker that runs no queries. Every read of an `h0=*` hex dataset needs `WHERE {{H0}}` after its `SEMI JOIN`, so that only the plots' partitions are opened.
 - Every assumption a result depends on is a setting, a row of `app/sql/assumptions.sql` and a sentence in its section's method text. Keep the three in step.
 - The app never says a plot or supplier is "compliant" or "deforestation-free". It is not a compliance certification.
 - Headings, titles and labels are plain noun phrases with no commas, colons or parentheticals. Text is in complete sentences.
@@ -23,10 +23,10 @@ Serve `app/` with `python3 -m http.server` and load it in a headless browser (Pl
 
 ## Deployment
 
-The live app is https://eudr.nrp-nautilus.io, in the `biodiversity` namespace on NRP. After a change to `app/`:
+The live app is https://nature-policy.nrp-nautilus.io, in the `schmidtdse` namespace on NRP. After a change to `app/`:
 
 ```sh
 bash scripts/generate-configmap.sh
 kubectl apply -f k8s/content-configmap.yaml
-kubectl rollout restart deployment/eudr -n biodiversity
+kubectl rollout restart deployment/nature-policy -n schmidtdse
 ```

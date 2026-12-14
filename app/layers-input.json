@@ -30,7 +30,7 @@
       },
       {
         "label": "Methods",
-        "href": "https://github.com/boettiger-lab/eudr/blob/main/plan.md",
+        "href": "https://github.com/SchmidtDSE/nature-policy/blob/main/plan.md",
         "icon": "info"
       },
       {
@@ -105,7 +105,7 @@
       "options": {
         "servers": [
           {
-            "url": "https://eudr.nrp-nautilus.io/api/mcp",
+            "url": "https://nature-policy.nrp-nautilus.io/api/mcp",
             "include": [
               "query",
               "register_hex_tiles",
