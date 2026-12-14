@@ -1,17 +1,16 @@
-# Public deployment of the plot screen at https://eudr.nrp-nautilus.io.
+# Public deployment of the plot screen at https://nature-policy.nrp-nautilus.io.
 #
-# The report's SQL runs on the lab's geo-query server in this namespace
-# (mcp-server-duckdb). nginx proxies /api/mcp to it and attaches its bearer
-# token, so the browser never holds the token. The chat uses the visitor's own
+# The report's SQL runs on the geo-query server in this namespace (duckdb-mcp).
+# nginx proxies /api/mcp to it and attaches the "public" token from the
+# duckdb-mcp-tokens Secret, so the browser never holds the token. The chat uses the visitor's own
 # OpenRouter key. The repository is private, so the app's files come from the
-# eudr-content ConfigMap (scripts/generate-configmap.sh). The shared nginx
+# nature-policy-content ConfigMap (scripts/generate-configmap.sh). The shared nginx
 # snippets are glen-template's nginx-v3, fetched by commit (glen-ops#340).
-# Namespace biodiversity is on NRP's list for long-running Deployments.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: eudr-nginx
-  namespace: biodiversity
+  name: nature-policy-nginx
+  namespace: schmidtdse
 data:
   nginx.conf.template: |
     include /etc/nginx/glen/limits.conf;
@@ -28,10 +27,10 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: eudr
-  namespace: biodiversity
+  name: nature-policy
+  namespace: schmidtdse
   labels:
-    app: eudr
+    app: nature-policy
 spec:
   replicas: 1
   strategy:
@@ -41,11 +40,11 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: eudr
+      app: nature-policy
   template:
     metadata:
       labels:
-        app: eudr
+        app: nature-policy
     spec:
       initContainers:
       - name: copy-content
@@ -84,18 +83,20 @@ spec:
         - name: TMPDIR
           value: "/tmp"
         - name: GLEN_APP
-          value: "eudr"
+          value: "nature-policy"
         - name: MCP_UPSTREAM
-          value: "http://mcp-server-duckdb.biodiversity.svc.cluster.local:8000"
+          value: "http://duckdb-mcp.schmidtdse.svc.cluster.local:8000"
         - name: MCP_HOST
-          value: "duckdb-mcp.nrp-nautilus.io"
+          value: "duckdb-mcp.schmidtdse.svc.cluster.local"
+        - name: MCP_SERVER_URL
+          value: "https://nature-policy.nrp-nautilus.io/api/mcp"
         - name: MCP_TILES_SOURCE
           value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
         - name: MCP_AUTH_TOKEN
           valueFrom:
             secretKeyRef:
-              name: duckdb-mcp-auth
-              key: MCP_AUTH_TOKEN
+              name: duckdb-mcp-tokens
+              key: public
         command: ["sh", "/glen-nginx/render.sh"]
         resources:
           requests: {cpu: "100m", memory: "128Mi"}
@@ -122,12 +123,12 @@ spec:
       volumes:
       - name: content
         configMap:
-          name: eudr-content
+          name: nature-policy-content
       - name: html
         emptyDir: {}
       - name: nginx-template
         configMap:
-          name: eudr-nginx
+          name: nature-policy-nginx
       - name: nginx-conf-d
         emptyDir: {}
       - name: glen-nginx

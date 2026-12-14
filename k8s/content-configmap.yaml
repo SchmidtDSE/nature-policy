@@ -1269,7 +1269,7 @@ data:
           },
           {
             "label": "Methods",
-            "href": "https://github.com/boettiger-lab/eudr/blob/main/plan.md",
+            "href": "https://github.com/SchmidtDSE/nature-policy/blob/main/plan.md",
             "icon": "info"
           },
           {
@@ -1352,7 +1352,7 @@ data:
           "options": {
             "servers": [
               {
-                "url": "https://eudr.nrp-nautilus.io/api/mcp",
+                "url": "https://nature-policy.nrp-nautilus.io/api/mcp",
                 "include": [
                   "query",
                   "register_hex_tiles",
@@ -2731,7 +2731,7 @@ data:
     <li>Key Biodiversity Areas: KBA Partnership terms, non-commercial use without a licence; licensed through IBAT.</li>
     <li>LandMark Indigenous and community lands: CC BY-SA 4.0.</li>
     </ul>
-    <p>The code is open source at <a href="https://github.com/boettiger-lab/eudr">github.com/boettiger-lab/eudr</a> [private while in development], so anyone can rerun these calculations, or run them on data they hold under their own licence.</p>
+    <p>The code is open source at <a href="https://github.com/SchmidtDSE/nature-policy">github.com/SchmidtDSE/nature-policy</a> [private while in development], so anyone can rerun these calculations, or run them on data they hold under their own licence.</p>
     <p><a href="./">Back to the app</a></p>
     </body>
     </html>
@@ -3183,5 +3183,5 @@ data:
     Carbon (CC BY-NC 4.0), WDPA and KBA data are for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, GLOBIO, Copernicus land cover and the GLAM factors are CC BY 4.0. Mention the terms when the user asks about using the results commercially.
 kind: ConfigMap
 metadata:
-  name: eudr-content
-  namespace: biodiversity
+  name: nature-policy-content
+  namespace: schmidtdse
