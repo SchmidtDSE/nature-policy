@@ -43,6 +43,11 @@
         "label": "Example plots",
         "href": "data/example-plots.geojson",
         "icon": "download"
+      },
+      {
+        "label": "Cocoa fields",
+        "href": "data/ucayali-cocoa-fields.geojson",
+        "icon": "download"
       }
     ]
   },
@@ -81,7 +86,10 @@
     "FOOTPRINT": {
       "file": "sql/footprint_plots.sql"
     },
-    "GLAM_CF": "read_csv('https://zenodo.org/api/records/10114493/files/CF_domain.csv/content', encoding = 'latin-1', header = true, nullstr = 'NA')"
+    "GLAM_CF": "read_csv('https://zenodo.org/api/records/10114493/files/CF_domain.csv/content', encoding = 'latin-1', header = true, nullstr = 'NA')",
+    "SLUC": {
+      "file": "sql/sluc_plots.sql"
+    }
   },
   "subject": {
     "label": "Plots",
@@ -181,6 +189,56 @@
                 "label": "5% of cells",
                 "tokens": {
                   "LOSS_LABEL": "5% of plot cells"
+                }
+              }
+            ]
+          },
+          {
+            "id": "sluc_window",
+            "label": "Years of loss for landscape attribution",
+            "token": "SLUC_FROM",
+            "control": "segmented",
+            "default": "2002",
+            "options": [
+              {
+                "value": "2002",
+                "label": "2002–2022",
+                "tokens": {
+                  "SLUC_TO": "2022",
+                  "SLUC_WINDOW_LABEL": "2002–2022, as in LandGriffon"
+                }
+              },
+              {
+                "value": "2021",
+                "label": "2021–2025",
+                "tokens": {
+                  "SLUC_TO": "2025",
+                  "SLUC_WINDOW_LABEL": "2021–2025, the years after the EUDR cutoff"
+                }
+              }
+            ]
+          },
+          {
+            "id": "sluc_lu",
+            "label": "Land use for landscape attribution",
+            "token": "SLUC_LU",
+            "control": "segmented",
+            "default": "land",
+            "options": [
+              {
+                "value": "land",
+                "label": "All land",
+                "tokens": {
+                  "SLUC_CLASSES": "[20, 30, 40, 60, 70, 90, 100, 111, 112, 113, 114, 115, 116, 121, 122, 123, 124, 125, 126]",
+                  "SLUC_LU_LABEL": "All land except water and built-up land in Copernicus land cover 2019"
+                }
+              },
+              {
+                "value": "farm",
+                "label": "Cropland and grassland",
+                "tokens": {
+                  "SLUC_CLASSES": "[30, 40]",
+                  "SLUC_LU_LABEL": "Cropland and herbaceous cover in Copernicus land cover 2019"
                 }
               }
             ]
@@ -382,7 +440,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>Upload a GeoJSON file of plot polygons, or load the <a href=\"data/example-plots.geojson\" data-example=\"Example plots\">13 example plots</a>. Each section below runs its SQL on your plots on the lab's query server, and shows that SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
+          "html": "<p>Upload a GeoJSON file of plot polygons, or load one of two examples: <a href=\"data/example-plots.geojson\" data-example=\"Example plots\">13 invented plots</a> in Côte d’Ivoire, Indonesia and Peru, chosen to cover each outcome of the EUDR screen, or <a href=\"data/ucayali-cocoa-fields.geojson\" data-example=\"Cocoa fields in Ucayali\">20 real cocoa fields</a> in Ucayali, Peru, traced from satellite imagery. Each section below runs its SQL on your plots on the lab’s query server, and shows that SQL under Method.</p><p>Each section is one framework for reporting on nature. They read many of the same maps and ask different questions of them, so the same plot can have no loss of its own and still carry deforestation in its landscape, or have intact tree cover and a large GLAM footprint.</p><table class=\"eudr-frameworks\"><thead><tr><th>Section</th><th>Question</th><th>Unit</th><th>Maps</th></tr></thead><tbody><tr><td>EUDR deforestation screen</td><td>Was there tree cover loss on the plot after 2020?</td><td>Status and hectares</td><td>Hansen loss and tree cover</td></tr><tr><td>Landscape deforestation attribution</td><td>How much clearing nearby does land use here carry?</td><td>Hectares per year</td><td>Hansen loss and Copernicus land cover</td></tr><tr><td>Sensitive locations</td><td>Is the plot in a place important for nature or people?</td><td>Flags</td><td>WDPA, KBAs and LandMark</td></tr><tr><td>MSA biodiversity footprint</td><td>How intact is biodiversity on the land?</td><td>MSA·ha</td><td>GLOBIO MSA</td></tr><tr><td>GLAM biodiversity footprint</td><td>What share of species could occupying the land cost?</td><td>PDF·yr</td><td>Ecoregions and GLAM factors</td></tr><tr><td>Carbon emissions</td><td>How much carbon is stored, and released by loss?</td><td>Tonnes of carbon and CO₂</td><td>Carbon layers and Hansen loss</td></tr></tbody></table><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The 13 example plots are invented. The cocoa fields are reference polygons from Becerra et al. (Harvard Dataverse, CC BY 4.0) and outline patches of cocoa, not farms or suppliers.</p>"
         }
       ]
     },
@@ -436,6 +494,10 @@
         }
       },
       "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> Was this plot under tree cover on 31 December 2020, and has tree cover been lost on it since?</p><p><strong>Framework.</strong> The EU Deforestation Regulation asks operators who place cocoa, coffee, oil palm, soy, cattle, rubber or wood on the EU market to show that each plot was not deforested after that date. The answer is per plot and close to yes or no.</p><p><strong>Data.</strong> Hansen tree cover in 2000 and the year of tree cover loss, on the plot’s own cells.</p>"
+        },
         {
           "type": "number",
           "query": "plots",
@@ -674,6 +736,126 @@
       "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume. Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload."
     },
     {
+      "id": "landscape",
+      "label": "Landscape deforestation attribution",
+      "color": "#e65100",
+      "blurb": "Deforestation within about 50 km of each plot, shared over the land in use there, as LandGriffon and the GHG Protocol’s statistical land use change method do. It measures the pressure in the landscape, beside the loss on the plot itself.",
+      "queries": {
+        "plots": {
+          "file": "sql/sluc_table.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How much of the deforestation in the landscape around this plot does land use here carry?</p><p><strong>Framework.</strong> LandGriffon and the statistical land use change method of the GHG Protocol share recent conversion in a region over all the land in use there. A plot that cleared nothing still carries its neighbours’ clearing, so the answer describes the pressure in the landscape rather than the plot’s own record.</p><p><strong>Data.</strong> The same Hansen loss layer as the EUDR section, read over about 50 km instead of on the plot, and Copernicus land cover 2019.</p>"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_attributed_ha_yr",
+          "label": "Deforestation attributed to the plots in hectares per year",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_own_loss_ha_yr",
+          "label": "Tree cover loss on the plots in hectares per year",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_attributed_m2_per_t",
+          "label": "Attributed deforestation per tonne in square metres",
+          "format": "num1"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "field": "factor",
+          "label": "Hectares deforested per hectare of land use per year",
+          "section": "landscape",
+          "popup": [
+            {
+              "field": "factor",
+              "label": "Factor (ha per ha per year)"
+            },
+            {
+              "field": "attributed_ha_yr",
+              "label": "Attributed (ha per year)"
+            },
+            {
+              "field": "own_loss_ha_yr",
+              "label": "Loss on the plot (ha per year)"
+            },
+            {
+              "field": "landscape_loss_ha_yr",
+              "label": "Loss within 50 km (ha per year)"
+            },
+            {
+              "field": "attributed_m2_per_t",
+              "label": "Attributed per tonne (m²)"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "polygon_ha",
+              "label": "Area (ha)",
+              "format": "num1"
+            },
+            {
+              "field": "landscape_loss_ha_yr",
+              "label": "Loss within 50 km (ha per year)",
+              "format": "int"
+            },
+            {
+              "field": "landscape_land_use_ha",
+              "label": "Land use within 50 km (ha)",
+              "format": "int"
+            },
+            {
+              "field": "factor",
+              "label": "Factor (ha per ha per year)",
+              "format": "text"
+            },
+            {
+              "field": "attributed_ha_yr",
+              "label": "Attributed (ha per year)",
+              "format": "text"
+            },
+            {
+              "field": "own_loss_ha_yr",
+              "label": "Loss on the plot (ha per year)",
+              "format": "text"
+            },
+            {
+              "field": "tonnes",
+              "label": "Volume (t per year)",
+              "format": "num1"
+            },
+            {
+              "field": "attributed_m2_per_t",
+              "label": "Attributed per tonne (m²)",
+              "format": "num1"
+            }
+          ]
+        }
+      ],
+      "method": "This section rebuilds the deforestation indicator of LandGriffon (Gassert et al. 2023) from the catalog’s layers. Each plot’s landscape is every H3 resolution-6 cell (about 36 km²) within 8 rings of the cells the plot touches, which reaches about 50 km. The factor is the hectares of Hansen tree cover loss in the landscape per year of the window in Settings, divided by the hectares of land use in the landscape, and capped at 1 as LandGriffon caps it. Attributed deforestation is the factor times the plot’s area, because a known plot is its own land footprint. Loss on the plot is the tree cover loss on the plot’s own resolution-8 cells over the same window, per year, as in the EUDR section. LandGriffon differs in two ways. It removes loss in plantations, rotational forestry and fires outside the tropics, and this rebuild counts all tree cover loss, so its factor is higher where plantations are harvested, as in Riau. It divides by non-natural land in the SBTN Natural Lands map, which is not yet in the catalog (geo-workflows#978), so this rebuild divides by Copernicus land cover 2019. Copernicus maps most cocoa, agroforestry and pasture as forest or herbaceous cover, so its cropland alone is far too small a denominator, and the default divides by all land except water and built-up land instead. At the 13 example plots, LandGriffon’s published layer gives 0.003 to 0.005 in Côte d’Ivoire, 0.006 to 0.010 in Riau and about 0.03 in Ucayali, and this rebuild gives 0.006 to 0.009, 0.020 to 0.025 and 0.008 to 0.013 with the default settings. The factor belongs to the landscape: a plot that cleared nothing carries its neighbours’ clearing, and restoring one plot barely changes it. Attributed deforestation per tonne divides the attributed hectares per year by the plot’s annual volume, so nothing is amortised."
+    },
+    {
       "id": "context",
       "label": "Sensitive locations",
       "color": "#6a1b9a",
@@ -684,6 +866,10 @@
         }
       },
       "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> Does the plot lie in a place recognised as important for nature or for people?</p><p><strong>Framework.</strong> The Locate step of the TNFD LEAP approach, and the site screens that lenders and certifiers run, flag overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands. The answer is a flag, not a quantity.</p><p><strong>Data.</strong> WDPA, Key Biodiversity Areas and LandMark.</p>"
+        },
         {
           "type": "number",
           "query": "plots",
@@ -783,6 +969,10 @@
       },
       "cards": [
         {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How intact is biodiversity on this land compared with undisturbed land?</p><p><strong>Framework.</strong> GLOBIO mean species abundance is the measure behind corporate and financial biodiversity footprints such as the Global Biodiversity Score. The answer is a state of the land now, whoever caused it.</p><p><strong>Data.</strong> GLOBIO 4 mean species abundance in 2015.</p>"
+        },
+        {
           "type": "number",
           "query": "plots",
           "field": "total_msa_loss_ha",
@@ -865,6 +1055,10 @@
         }
       },
       "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> What share of species could eventually be lost because this land is occupied for a year?</p><p><strong>Framework.</strong> The UNEP Life Cycle Initiative’s GLAM method gives life cycle assessment a factor for each ecoregion and type of land use. The answer depends on where the plot is and what it is used for, not on what the satellite sees on it.</p><p><strong>Data.</strong> RESOLVE ecoregions 2017 and the GLAM 1.0 factors.</p>"
+        },
         {
           "type": "number",
           "query": "plots",
@@ -975,6 +1169,10 @@
         }
       },
       "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How much carbon is stored on the plot, and how much CO₂ would loss after 2020 release?</p><p><strong>Framework.</strong> The GHG Protocol’s Land Sector and Removals Guidance counts emissions from land use change in a company’s inventory. The answer is in tonnes of carbon and CO₂, the unit climate reporting already uses.</p><p><strong>Data.</strong> Conservation International’s carbon layers, and the EUDR section’s estimate of loss after 2020.</p>"
+        },
         {
           "type": "number",
           "query": "plots",

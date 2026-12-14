@@ -16,6 +16,8 @@
  *                     listing the resolution-0 cells of the plots' vertices.
  *                     With literal values DuckDB opens only those partition
  *                     files, instead of reading the footer of all 122.
+ *      {{H0_50KM}}    the same filter for the land within about 50 km of
+ *                     the plots, which the landscape attribution reads.
  *    A drawn area is one plot, "Drawn area", and its {{H0}} is TRUE.
  * 3. The plot map. The card type `plot-colour` takes its section query's rows
  *    (so nothing runs twice) and draws a legend. One such card colours the
@@ -119,6 +121,8 @@ const CSS = `
 .eudr-areas { position: absolute; top: 10px; left: 56px; z-index: 5; max-width: 260px; background: rgba(255,255,255,0.95);
   color: #222; font-size: 13px; padding: 6px 10px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
 .eudr-areas button { margin-top: 4px; border: 1px solid #888; border-radius: 4px; background: #fff; font: inherit; padding: 2px 8px; cursor: pointer; }
+.eudr-frameworks { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+.eudr-frameworks th, .eudr-frameworks td { text-align: left; vertical-align: top; padding: 3px 6px 3px 0; border-bottom: 1px solid #ddd; }
 .eudr-popup { font-size: 13px; }
 .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
 .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
@@ -362,14 +366,27 @@ export default {
             feats.forEach(f => visit(f.geometry.coordinates));
             return `h0 IN (${[...cells].join(', ')})`;
         };
+        // Resolution-0 cells within 9 rings of resolution-6 cells (about
+        // 58 km) of every vertex, for the landscape attribution's 50 km.
+        const h0Filter50km = (feats) => {
+            const near = new Set();
+            const visit = (c) => {
+                if (typeof c[0] === 'number') near.add(h3.latLngToCell(c[1], c[0], 6));
+                else c.forEach(visit);
+            };
+            feats.forEach(f => visit(f.geometry.coordinates));
+            const cells = new Set();
+            for (const c6 of near) for (const d of h3.gridDisk(c6, 9)) cells.add(BigInt(`0x${h3.cellToParent(d, 0)}`).toString());
+            return `h0 IN (${[...cells].join(', ')})`;
+        };
 
         const plotMap = createPlotMap(ctx.map?.map);
         // One metric colours the map: the one the reader chose with a card's
         // button while its section is on, else the first section on show in
         // the Metrics menu that has a plot-colour card.
-        const MAP_SECTIONS = ['eudr', 'context', 'msa', 'glam', 'carbon'];
+        const MAP_SECTIONS = ['eudr', 'landscape', 'context', 'msa', 'glam', 'carbon'];
         // Assumption rows are tagged by metric (sql/assumptions.sql).
-        const METRIC_TAGS = { eudr: 'eudr', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
+        const METRIC_TAGS = { eudr: 'eudr', landscape: 'sluc', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
         const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
         let chosen = null;
         const painter = () => {
@@ -429,6 +446,7 @@ export default {
                 name,
                 sql: grouped.sql,
                 h0: h0Filter(feats),
+                h0_50km: h0Filter50km(feats),
                 attrs: typedAttrs(`SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`),
             };
             plotMap.show(feats, null);
@@ -497,6 +515,7 @@ export default {
             ? plots.sql
             : "SELECT h0, h8, h10, 'Drawn area' AS grp FROM ({{SHAPE}})"));
         ctx.reportToken('H0', ({ subject }) => (isUpload(subject) ? plots.h0 : 'TRUE'));
+        ctx.reportToken('H0_50KM', ({ subject }) => (isUpload(subject) ? plots.h0_50km : 'TRUE'));
         ctx.reportToken('PLOT_ATTRS', ({ subject }) => (isUpload(subject)
             ? plots.attrs
             : typedAttrs("SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha, NULL AS tonnes")));
