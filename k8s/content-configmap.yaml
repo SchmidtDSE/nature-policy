@@ -1120,6 +1120,23 @@ data:
                 if (rec.layerId) { try { ctx.map?.hideLayer(rec.layerId); } catch { /* still drawn */ } }
             });
 
+            // Example plots. A link with data-example in the report loads a GeoJSON
+            // file bundled with the app as if the reader had uploaded it, so glen
+            // and this plugin treat it exactly like an upload.
+            document.addEventListener('click', async (e) => {
+                const a = e.target.closest?.('a[data-example]');
+                if (!a) return;
+                e.preventDefault();
+                try {
+                    const res = await fetch(a.getAttribute('href'));
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const geojson = await res.json();
+                    window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: a.dataset.example } }));
+                } catch (err) {
+                    console.warn('Example plots did not load', err);
+                }
+            });
+
             // Drawn areas. glen's draw tool keeps one polygon, so the plugin keeps
             // each one drawn as Area 1, Area 2 and so on, and makes them the
             // report's subject as if they were an uploaded file of plots. Every
@@ -1564,7 +1581,7 @@ data:
           "cards": [
             {
               "type": "text",
-              "html": "<p>Upload a GeoJSON file of plot polygons, or download the <a href=\"data/example-plots.geojson\" download>example plots</a> and upload them. Each section below runs its SQL on your plots on the lab's query server, and shows that SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
+              "html": "<p>Upload a GeoJSON file of plot polygons, or load the <a href=\"data/example-plots.geojson\" data-example=\"Example plots\">13 example plots</a>. Each section below runs its SQL on your plots on the lab's query server, and shows that SQL under Method.</p><p class=\"tile-note\"><strong>Academic research tool.</strong> The results are not a compliance certification, an audit or legal advice. They are calculations from global maps with known errors, under the assumptions listed below, which you can change in Settings.</p><p class=\"tile-note\">The example plots are invented.</p>"
             }
           ]
         },
