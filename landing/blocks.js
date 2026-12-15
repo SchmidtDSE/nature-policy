@@ -4,8 +4,9 @@
 // BLOCKS are the eight maps, top to bottom, named for what they show, with the
 // colour each is drawn in on the stack and on the film's map. METHODS are the
 // cards of the landing page's scroll section and the chapters of the film: the
-// method in plain words, where it comes from, its question, and the blocks it
-// lights with their role in it. stack() draws the blocks as an isometric stack
+// framework's name (fw), the method in plain words (plain, shown only in the
+// film), its question, and the blocks it lights with their role in it. The two
+// cards without a framework, blocks and roles, have no plain line. stack() draws the blocks as an isometric stack
 // and light() highlights one method's blocks on it.
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
@@ -25,27 +26,27 @@
     { id: 'blocks', fw: 'Shared building blocks', t: 'Eight global maps, kept once',
       p: 'Every method below reads from the same maps of forests, protected land, species and carbon.',
       lit: Object.fromEntries(BLOCKS.map((b) => [b.id, ''])) },
-    { id: 'eudr', fw: 'Deforestation check', src: 'the EU Deforestation Regulation', from: 'EU Deforestation Regulation',
+    { id: 'eudr', fw: 'EU Deforestation Regulation', plain: 'Deforestation check',
       t: 'Was this land forest at the end of 2020, and has it been cleared since?',
       p: 'European buyers of products such as cocoa, coffee and palm oil must show that their supply did not come from land cleared after 2020.',
       lit: { plots: 'what is checked', forest: 'forest in 2020 and loss since' } },
-    { id: 'leap', fw: 'Sensitive locations', src: 'the Taskforce on Nature-related Financial Disclosures', from: 'Taskforce on Nature-related Financial Disclosures',
+    { id: 'leap', fw: 'TNFD LEAP approach', plain: 'Sensitive locations',
       t: 'Does this land overlap places that matter for nature or for people?',
       p: 'Overlap is a reason to look more closely at permits and land rights. It is not a finding of wrongdoing.',
       lit: { plots: 'what is checked', prot: 'overlap', kba: 'overlap', land: 'overlap' } },
-    { id: 'msa', fw: 'Biodiversity intactness', src: 'GLOBIO mean species abundance', from: 'GLOBIO mean species abundance',
+    { id: 'msa', fw: 'GLOBIO mean species abundance', plain: 'Biodiversity intactness',
       t: 'How much of the original wildlife does this land still support?',
       p: 'The area of each plot is weighed by how far its wildlife has fallen below an undisturbed state.',
       lit: { plots: 'area', intact: 'intactness score' } },
-    { id: 'glam', fw: 'Species loss from land use', src: 'the Life Cycle Initiative of the UN Environment Programme', from: 'UN Environment Programme Life Cycle Initiative',
+    { id: 'glam', fw: 'UNEP GLAM life cycle factors', plain: 'Species loss from land use',
       t: 'What share of species does farming this land put at risk?',
       p: 'The ecoregion and the type of farming pick a published factor. The type of farming is a choice, and it can change the answer by up to five times.',
       lit: { plots: 'area and type of farming', eco: 'looks up the factor' } },
-    { id: 'carbon', fw: 'Carbon', src: 'the GHG Protocol land sector guidance', from: 'GHG Protocol land sector guidance',
+    { id: 'carbon', fw: 'GHG Protocol land sector guidance', plain: 'Carbon lost with cleared forest',
       t: 'How much carbon was lost with the cleared forest?',
       p: 'Carbon on land cleared since 2020 is spread over twenty years and shared across the product grown there.',
       lit: { plots: 'area and harvest', forest: 'land cleared', carbon: 'carbon lost' } },
-    { id: 'roles', fw: 'One map, many roles', t: 'The same map answers different questions',
+    { id: 'roles', fw: 'One map in many roles', t: 'The same map answers different questions',
       p: 'The forest map is the baseline for the deforestation check and the cleared area for carbon. Change it once and every method that uses it moves.',
       lit: { plots: 'in every method', forest: 'deforestation and carbon', intact: 'intactness', eco: 'species loss' } },
   ];

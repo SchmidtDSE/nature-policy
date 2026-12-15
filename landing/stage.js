@@ -3,7 +3,7 @@
 // are read from the app's own copy.
 //
 // createStage(container, {capture}) builds a MapLibre map over satellite imagery
-// with every layer the plot screen reads, all hidden. setState({key: opacity})
+// with every layer the app reads, all hidden. setState({key: opacity})
 // shows them. The scroll section (index.html) and the film page (film.html)
 // both take their states and cameras from storyboard.json, so the page and the
 // film always show the same thing.

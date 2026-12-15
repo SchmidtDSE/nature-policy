@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nature accounting on GLEN</title>
-<meta name="claude:search" content="A short scrolling landing page explaining that rules and methods for reporting on nature, such as EU deforestation checks and biodiversity footprints, draw on the same global maps, and that GLEN runs them all in the open. A stack of map layers on graph paper lights up as the reader scrolls through each method. Readers pick their line of work from a menu to see what it offers them, then try the plot screen.">
+<meta name="claude:search" content="A short scrolling landing page explaining that rules and methods for reporting on nature, such as EU deforestation checks and biodiversity footprints, draw on the same global maps, and that GLEN runs them all in the open. A stack of map layers on graph paper lights up as the reader scrolls through each method. Readers pick their line of work from a menu to see what it offers them, then try the app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -118,8 +118,9 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 <header><nav class="nav" aria-label="Main">
  <b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l9.5 5.5v11L13 24 3.5 18.5v-11z" fill="var(--terra)"/><path d="M13 8l4.8 2.8v5.5L13 19l-4.8-2.7v-5.5z" fill="var(--bg)"/></svg>Nature accounting on GLEN</b>
  <a class="opt" href="#how">How it works</a>
+ <a class="opt" href="film.html">Tour</a>
  <details class="menu opt" id="menu"><summary>Who it is for</summary><div id="menuList"></div></details>
- <a class="btn on" href="screen/">Try the plot screen</a>
+ <a class="btn on" href="screen/">Try the app</a>
 </nav></header>
 
 <main>
@@ -129,6 +130,7 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
   <p class="lede">Rules and methods for reporting on nature, from the EU's deforestation law to biodiversity footprints, read the same few global maps. GLEN keeps those maps in one place and runs each method in the open, so anyone can see how a number was made and check it.</p>
   <div class="cta">
    <a class="btn on" href="#how">See how it works</a>
+   <a class="btn" href="film.html">Take the map tour</a>
    <a class="btn" href="#who">Find your use</a>
   </div>
  </div>
@@ -137,7 +139,7 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 
 <section class="band" id="how" style="padding-top:0"><div class="wrap">
  <h2>The same building blocks in every method</h2>
- <p class="lede">Each method is described in its own long report, and each provider rebuilds it in private. Underneath, they combine the same maps in different ways. Scroll to see which maps each one uses.</p>
+ <p class="lede">Each method is described in its own long report, and each provider rebuilds it in private. Underneath, they combine the same maps in different ways. Scroll to see which maps each one uses, or <a href="film.html">take the tour</a> on the map itself.</p>
  <div class="scrolly">
   <div class="stage"><div id="stageArt"></div></div>
   <div class="steps" id="steps"></div>
@@ -146,7 +148,7 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 
 <section class="band dark"><div class="wrap">
  <h2>See how every result was made</h2>
- <p class="lede">A result is only as good as the maps and choices behind it. The plot screen shows both next to every result.</p>
+ <p class="lede">A result is only as good as the maps and choices behind it. The app shows both next to every result.</p>
  <div class="three">
   <div><h3>Sources named</h3><p>Each result lists the maps it read and their versions.</p></div>
   <div><h3>Choices you can change</h3><p>Thresholds, land use and time periods are settings. Change one and the results update.</p></div>
@@ -163,10 +165,10 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 <section class="band try"><div class="wrap">
  <div>
   <h2>Try it with example farms</h2>
-  <p>Open the plot screen and load thirteen example farm plots, or draw your own areas on the map. Results for every method arrive in about twelve seconds.</p>
+  <p>Open the app and load thirteen example farm plots, or draw your own areas on the map. Results for every method arrive in about twelve seconds.</p>
   <p style="font-size:16px;margin:0">This is an academic prototype. Its results are not a compliance certification, an audit or legal advice.</p>
  </div>
- <div><a class="btn" href="screen/">Open the plot screen</a></div>
+ <div><a class="btn" href="screen/">Open the app</a></div>
 </div></section>
 </main>
 
@@ -183,7 +185,7 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 {
 const {BLOCKS:L,METHODS:S,stack,light}=window.NatureBlocks;
 const AUD=[
- {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Check nature claims for yourself',p:'Firms report deforestation and biodiversity figures that usually come from private models. The plot screen lets anyone recompute them from public maps.',
+ {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Check nature claims for yourself',p:'Firms report deforestation and biodiversity figures that usually come from private models. The app lets anyone recompute them from public maps.',
   g:[['An independent check in minutes','No licence or specialist team is needed to test a claim.'],['Every assumption in plain view','Each choice behind a result is listed with its reason.'],['Clear about its limits','Gaps in the data are stated beside the results.']]},
  {k:'practice',o:'Nature reporting',s:'Methods and disclosures',h:'Run several methods on the same sites',p:'Compare deforestation, biodiversity and carbon results side by side, from one set of plots, and see how much each depends on the choices behind it.',
   g:[['Methods side by side','One upload gives every result for every plot.'],['Change a choice and watch it move','Thresholds, land use and time periods are settings.'],['Methods you can read','Each calculation is written out, not buried in a report.']]},
@@ -196,7 +198,7 @@ stack(document.getElementById('heroArt'),['plots','forest','prot','intact','eco'
 document.getElementById('dataRows').innerHTML=DATA.map(x=>`<li>${x}</li>`).join('');
 
 // The stage: the stack of blocks, lit for the card nearest the middle of the screen.
-document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step" data-i="${i}"><div class="card"><div class="fw">${s.fw}</div><h3>${s.t}</h3><p>${s.p}</p><div class="chips" aria-label="Maps used">${Object.keys(s.lit).map(id=>{const l=L.find(x=>x.id===id);return `<span><i style="background:${l.c}"></i>${l.name}</span>`}).join('')}</div>${s.src?`<p class="cap" style="margin-top:12px">Method from ${s.src}</p>`:''}</div></div>`).join('');
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step" data-i="${i}"><div class="card"><div class="fw">${s.fw}</div><h3>${s.t}</h3><p>${s.p}</p><div class="chips" aria-label="Maps used">${Object.keys(s.lit).map(id=>{const l=L.find(x=>x.id===id);return `<span><i style="background:${l.c}"></i>${l.name}</span>`}).join('')}</div></div></div>`).join('');
 const stage=stack(document.getElementById('stageArt'),L.map(l=>l.id),true);
 let cur=-1,tick=false;
 const pickStep=()=>{tick=false;const cards=[...document.querySelectorAll('.step .card')],mid=innerHeight*(innerWidth<=860?.7:.5);let best=0,bd=1e9;
@@ -213,7 +215,7 @@ sel.innerHTML=AUD.map(a=>`<button type="button" role="tab" id="pick-${a.k}" data
 document.getElementById('menuList').innerHTML=AUD.map(a=>`<a href="#${a.k}">${a.o}</a>`).join('');
 const show=k=>{const a=AUD.find(x=>x.k===k)||AUD[0];
  sel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===a.k));
- panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">Try the plot screen</a></div>
+ panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">Try the app</a></div>
  <div class="gets">${a.g.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div>`};
 sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}});
 const route=()=>{const k=location.hash.slice(1);if(AUD.some(a=>a.k===k)){show(k);menu.open=false;document.fonts.ready.then(()=>document.getElementById('who').scrollIntoView())}};

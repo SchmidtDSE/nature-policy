@@ -8,8 +8,9 @@ data:
     // BLOCKS are the eight maps, top to bottom, named for what they show, with the
     // colour each is drawn in on the stack and on the film's map. METHODS are the
     // cards of the landing page's scroll section and the chapters of the film: the
-    // method in plain words, where it comes from, its question, and the blocks it
-    // lights with their role in it. stack() draws the blocks as an isometric stack
+    // framework's name (fw), the method in plain words (plain, shown only in the
+    // film), its question, and the blocks it lights with their role in it. The two
+    // cards without a framework, blocks and roles, have no plain line. stack() draws the blocks as an isometric stack
     // and light() highlights one method's blocks on it.
     (function () {
       const NS = 'http://www.w3.org/2000/svg';
@@ -29,27 +30,27 @@ data:
         { id: 'blocks', fw: 'Shared building blocks', t: 'Eight global maps, kept once',
           p: 'Every method below reads from the same maps of forests, protected land, species and carbon.',
           lit: Object.fromEntries(BLOCKS.map((b) => [b.id, ''])) },
-        { id: 'eudr', fw: 'Deforestation check', src: 'the EU Deforestation Regulation', from: 'EU Deforestation Regulation',
+        { id: 'eudr', fw: 'EU Deforestation Regulation', plain: 'Deforestation check',
           t: 'Was this land forest at the end of 2020, and has it been cleared since?',
           p: 'European buyers of products such as cocoa, coffee and palm oil must show that their supply did not come from land cleared after 2020.',
           lit: { plots: 'what is checked', forest: 'forest in 2020 and loss since' } },
-        { id: 'leap', fw: 'Sensitive locations', src: 'the Taskforce on Nature-related Financial Disclosures', from: 'Taskforce on Nature-related Financial Disclosures',
+        { id: 'leap', fw: 'TNFD LEAP approach', plain: 'Sensitive locations',
           t: 'Does this land overlap places that matter for nature or for people?',
           p: 'Overlap is a reason to look more closely at permits and land rights. It is not a finding of wrongdoing.',
           lit: { plots: 'what is checked', prot: 'overlap', kba: 'overlap', land: 'overlap' } },
-        { id: 'msa', fw: 'Biodiversity intactness', src: 'GLOBIO mean species abundance', from: 'GLOBIO mean species abundance',
+        { id: 'msa', fw: 'GLOBIO mean species abundance', plain: 'Biodiversity intactness',
           t: 'How much of the original wildlife does this land still support?',
           p: 'The area of each plot is weighed by how far its wildlife has fallen below an undisturbed state.',
           lit: { plots: 'area', intact: 'intactness score' } },
-        { id: 'glam', fw: 'Species loss from land use', src: 'the Life Cycle Initiative of the UN Environment Programme', from: 'UN Environment Programme Life Cycle Initiative',
+        { id: 'glam', fw: 'UNEP GLAM life cycle factors', plain: 'Species loss from land use',
           t: 'What share of species does farming this land put at risk?',
           p: 'The ecoregion and the type of farming pick a published factor. The type of farming is a choice, and it can change the answer by up to five times.',
           lit: { plots: 'area and type of farming', eco: 'looks up the factor' } },
-        { id: 'carbon', fw: 'Carbon', src: 'the GHG Protocol land sector guidance', from: 'GHG Protocol land sector guidance',
+        { id: 'carbon', fw: 'GHG Protocol land sector guidance', plain: 'Carbon lost with cleared forest',
           t: 'How much carbon was lost with the cleared forest?',
           p: 'Carbon on land cleared since 2020 is spread over twenty years and shared across the product grown there.',
           lit: { plots: 'area and harvest', forest: 'land cleared', carbon: 'carbon lost' } },
-        { id: 'roles', fw: 'One map, many roles', t: 'The same map answers different questions',
+        { id: 'roles', fw: 'One map in many roles', t: 'The same map answers different questions',
           p: 'The forest map is the baseline for the deforestation check and the cleared area for carbon. Change it once and every method that uses it moves.',
           lit: { plots: 'in every method', forest: 'deforestation and carbon', intact: 'intactness', eco: 'species loss' } },
       ];
@@ -127,7 +128,7 @@ data:
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nature accounting film</title>
+    <title>Nature accounting tour</title>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.css" rel="stylesheet">
     <style>
@@ -142,12 +143,19 @@ data:
     #panel{position:absolute;right:2.2vw;top:17vh;width:36vw;max-width:69vh;background:rgba(28,26,23,.86);border-radius:1.4vh;padding:1.6vh 1.6vh .8vh;pointer-events:none}
     #panel .h{font-size:1.9vh;font-weight:500;color:#c9bdae;margin:0 0 .4vh .6vh}
     #panel svg{width:100%;height:auto;display:block}
-    #panel .from{font:400 1.6vh "DM Mono",monospace;color:#c9bdae;margin:.4vh .6vh .6vh}
     #place{transition:opacity .6s;position:absolute;left:2.2vw;bottom:3vh;font-size:2vh;color:#d8cdbf;text-shadow:0 0 1vh rgba(0,0,0,.8)}
     #place b{display:block;font-size:2.6vh;color:#fff}
     .lay{transition:opacity .6s,transform .6s}
     #bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:rgba(28,26,23,.9);z-index:3}
-    #bar button{font:500 15px "Bricolage Grotesque",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#c2664a;color:#fff;cursor:pointer}
+    #bar button,#bar .go{font:500 15px "Bricolage Grotesque",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#c2664a;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+    #bar .quiet{background:transparent;color:#f1ebe2;box-shadow:inset 0 0 0 1px #8a7d6f}
+    #bar .go{background:#f1ebe2;color:#2b2722}
+    #home{position:absolute;left:16px;top:14px;z-index:3;font:500 14px "Bricolage Grotesque",sans-serif;color:#f1ebe2;text-decoration:none;background:rgba(28,26,23,.7);padding:8px 12px;border-radius:999px}
+    body.capture #home{display:none}
+    /* A stopped tour leaves the map to the reader: no words over it. */
+    body.stopped #cap,body.stopped #panel{opacity:0!important;transition:opacity .4s}
+    #bar [hidden]{display:none}
+    @media (max-width:700px){#bar{flex-wrap:wrap}#bar input{flex-basis:100%;order:-1}#panel{display:none}#cap{top:62px}#cap .q{font-size:3.2vh}body:not(.capture) .maplibregl-ctrl-bottom-right{bottom:112px}body:not(.capture) #place{bottom:124px}}
     #bar input{flex:1}
     #bar output{font:13px "DM Mono",monospace;color:#c9bdae;white-space:nowrap}
     body:not(.capture) .maplibregl-ctrl-bottom-right{bottom:60px}
@@ -159,9 +167,10 @@ data:
     <body>
     <div id="map"></div>
     <div id="cap"><div class="fw" id="fw"></div><div class="q" id="q"></div><div class="sub" id="sub"></div></div>
-    <div id="panel"><div class="h">Maps this method reads</div><div id="stack"></div><div class="from" id="from"></div></div>
+    <div id="panel"><div class="h">Maps this method reads</div><div id="stack"></div></div>
     <div id="place"><b>Ucayali, Peru</b>Four invented example farms</div>
-    <div id="bar"><button id="play" type="button">Play</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time in film"><output id="clock">0 s</output></div>
+    <div id="bar"><button id="play" type="button">Pause</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time in the tour"><output id="clock"></output><button id="stop" class="quiet" type="button">Stop the tour</button><a id="app" class="go" href="screen/">Open the app</a></div>
+    <a id="home" href="./">Nature accounting on GLEN</a>
     <script src="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
     <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
@@ -171,8 +180,10 @@ data:
     {
     // The film of the landing page's story. glen-videos' storyboard recorder opens
     // this page with ?capture=1 and drives every frame through window.anim; without
-    // it, Play runs the same storyboard in the browser. storyboard.json holds the
-    // shots; blocks.js names each method, its source, its question and its maps.
+    // it, the page is a tour that plays on arrival: the reader can pause it, seek,
+    // stop it and explore the map, or leave for the app. storyboard.json holds the
+    // shots; blocks.js names each method's framework, its plain description, its question
+    // and its maps.
     const P = new URLSearchParams(location.search);
     const CAPTURE = P.has('capture');
     if (CAPTURE) document.body.classList.add('capture');
@@ -186,17 +197,16 @@ data:
 
     let shots = [], total = 0, t = 0, playing = false, last = null, chapter = -1;
 
-    // One chapter's words and panel: the method's name and source above its
-    // question, and its maps lit on the stack. A shot's title, caption and lit
+    // One chapter's words and panel: the framework's name and the method in plain
+    // words above its question, and its maps lit on the stack. A shot's title, caption and lit
     // override the method's.
     function showChapter(i) {
       if (i === chapter || !shots[i]) return;
       chapter = i;
       const s = shots[i], m = METHODS.find(x => x.id === s.method) || METHODS[0];
-      document.getElementById('fw').textContent = s.title || (m.from ? `${m.fw} · ${m.from}` : m.fw);
+      document.getElementById('fw').textContent = s.title || (m.plain ? `${m.fw} · ${m.plain}` : m.fw);
       document.getElementById('q').textContent = s.caption || m.t;
       document.getElementById('sub').textContent = s.sub || '';
-      document.getElementById('from').textContent = m.src ? `Method from ${m.src}` : '';
       document.getElementById('place').style.opacity = s.place === false ? 0 : 1;
       light(svg, s.lit || m.lit, m.id !== 'blocks' || !!s.lit);
     }
@@ -242,7 +252,8 @@ data:
       map.jumpTo({ ...f.cam, zoom: f.cam.zoom + fit() });
       setCaption(f.caption, f.op);
       document.getElementById('seek').value = time;
-      document.getElementById('clock').textContent = `${time.toFixed(1)} of ${total} s`;
+      const i = shots.indexOf(shots.find(x => time < x.start + x.seconds) || shots[shots.length - 1]);
+      document.getElementById('clock').textContent = `${i + 1} of ${shots.length}`;
     }
     function tick(now) {
       if (playing && last !== null) {
@@ -255,8 +266,34 @@ data:
     }
     function setPlaying(on) {
       if (on && t >= total) t = 0;
+      if (on && stopped) resume();
       playing = on;
       document.getElementById('play').textContent = on ? 'Pause' : (t >= total ? 'Replay' : 'Play');
+    }
+
+    // Stopping the tour, as on the wolves site: the words and panel go, the map
+    // keeps the layers of that moment and is the reader's to move. Play picks the
+    // tour up again where it stopped. Dragging, scrolling or pinching the map stops
+    // it too.
+    let stopped = false;
+    function stop() {
+      if (stopped) return;
+      setPlaying(false);
+      stopped = true;
+      document.body.classList.add('stopped');
+      document.getElementById('stop').hidden = true;
+      map.setPadding({ right: 0, top: 0 });
+      map.easeTo({ pitch: Math.min(map.getPitch(), 45), duration: 800 });
+    }
+    function resume() {
+      stopped = false;
+      document.body.classList.remove('stopped');
+      document.getElementById('stop').hidden = false;
+      padForPanel();
+    }
+    function padForPanel() {
+      // Keep the farms clear of the panel on the right.
+      map.setPadding({ right: panel.offsetWidth + innerWidth * 0.03, top: innerHeight * 0.12 });
     }
 
     // Hooks for the recorder. setTime, setFilter, setTrail and setWolfTrail are
@@ -270,7 +307,7 @@ data:
       setTime() {}, setFilter() {}, setTrail() {}, setWolfTrail() {},
       play() { setPlaying(true); }, pause() { setPlaying(false); },
       // Draw the film at time t, for checking frames without the recorder.
-      seek(time) { show(time); },
+      seek(time) { t = time; show(time); },
       map,
     };
 
@@ -280,16 +317,25 @@ data:
       total = shots.reduce((a, s) => a + s.seconds, 0);
       document.getElementById('seek').max = total;
       await stage.ready;
-      // Keep the farms clear of the panel on the right.
-      map.setPadding({ right: panel.offsetWidth + innerWidth * 0.03, top: innerHeight * 0.12 });
-      show(+(P.get('t') || 0));
-      if (!CAPTURE) requestAnimationFrame(tick);
-      if (P.has('play') && !CAPTURE) setPlaying(true);
+      padForPanel();
+      t = +(P.get('t') || 0);
+      show(t);
+      if (!CAPTURE) {
+        requestAnimationFrame(tick);
+        // The tour plays on arrival unless the link says ?paused, or ?t= asks for one moment.
+        if (!P.has('paused') && !P.has('t')) setPlaying(true);
+        else setPlaying(false);
+      }
       return true;
     })();
 
     document.getElementById('play').onclick = () => setPlaying(!playing);
-    document.getElementById('seek').oninput = e => { setPlaying(false); t = +e.target.value; show(t); };
+    document.getElementById('seek').oninput = e => { setPlaying(false); if (stopped) resume(); t = +e.target.value; show(t); };
+    document.getElementById('stop').onclick = stop;
+    // Listened for on the canvas itself, since the tour's camera moves cancel
+    // MapLibre's own drag before it starts.
+    if (!CAPTURE) for (const ev of ['pointerdown', 'wheel', 'touchstart'])
+      map.getCanvasContainer().addEventListener(ev, () => { if (!stopped) stop(); }, { passive: true });
     }
     </script>
     </body>
@@ -301,7 +347,7 @@ data:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nature accounting on GLEN</title>
-    <meta name="claude:search" content="A short scrolling landing page explaining that rules and methods for reporting on nature, such as EU deforestation checks and biodiversity footprints, draw on the same global maps, and that GLEN runs them all in the open. A stack of map layers on graph paper lights up as the reader scrolls through each method. Readers pick their line of work from a menu to see what it offers them, then try the plot screen.">
+    <meta name="claude:search" content="A short scrolling landing page explaining that rules and methods for reporting on nature, such as EU deforestation checks and biodiversity footprints, draw on the same global maps, and that GLEN runs them all in the open. A stack of map layers on graph paper lights up as the reader scrolls through each method. Readers pick their line of work from a menu to see what it offers them, then try the app.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -415,8 +461,9 @@ data:
     <header><nav class="nav" aria-label="Main">
      <b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l9.5 5.5v11L13 24 3.5 18.5v-11z" fill="var(--terra)"/><path d="M13 8l4.8 2.8v5.5L13 19l-4.8-2.7v-5.5z" fill="var(--bg)"/></svg>Nature accounting on GLEN</b>
      <a class="opt" href="#how">How it works</a>
+     <a class="opt" href="film.html">Tour</a>
      <details class="menu opt" id="menu"><summary>Who it is for</summary><div id="menuList"></div></details>
-     <a class="btn on" href="screen/">Try the plot screen</a>
+     <a class="btn on" href="screen/">Try the app</a>
     </nav></header>
 
     <main>
@@ -426,6 +473,7 @@ data:
       <p class="lede">Rules and methods for reporting on nature, from the EU's deforestation law to biodiversity footprints, read the same few global maps. GLEN keeps those maps in one place and runs each method in the open, so anyone can see how a number was made and check it.</p>
       <div class="cta">
        <a class="btn on" href="#how">See how it works</a>
+       <a class="btn" href="film.html">Take the map tour</a>
        <a class="btn" href="#who">Find your use</a>
       </div>
      </div>
@@ -434,7 +482,7 @@ data:
 
     <section class="band" id="how" style="padding-top:0"><div class="wrap">
      <h2>The same building blocks in every method</h2>
-     <p class="lede">Each method is described in its own long report, and each provider rebuilds it in private. Underneath, they combine the same maps in different ways. Scroll to see which maps each one uses.</p>
+     <p class="lede">Each method is described in its own long report, and each provider rebuilds it in private. Underneath, they combine the same maps in different ways. Scroll to see which maps each one uses, or <a href="film.html">take the tour</a> on the map itself.</p>
      <div class="scrolly">
       <div class="stage"><div id="stageArt"></div></div>
       <div class="steps" id="steps"></div>
@@ -443,7 +491,7 @@ data:
 
     <section class="band dark"><div class="wrap">
      <h2>See how every result was made</h2>
-     <p class="lede">A result is only as good as the maps and choices behind it. The plot screen shows both next to every result.</p>
+     <p class="lede">A result is only as good as the maps and choices behind it. The app shows both next to every result.</p>
      <div class="three">
       <div><h3>Sources named</h3><p>Each result lists the maps it read and their versions.</p></div>
       <div><h3>Choices you can change</h3><p>Thresholds, land use and time periods are settings. Change one and the results update.</p></div>
@@ -460,10 +508,10 @@ data:
     <section class="band try"><div class="wrap">
      <div>
       <h2>Try it with example farms</h2>
-      <p>Open the plot screen and load thirteen example farm plots, or draw your own areas on the map. Results for every method arrive in about twelve seconds.</p>
+      <p>Open the app and load thirteen example farm plots, or draw your own areas on the map. Results for every method arrive in about twelve seconds.</p>
       <p style="font-size:16px;margin:0">This is an academic prototype. Its results are not a compliance certification, an audit or legal advice.</p>
      </div>
-     <div><a class="btn" href="screen/">Open the plot screen</a></div>
+     <div><a class="btn" href="screen/">Open the app</a></div>
     </div></section>
     </main>
 
@@ -480,7 +528,7 @@ data:
     {
     const {BLOCKS:L,METHODS:S,stack,light}=window.NatureBlocks;
     const AUD=[
-     {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Check nature claims for yourself',p:'Firms report deforestation and biodiversity figures that usually come from private models. The plot screen lets anyone recompute them from public maps.',
+     {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Check nature claims for yourself',p:'Firms report deforestation and biodiversity figures that usually come from private models. The app lets anyone recompute them from public maps.',
       g:[['An independent check in minutes','No licence or specialist team is needed to test a claim.'],['Every assumption in plain view','Each choice behind a result is listed with its reason.'],['Clear about its limits','Gaps in the data are stated beside the results.']]},
      {k:'practice',o:'Nature reporting',s:'Methods and disclosures',h:'Run several methods on the same sites',p:'Compare deforestation, biodiversity and carbon results side by side, from one set of plots, and see how much each depends on the choices behind it.',
       g:[['Methods side by side','One upload gives every result for every plot.'],['Change a choice and watch it move','Thresholds, land use and time periods are settings.'],['Methods you can read','Each calculation is written out, not buried in a report.']]},
@@ -493,7 +541,7 @@ data:
     document.getElementById('dataRows').innerHTML=DATA.map(x=>`<li>${x}</li>`).join('');
 
     // The stage: the stack of blocks, lit for the card nearest the middle of the screen.
-    document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step" data-i="${i}"><div class="card"><div class="fw">${s.fw}</div><h3>${s.t}</h3><p>${s.p}</p><div class="chips" aria-label="Maps used">${Object.keys(s.lit).map(id=>{const l=L.find(x=>x.id===id);return `<span><i style="background:${l.c}"></i>${l.name}</span>`}).join('')}</div>${s.src?`<p class="cap" style="margin-top:12px">Method from ${s.src}</p>`:''}</div></div>`).join('');
+    document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step" data-i="${i}"><div class="card"><div class="fw">${s.fw}</div><h3>${s.t}</h3><p>${s.p}</p><div class="chips" aria-label="Maps used">${Object.keys(s.lit).map(id=>{const l=L.find(x=>x.id===id);return `<span><i style="background:${l.c}"></i>${l.name}</span>`}).join('')}</div></div></div>`).join('');
     const stage=stack(document.getElementById('stageArt'),L.map(l=>l.id),true);
     let cur=-1,tick=false;
     const pickStep=()=>{tick=false;const cards=[...document.querySelectorAll('.step .card')],mid=innerHeight*(innerWidth<=860?.7:.5);let best=0,bd=1e9;
@@ -510,7 +558,7 @@ data:
     document.getElementById('menuList').innerHTML=AUD.map(a=>`<a href="#${a.k}">${a.o}</a>`).join('');
     const show=k=>{const a=AUD.find(x=>x.k===k)||AUD[0];
      sel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===a.k));
-     panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">Try the plot screen</a></div>
+     panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">Try the app</a></div>
      <div class="gets">${a.g.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div>`};
     sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}});
     const route=()=>{const k=location.hash.slice(1);if(AUD.some(a=>a.k===k)){show(k);menu.open=false;document.fonts.ready.then(()=>document.getElementById('who').scrollIntoView())}};
@@ -3384,7 +3432,7 @@ data:
     // are read from the app's own copy.
     //
     // createStage(container, {capture}) builds a MapLibre map over satellite imagery
-    // with every layer the plot screen reads, all hidden. setState({key: opacity})
+    // with every layer the app reads, all hidden. setState({key: opacity})
     // shows them. The scroll section (index.html) and the film page (film.html)
     // both take their states and cameras from storyboard.json, so the page and the
     // film always show the same thing.
@@ -3605,7 +3653,7 @@ data:
   storyboard.json: |
     {
      "title": "One set of open maps for every nature report",
-     "notes": "The film of the landing page's story. Each shot names a method in blocks.js (METHODS), whose name, source, question and blocks the film shows; title, caption and lit override them. set.chapter tells the page which shot it is in, since the recorder passes only state, camera and caption. Cameras frame 1920 by 1080 with the right 700 px kept for the stack panel. clock is unused and kept for the recorder. The plots are the invented examples in app/data/example-plots.geojson.",
+     "notes": "The film of the landing page's story. Each shot names a method in blocks.js (METHODS), whose framework, plain description, question and blocks the film shows; title, caption and lit override them. set.chapter tells the page which shot it is in, since the recorder passes only state, camera and caption. Cameras frame 1920 by 1080 with the right 700 px kept for the stack panel. clock is unused and kept for the recorder. The plots are the invented examples in app/data/example-plots.geojson.",
      "query": "?capture=1",
      "fps": 30,
      "width": 1920,

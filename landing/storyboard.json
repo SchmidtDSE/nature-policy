@@ -1,6 +1,6 @@
 {
  "title": "One set of open maps for every nature report",
- "notes": "The film of the landing page's story. Each shot names a method in blocks.js (METHODS), whose name, source, question and blocks the film shows; title, caption and lit override them. set.chapter tells the page which shot it is in, since the recorder passes only state, camera and caption. Cameras frame 1920 by 1080 with the right 700 px kept for the stack panel. clock is unused and kept for the recorder. The plots are the invented examples in app/data/example-plots.geojson.",
+ "notes": "The film of the landing page's story. Each shot names a method in blocks.js (METHODS), whose framework, plain description, question and blocks the film shows; title, caption and lit override them. set.chapter tells the page which shot it is in, since the recorder passes only state, camera and caption. Cameras frame 1920 by 1080 with the right 700 px kept for the stack panel. clock is unused and kept for the recorder. The plots are the invented examples in app/data/example-plots.geojson.",
  "query": "?capture=1",
  "fps": 30,
  "width": 1920,
