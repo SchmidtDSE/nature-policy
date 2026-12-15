@@ -19,7 +19,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 ## Testing
 
-Serve `app/` with `python3 -m http.server` and load it in a headless browser (Playwright). Accept the notice, upload `app/data/example-plots.geojson` through the Screen tab, and wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with every metric on. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
+Serve `app/` with `python3 -m http.server` and load it in a headless browser (Playwright). Accept the notice, then load the example plots with the "13 example plots" link in the About card (`a[data-example]`), which loads `app/data/example-plots.geojson` as an upload would. Setting the file on the upload input from a headless browser does not load the plots. Wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with every metric on once the server is warm, and up to 90 seconds on a cold first run. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
 
 ## Deployment
 
