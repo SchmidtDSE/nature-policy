@@ -8,7 +8,7 @@
 |---|---|
 | `index.html` | The landing page. Its scroll section lights, on a drawn stack of the maps, the maps each method reads |
 | `blocks.js` | The eight maps (blocks), the methods that use them with their sources and questions, and the drawn stack. The page and the film both read it, so they tell the same story |
-| `film.html` | The tour and the film: a 100-second storyboard in the style of the ca-wolves and Wyoming films. The framework's name comes first at top centre, then the method in plain words and its question, with the stack on the right. In a browser it plays as a tour, as on the ca-wolves site: readers can pause and seek it, stop it to explore the map (any drag, scroll or pinch stops it too), or open the app |
+| `film.html` | The tour and the film: a 100-second storyboard in the style of the ca-wolves and Wyoming films. The framework's name comes first at top centre, then the method in plain words and its question, with the stack on the right. In a browser it plays as a tour, as on the ca-wolves site: readers can pause and seek it, stop it to explore the map (any drag, scroll or pinch stops it too), or open the app with the example farms loaded (`screen/?example`) |
 | `storyboard.json` | The film's shots: the camera, the map layers that fade in and out, and the method each shot shows |
 | `stage.js` | The film's map: satellite imagery, terrain, a globe, the H3 grid and every layer the app reads, from the lab's catalog (COGs through titiler, boundaries from PMTiles) |
 
