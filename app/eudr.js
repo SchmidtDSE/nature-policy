@@ -25,7 +25,7 @@
  *    metrics on show, for the assumptions table.
  */
 
-const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2';
+const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
 const NOTICE_VERSION = '2026-12-11b';
 const NOTICE_KEY = 'eudr-notice-accepted';
 
