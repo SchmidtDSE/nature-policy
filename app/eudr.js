@@ -31,14 +31,14 @@ const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
 // Read before glen writes its own state into the address.
 const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
 const EXAMPLE_PLOTS = 'data/example-plots.geojson';
-const NOTICE_VERSION = '2026-12-11b';
+const NOTICE_VERSION = '2026-12-16';
 const NOTICE_KEY = 'eudr-notice-accepted';
 
 export const NOTICE_HTML = `
 <p><strong>This is an academic research tool.</strong> It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard.</p>
 <p>Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it.</p>
 <p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon, protected area and Key Biodiversity Area data are licensed for non-commercial use.</p>
-<p>Your file stays in your browser and is not stored anywhere. The queries, which contain your plots' coordinates, run on the lab's query server on the National Research Platform and read only public data.</p>`;
+<p>Your file is stored in the lab's private storage on the National Research Platform, where the query server can read it. It is never put in public storage. The queries, which contain your plots' coordinates, run on the lab's query server and read only public data.</p>`;
 
 const FOOTER_TEXT = 'Academic research tool. Not a compliance certification or legal advice.';
 
