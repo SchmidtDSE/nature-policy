@@ -1,7 +1,574 @@
-# DO NOT EDIT. Generated from app/ by scripts/generate-configmap.sh.
+# DO NOT EDIT. Generated from landing/ and app/ by scripts/generate-configmap.sh.
 apiVersion: v1
 data:
-  data--example-plots.geojson: |-
+  blocks.js: |
+    // The shared building blocks and the methods that use them, for the landing
+    // page (index.html) and its film (film.html), so both tell the same story.
+    //
+    // BLOCKS are the eight maps, top to bottom, named for what they show, with the
+    // colour each is drawn in on the stack and on the film's map. METHODS are the
+    // cards of the landing page's scroll section and the chapters of the film: the
+    // framework's name (fw), the method in plain words (plain, shown only in the
+    // film), its question, and the blocks it lights with their role in it. The two
+    // cards without a framework, blocks and roles, have no plain line. stack() draws the blocks as an isometric stack
+    // and light() highlights one method's blocks on it.
+    (function () {
+      const NS = 'http://www.w3.org/2000/svg';
+
+      const BLOCKS = [
+        { id: 'plots',  name: 'Your farms or sites',            c: '#c2664a' },
+        { id: 'forest', name: 'Forest and forest loss',         c: '#5f8a34' },
+        { id: 'prot',   name: 'Protected areas',                c: '#5b7be0' },
+        { id: 'kba',    name: 'Key places for species',         c: '#9a7fe0' },
+        { id: 'land',   name: 'Indigenous and community lands', c: '#d08a45' },
+        { id: 'intact', name: 'How intact nature is',           c: '#8fae5a' },
+        { id: 'eco',    name: 'Ecoregions',                     c: '#3f9f98' },
+        { id: 'carbon', name: 'Carbon stored in land',          c: '#9a6230' },
+      ];
+
+      const METHODS = [
+        { id: 'blocks', fw: 'Shared building blocks', t: 'Eight global maps, kept once',
+          p: 'Every method below reads from the same maps of forests, protected land, species and carbon.',
+          lit: Object.fromEntries(BLOCKS.map((b) => [b.id, ''])) },
+        { id: 'eudr', fw: 'EU Deforestation Regulation', plain: 'Deforestation check',
+          t: 'Was this land forest at the end of 2020, and has it been cleared since?',
+          p: 'European buyers of products such as cocoa, coffee and palm oil must show that their supply did not come from land cleared after 2020.',
+          lit: { plots: 'what is checked', forest: 'forest in 2020 and loss since' } },
+        { id: 'leap', fw: 'TNFD LEAP approach', plain: 'Sensitive locations',
+          t: 'Does this land overlap places that matter for nature or for people?',
+          p: 'Overlap is a reason to look more closely at permits and land rights. It is not a finding of wrongdoing.',
+          lit: { plots: 'what is checked', prot: 'overlap', kba: 'overlap', land: 'overlap' } },
+        { id: 'msa', fw: 'GLOBIO mean species abundance', plain: 'Biodiversity intactness',
+          t: 'How much of the original wildlife does this land still support?',
+          p: 'The area of each plot is weighed by how far its wildlife has fallen below an undisturbed state.',
+          lit: { plots: 'area', intact: 'intactness score' } },
+        { id: 'glam', fw: 'UNEP GLAM life cycle factors', plain: 'Species loss from land use',
+          t: 'What share of species does farming this land put at risk?',
+          p: 'The ecoregion and the type of farming pick a published factor. The type of farming is a choice, and it can change the answer by up to five times.',
+          lit: { plots: 'area and type of farming', eco: 'looks up the factor' } },
+        { id: 'carbon', fw: 'GHG Protocol land sector guidance', plain: 'Carbon lost with cleared forest',
+          t: 'How much carbon was lost with the cleared forest?',
+          p: 'Carbon on land cleared since 2020 is spread over twenty years and shared across the product grown there.',
+          lit: { plots: 'area and harvest', forest: 'land cleared', carbon: 'carbon lost' } },
+        { id: 'roles', fw: 'One map in many roles', t: 'The same map answers different questions',
+          p: 'The forest map is the baseline for the deforestation check and the cleared area for carbon. Change it once and every method that uses it moves.',
+          lit: { plots: 'in every method', forest: 'deforestation and carbon', intact: 'intactness', eco: 'species loss' } },
+      ];
+
+      // Isometric stack. Each block maps a 200 by 200 square onto a rhombus.
+      const hexes = (seed) => {
+        const out = [], r = 8, w = r * 1.732; let row = 0;
+        for (let y = 0; y <= 208; y += r * 1.5, row++)
+          for (let x = (row % 2 ? w / 2 : 0); x <= 208; x += w)
+            out.push([x, y, (Math.sin(x * .071 * seed + y * .053 + seed) * Math.cos(y * .067 - x * .029 * seed) + 1) / 2]);
+        return out;
+      };
+      const hexPath = (x, y, r) => {
+        let d = '';
+        for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; d += (i ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); }
+        return d + 'Z';
+      };
+      const shapes = {
+        plots: '<path d="M40 50l30-6 8 26-32 6z M110 40l34 4-4 30-34-6z M60 120l40-8 6 30-40 6z M140 110l30 10-10 30-28-12z M95 165l28 2-2 24-28-2z"/>',
+        prot: '<path d="M20 30C70 10 120 40 110 90S40 140 20 100z"/>',
+        kba: '<path d="M120 20c40 0 70 30 60 70s-50 30-60 10-30-80 0-80z"/>',
+        land: '<path d="M60 130c40-20 100-10 120 20s-20 50-70 40-80-40-50-60z"/>',
+        eco: '<path d="M0 0H200V60C150 90 90 40 0 90z" opacity=".55"/><path d="M0 140C60 120 130 170 200 130V200H0z" opacity=".35"/>',
+      };
+      let made = 0;
+
+      // stack(el, ids, labels): the blocks named in ids, top to bottom, with a name
+      // and a role line beside each when labels is true. Colours come from the
+      // page's --paper, --rule and --ink.
+      function stack(el, ids, labels) {
+        const gap = labels ? 54 : 46, W = labels ? 930 : 640, H = gap * (ids.length - 1) + 150, k = 's' + (made++);
+        const s = document.createElementNS(NS, 'svg');
+        s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('role', 'img');
+        s.innerHTML = ids.slice().reverse().map((id, ri) => {
+          const i = ids.length - 1 - ri, l = BLOCKS.find((x) => x.id === id), y = 10 + i * gap, seed = 1 + BLOCKS.indexOf(l) * .37;
+          const cells = id === 'plots' ? '' : hexes(seed).map(([x, y2, v]) => {
+            const on = id === 'intact' || id === 'carbon' ? v : (id === 'forest' ? (v > .72 ? 1 : v * .35) : v * .25);
+            return `<path d="${hexPath(x, y2, 7.4)}" fill="${l.c}" fill-opacity="${(.12 + on * .75).toFixed(2)}"/>`;
+          }).join('');
+          const extra = shapes[id] ? `<g fill="${l.c}" fill-opacity="${id === 'plots' ? 1 : .55}">${shapes[id]}</g>` : '';
+          return `<g class="lay" data-id="${id}">
+            <g transform="matrix(1.1 .32 -1.1 .32 ${labels ? 300 : 320} ${y})">
+              <clipPath id="cl-${k}-${id}"><rect width="200" height="200" rx="6"/></clipPath>
+              <rect width="200" height="200" rx="6" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.5"/>
+              <g clip-path="url(#cl-${k}-${id})">${cells}${extra}</g>
+            </g>
+            ${labels ? `<g transform="translate(526 ${y + 64})">
+              <line x1="-10" y1="0" x2="8" y2="0" stroke="${l.c}" stroke-width="2"/>
+              <text x="14" y="5" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="24" fill="var(--ink)">${l.name}</text>
+              <text class="role" x="14" y="32" font-family="DM Mono, monospace" font-size="19" fill="${l.c}"></text>
+            </g>` : ''}
+          </g>`;
+        }).join('');
+        el.appendChild(s);
+        return s;
+      }
+
+      // light(svg, lit, pull): show the blocks in lit at full strength with their
+      // roles, dim the rest, and slide the lit ones out when pull is true.
+      function light(svg, lit, pull) {
+        svg.querySelectorAll('.lay').forEach((g) => {
+          const r = lit[g.dataset.id], on = r !== undefined;
+          g.style.opacity = on ? 1 : .12;
+          g.style.transform = on && pull ? 'translateX(-34px)' : 'none';
+          const role = g.querySelector('.role');
+          if (role) role.textContent = r || '';
+        });
+      }
+
+      window.NatureBlocks = { BLOCKS, METHODS, stack, light };
+    })();
+  film.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nature accounting tour</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.css" rel="stylesheet">
+    <style>
+    /* Sizes are in vh so the film looks the same at any window size; 1vh is 10.8 px at 1080p. */
+    :root{--paper:#2b2722;--rule:#5d5349;--ink:#f1ebe2}
+    html,body{margin:0;height:100%;background:#05080a;color:#f1ebe2;font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow:hidden}
+    #map{position:absolute;inset:0}
+    #cap{position:absolute;left:4vw;right:4vw;top:3.6vh;text-align:center;pointer-events:none;text-shadow:0 .2vh 1.8vh rgba(0,0,0,.8),0 0 .4vh rgba(0,0,0,.6)}
+    #cap .fw{font-size:2.3vh;font-weight:500;color:#f4b49a}
+    #cap .q{font-size:4.1vh;font-weight:700;line-height:1.15;max-width:86vw;margin:.6vh auto 0}
+    #cap .sub{font:500 2.2vh "DM Mono",monospace;color:#d8cdbf;margin-top:1vh}
+    #panel{position:absolute;right:2.2vw;top:17vh;width:36vw;max-width:69vh;background:rgba(28,26,23,.86);border-radius:1.4vh;padding:1.6vh 1.6vh .8vh;pointer-events:none}
+    #panel .h{font-size:1.9vh;font-weight:500;color:#c9bdae;margin:0 0 .4vh .6vh}
+    #panel svg{width:100%;height:auto;display:block}
+    #place{transition:opacity .6s;position:absolute;left:2.2vw;bottom:3vh;font-size:2vh;color:#d8cdbf;text-shadow:0 0 1vh rgba(0,0,0,.8)}
+    #place b{display:block;font-size:2.6vh;color:#fff}
+    .lay{transition:opacity .6s,transform .6s}
+    #bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:rgba(28,26,23,.9);z-index:3}
+    #bar button,#bar .go{font:500 15px "Bricolage Grotesque",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#c2664a;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+    #bar .quiet{background:transparent;color:#f1ebe2;box-shadow:inset 0 0 0 1px #8a7d6f}
+    #bar .go{background:#f1ebe2;color:#2b2722}
+    #home{position:absolute;left:16px;top:14px;z-index:3;font:500 14px "Bricolage Grotesque",sans-serif;color:#f1ebe2;text-decoration:none;background:rgba(28,26,23,.7);padding:8px 12px;border-radius:999px}
+    body.capture #home{display:none}
+    /* A stopped tour leaves the map to the reader: no words over it. */
+    body.stopped #cap,body.stopped #panel{opacity:0!important;transition:opacity .4s}
+    #bar [hidden]{display:none}
+    @media (max-width:700px){#bar{flex-wrap:wrap}#bar input{flex-basis:100%;order:-1}#panel{display:none}#cap{top:62px}#cap .q{font-size:3.2vh}body:not(.capture) .maplibregl-ctrl-bottom-right{bottom:112px}body:not(.capture) #place{bottom:124px}}
+    #bar input{flex:1}
+    #bar output{font:13px "DM Mono",monospace;color:#c9bdae;white-space:nowrap}
+    body:not(.capture) .maplibregl-ctrl-bottom-right{bottom:60px}
+    body:not(.capture) #place{bottom:calc(3vh + 60px)}
+    body.capture #bar{display:none}
+    body.capture .lay{transition:none}
+    </style>
+    </head>
+    <body>
+    <div id="map"></div>
+    <div id="cap"><div class="fw" id="fw"></div><div class="q" id="q"></div><div class="sub" id="sub"></div></div>
+    <div id="panel"><div class="h">Maps this method reads</div><div id="stack"></div></div>
+    <div id="place"><b>Ucayali, Peru</b>Four invented example farms</div>
+    <div id="bar"><button id="play" type="button">Pause</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time in the tour"><output id="clock"></output><button id="stop" class="quiet" type="button">Stop the tour</button><a id="app" class="go" href="screen/?example">Open the app</a></div>
+    <a id="home" href="./">Nature accounting on GLEN</a>
+    <script src="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
+    <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+    <script src="blocks.js"></script>
+    <script src="stage.js"></script>
+    <script>
+    {
+    // The film of the landing page's story. glen-videos' storyboard recorder opens
+    // this page with ?capture=1 and drives every frame through window.anim; without
+    // it, the page is a tour that plays on arrival: the reader can pause it, seek,
+    // stop it and explore the map, or leave for the app. storyboard.json holds the
+    // shots; blocks.js names each method's framework, its plain description, its question
+    // and its maps.
+    const P = new URLSearchParams(location.search);
+    const CAPTURE = P.has('capture');
+    if (CAPTURE) document.body.classList.add('capture');
+    const { BLOCKS, METHODS, stack, light } = window.NatureBlocks;
+    const { createStage, planShots } = window.NatureStage;
+    const stage = createStage('map', { capture: CAPTURE, interactive: !CAPTURE, globe: true, terrain: true,
+      plots: 'screen/data/example-plots.geojson', gridBox: [-75.1, -9.0, -73.9, -7.8] });
+    const map = stage.map;
+    const svg = stack(document.getElementById('stack'), BLOCKS.map(b => b.id), true);
+    const cap = document.getElementById('cap'), panel = document.getElementById('panel');
+
+    let shots = [], total = 0, t = 0, playing = false, last = null, chapter = -1;
+
+    // One chapter's words and panel: the framework's name and the method in plain
+    // words above its question, and its maps lit on the stack. A shot's title, caption and lit
+    // override the method's.
+    function showChapter(i) {
+      if (i === chapter || !shots[i]) return;
+      chapter = i;
+      const s = shots[i], m = METHODS.find(x => x.id === s.method) || METHODS[0];
+      document.getElementById('fw').textContent = s.title || (m.plain ? `${m.fw} · ${m.plain}` : m.fw);
+      document.getElementById('q').textContent = s.caption || m.t;
+      document.getElementById('sub').textContent = s.sub || '';
+      document.getElementById('place').style.opacity = s.place === false ? 0 : 1;
+      light(svg, s.lit || m.lit, m.id !== 'blocks' || !!s.lit);
+    }
+    function setCaption(_html, opacity) {
+      cap.style.opacity = opacity ?? 1;
+    }
+
+    // Camera and fades as glen-videos' recorder computes them.
+    const easeT = u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); };
+    const lerp = (a, b, u) => a + (b - a) * u;
+    const mx = lon => lon / 360 + 0.5;
+    const my = lat => 0.5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI);
+    const unmy = y => (2 * Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) - Math.PI / 2) * 180 / Math.PI;
+    function cameraAt(cams, u) {
+      if (cams.length === 1) return cams[0];
+      u = easeT(u) * (cams.length - 1);
+      const i = Math.min(Math.floor(u), cams.length - 2), w = u - i, a = cams[i], b = cams[i + 1];
+      return { center: [(lerp(mx(a.center[0]), mx(b.center[0]), w) - 0.5) * 360, unmy(lerp(my(a.center[1]), my(b.center[1]), w))],
+               zoom: lerp(a.zoom, b.zoom, w), pitch: lerp(a.pitch || 0, b.pitch || 0, w), bearing: lerp(a.bearing || 0, b.bearing || 0, w) };
+    }
+    function fadeAt(f, secs, length) {
+      const [a, b] = f, [t0, t1] = f.length === 4 ? [f[2], f[3]] : [0, length];
+      return lerp(a, b, easeT((secs - t0) / Math.max(t1 - t0, 1e-6)));
+    }
+    function frame(time) {
+      const shot = shots.find(s => time < s.start + s.seconds) || shots[shots.length - 1];
+      const secs = Math.min(time - shot.start, shot.seconds), u = secs / shot.seconds;
+      const cIn = shot.caption_in ?? 0.6, cOut = shot.caption_out ?? shot.seconds - 0.6;
+      const op = Math.min(1, Math.max(0, (secs - cIn) / 0.7), Math.max(0, (cOut - secs) / 0.7));
+      const state = { ...shot.state0 };
+      for (const [k, f] of Object.entries(shot.fade || {})) state[k] = +fadeAt(f, secs, shot.seconds).toFixed(3);
+      return { cam: cameraAt(shot.camera, u), caption: shot.caption || '', op, state };
+    }
+    function applyState(st) {
+      stage.setState(st);
+      if (st.chapter !== undefined) showChapter(Math.round(st.chapter));
+    }
+    // The storyboard frames 1920 by 1080; a smaller window zooms out to show the same ground.
+    const fit = () => CAPTURE ? 0 : Math.log2(Math.min(innerWidth / 1920, innerHeight / 1080));
+    function show(time) {
+      const f = frame(time);
+      applyState(f.state);
+      map.jumpTo({ ...f.cam, zoom: f.cam.zoom + fit() });
+      setCaption(f.caption, f.op);
+      document.getElementById('seek').value = time;
+      const i = shots.indexOf(shots.find(x => time < x.start + x.seconds) || shots[shots.length - 1]);
+      document.getElementById('clock').textContent = `${i + 1} of ${shots.length}`;
+    }
+    function tick(now) {
+      if (playing && last !== null) {
+        t = Math.min(total, t + (now - last) / 1000);
+        show(t);
+        if (t >= total) setPlaying(false);
+      }
+      last = now;
+      requestAnimationFrame(tick);
+    }
+    function setPlaying(on) {
+      if (on && t >= total) t = 0;
+      if (on && stopped) resume();
+      playing = on;
+      document.getElementById('play').textContent = on ? 'Pause' : (t >= total ? 'Replay' : 'Play');
+    }
+
+    // Stopping the tour, as on the wolves site: the words and panel go, the map
+    // keeps the layers of that moment and is the reader's to move. Play picks the
+    // tour up again where it stopped. Dragging, scrolling or pinching the map stops
+    // it too.
+    let stopped = false;
+    function stop() {
+      if (stopped) return;
+      setPlaying(false);
+      stopped = true;
+      document.body.classList.add('stopped');
+      document.getElementById('stop').hidden = true;
+      map.setPadding({ right: 0, top: 0 });
+      map.easeTo({ pitch: Math.min(map.getPitch(), 45), duration: 800 });
+    }
+    function resume() {
+      stopped = false;
+      document.body.classList.remove('stopped');
+      document.getElementById('stop').hidden = false;
+      padForPanel();
+    }
+    function padForPanel() {
+      // Keep the farms clear of the panel on the right.
+      map.setPadding({ right: panel.offsetWidth + innerWidth * 0.03, top: innerHeight * 0.12 });
+    }
+
+    // Hooks for the recorder. setTime, setFilter, setTrail and setWolfTrail are
+    // called by the ca-wolves recorder and do nothing here.
+    window.anim = {
+      ready: null,
+      setState: applyState,
+      setCaption,
+      jumpTo(cam) { map.jumpTo(cam); },
+      frameReady: () => stage.frameReady(),
+      setTime() {}, setFilter() {}, setTrail() {}, setWolfTrail() {},
+      play() { setPlaying(true); }, pause() { setPlaying(false); },
+      // Draw the film at time t, for checking frames without the recorder.
+      seek(time) { t = time; show(time); },
+      map,
+    };
+
+    window.anim.ready = (async () => {
+      const board = await fetch('storyboard.json').then(r => r.json());
+      shots = planShots(board);
+      total = shots.reduce((a, s) => a + s.seconds, 0);
+      document.getElementById('seek').max = total;
+      await stage.ready;
+      padForPanel();
+      t = +(P.get('t') || 0);
+      show(t);
+      if (!CAPTURE) {
+        requestAnimationFrame(tick);
+        // The tour plays on arrival unless the link says ?paused, or ?t= asks for one moment.
+        if (!P.has('paused') && !P.has('t')) setPlaying(true);
+        else setPlaying(false);
+      }
+      return true;
+    })();
+
+    document.getElementById('play').onclick = () => setPlaying(!playing);
+    document.getElementById('seek').oninput = e => { setPlaying(false); if (stopped) resume(); t = +e.target.value; show(t); };
+    document.getElementById('stop').onclick = stop;
+    // Listened for on the canvas itself, since the tour's camera moves cancel
+    // MapLibre's own drag before it starts.
+    if (!CAPTURE) for (const ev of ['pointerdown', 'wheel', 'touchstart'])
+      map.getCanvasContainer().addEventListener(ev, () => { if (!stopped) stop(); }, { passive: true });
+    }
+    </script>
+    </body>
+    </html>
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nature accounting on GLEN</title>
+    <meta name="claude:search" content="A short scrolling landing page explaining that rules and methods for reporting on nature, such as EU deforestation checks and biodiversity footprints, draw on the same global maps, and that GLEN runs them all in the open. A stack of map layers on graph paper lights up as the reader scrolls through each method. Readers pick their line of work from a menu to see what it offers them, then try the app.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+    :root{color-scheme:light dark;
+    --bg:light-dark(#f4f0ea,#1c1a17);--paper:light-dark(#fbf9f5,#24211d);--ink:light-dark(#1f1b16,#f1ebe2);--soft:light-dark(#5d544a,#bfb4a6);
+    --line:light-dark(rgba(196,180,161,.38),rgba(196,180,161,.12));--rule:light-dark(#c4b4a1,#5a5046);
+    --terra:#c2664a;--sage:light-dark(#8fa25e,#a9b97c);--blue:light-dark(#4e6cc4,#7d97e0);--taupe:#c4b4a1;--deep:light-dark(#2b2620,#0f0e0c)}
+    :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+    *{box-sizing:border-box;min-width:0}
+    html{scroll-padding-top:72px;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif;overflow-x:clip;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+    h1,h2,h3,.nav,.btn,select,summary{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+    h1{font-size:clamp(36px,5.4vw,60px);line-height:1.03;margin:0 0 20px;font-weight:700;letter-spacing:-.01em}
+    h2{font-size:clamp(30px,3.6vw,44px);line-height:1.06;margin:0 0 14px;font-weight:700}
+    h3{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:700}
+    p{margin:0 0 14px;max-width:60ch}
+    a{color:inherit}
+    .cap{font:13px/1.5 "DM Mono",ui-monospace,monospace;color:var(--soft)}
+    .wrap{max-width:1240px;margin:0 auto}
+    .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+    .lede{font-size:clamp(19px,1.8vw,22px);color:var(--soft)}
+    .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;border:1.5px solid var(--ink)}
+    .btn.on{background:var(--terra);border-color:var(--terra);color:#fff}
+    a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+    /* nav with an audience menu */
+    header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+    .nav{display:flex;gap:6px 22px;align-items:center;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;font-size:15px}
+    .nav b{font-size:18px;margin-right:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}
+    .nav>a{text-decoration:none}.nav>a:hover{text-decoration:underline}
+    .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+    .menu{position:relative}
+    .menu summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px}
+    .menu summary::-webkit-details-marker{display:none}
+    .menu summary::after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
+    .menu div{position:absolute;right:0;top:46px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:6px;min-width:280px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+    .menu div a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none}
+    .menu div a:hover{background:var(--bg)}
+    @media(max-width:760px){.nav .opt{display:none}.nav b{font-size:16px}}
+    @media(max-width:480px){.nav .btn{display:none}}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+    .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .hero svg{width:100%;height:auto}
+    @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+    /* scrolly */
+    .scrolly{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+    .stage{position:sticky;top:76px;height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center}
+    .stage svg{width:100%;height:auto;max-height:80vh}
+    .steps{padding-block:12vh 28vh}
+    .step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
+    .step.on{opacity:1}
+    .card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
+    .card p:last-child{margin:0}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .chips span{font:500 14px "Bricolage Grotesque",system-ui,sans-serif;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--rule);display:inline-flex;align-items:center;gap:6px}
+    .chips i{width:10px;height:10px;border-radius:3px;display:inline-block}
+    .fw{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:15px;color:var(--terra);margin-bottom:6px}
+    .lay{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s}
+    @media(max-width:860px){
+     .scrolly{grid-template-columns:minmax(0,1fr)}
+     .stage{top:57px;height:auto;z-index:2;background:var(--bg);padding-block:8px;border-bottom:1px solid var(--rule)}
+     .stage svg{max-height:36vh}
+     .step{min-height:80vh}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lay,.step{transition:none}}
+
+    /* open working */
+    .dark{background:var(--deep);color:#f1ebe2}
+    .dark .lede{color:#c9bdae}
+    .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:28px}
+    .three div{border-top:2px solid var(--taupe);padding-top:14px}
+    .three p{font-size:18px;color:#d8cdbf;margin:0}
+
+    /* audience */
+    .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+    @media(max-width:700px){.pick{grid-template-columns:minmax(0,1fr)}}
+    .pick button{font:inherit;text-align:left;cursor:pointer;background:var(--paper);color:var(--ink);border:1.5px solid var(--rule);border-radius:14px;padding:16px 18px;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .pick button b{font:700 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif;display:block}
+    .pick button span{font-size:16px;color:var(--soft)}
+    .pick button::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);opacity:.5}
+    .pick button:hover{border-color:var(--terra)}
+    .pick button[aria-selected=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+    .pick button[aria-selected=true] span{color:#fbe9e2}
+    .pick button[aria-selected=true]::after{transform:rotate(45deg);opacity:1}
+    .pick button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .aud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:28px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,3vw,36px);align-items:start}
+    @media(max-width:860px){.aud{grid-template-columns:minmax(0,1fr)}}
+    .aud h3{font-size:clamp(28px,3.2vw,40px);line-height:1.08;margin-bottom:14px}
+    .gets div{padding:16px 0;border-bottom:1px solid var(--rule)}
+    .gets div:first-child{border-top:1px solid var(--rule)}
+    .gets b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:19px;display:block;margin-bottom:2px}
+
+    /* try */
+    .try{background:var(--terra);color:#fff}
+    .try .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+    @media(max-width:860px){.try .wrap{grid-template-columns:minmax(0,1fr)}}
+    .try .btn{border-color:#fff;background:#fff;color:#7a3420}
+    .try p{color:#fbe9e2}
+    footer{border-top:1px solid var(--rule)}
+    footer .wrap{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-between}
+    details.src summary{cursor:pointer;font-size:15px;min-height:44px;display:flex;align-items:center}
+    details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
+    </style>
+    </head>
+    <body>
+    <header><nav class="nav" aria-label="Main">
+     <b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l9.5 5.5v11L13 24 3.5 18.5v-11z" fill="var(--terra)"/><path d="M13 8l4.8 2.8v5.5L13 19l-4.8-2.7v-5.5z" fill="var(--bg)"/></svg>Nature accounting on GLEN</b>
+     <a class="opt" href="#how">How it works</a>
+     <a class="opt" href="film.html">Tour</a>
+     <details class="menu opt" id="menu"><summary>Who it is for</summary><div id="menuList"></div></details>
+     <a class="btn on" href="screen/">Try the app</a>
+    </nav></header>
+
+    <main>
+    <section class="band"><div class="wrap hero">
+     <div>
+      <h1>One set of open maps for every nature report</h1>
+      <p class="lede">Rules and methods for reporting on nature, from the EU's deforestation law to biodiversity footprints, read the same few global maps. GLEN keeps those maps in one place and runs each method in the open, so anyone can see how a number was made and check it.</p>
+      <div class="cta">
+       <a class="btn on" href="#how">See how it works</a>
+       <a class="btn" href="film.html">Take the map tour</a>
+       <a class="btn" href="#who">Find your use</a>
+      </div>
+     </div>
+     <div id="heroArt" aria-label="Map layers stacked like building blocks with farm plots on top"></div>
+    </div></section>
+
+    <section class="band" id="how" style="padding-top:0"><div class="wrap">
+     <h2>The same building blocks in every method</h2>
+     <p class="lede">Each method is described in its own long report, and each provider rebuilds it in private. Underneath, they combine the same maps in different ways. Scroll to see which maps each one uses, or <a href="film.html">take the tour</a> on the map itself.</p>
+     <div class="scrolly">
+      <div class="stage"><div id="stageArt"></div></div>
+      <div class="steps" id="steps"></div>
+     </div>
+    </div></section>
+
+    <section class="band dark"><div class="wrap">
+     <h2>See how every result was made</h2>
+     <p class="lede">A result is only as good as the maps and choices behind it. The app shows both next to every result.</p>
+     <div class="three">
+      <div><h3>Sources named</h3><p>Each result lists the maps it read and their versions.</p></div>
+      <div><h3>Choices you can change</h3><p>Thresholds, land use and time periods are settings. Change one and the results update.</p></div>
+      <div><h3>Steps you can rerun</h3><p>Each calculation is written out in full, so anyone can repeat it and get the same answer.</p></div>
+     </div>
+    </div></section>
+
+    <section class="band" id="who"><div class="wrap">
+     <h2>Choose your line of work</h2>
+     <div class="pick" role="tablist" aria-label="Line of work" id="aud"></div>
+     <div class="aud" id="audPanel" aria-live="polite"></div>
+    </div></section>
+
+    <section class="band try"><div class="wrap">
+     <div>
+      <h2>Try it with example farms</h2>
+      <p>The app opens with thirteen example farm plots loaded. You can also upload your own or draw areas on the map. Results for every method arrive in about twelve seconds.</p>
+      <p style="font-size:16px;margin:0">This is an academic prototype. Its results are not a compliance certification, an audit or legal advice.</p>
+     </div>
+     <div><a class="btn" href="screen/?example">Open the app</a></div>
+    </div></section>
+    </main>
+
+    <footer class="band"><div class="wrap">
+     <div>
+      <b style="font-family:'Bricolage Grotesque',sans-serif">Nature accounting on GLEN</b>
+      <p class="cap">An academic project of the Eric and Wendy Schmidt Center for Data Science and Environment at UC Berkeley.</p>
+     </div>
+     <details class="src"><summary>Data sources and licences</summary><ul id="dataRows"></ul></details>
+    </div></footer>
+
+    <script src="blocks.js"></script>
+    <script>
+    {
+    const {BLOCKS:L,METHODS:S,stack,light}=window.NatureBlocks;
+    const AUD=[
+     {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Check nature claims for yourself',p:'Firms report deforestation and biodiversity figures that usually come from private models. The app lets anyone recompute them from public maps.',
+      g:[['An independent check in minutes','No licence or specialist team is needed to test a claim.'],['Every assumption in plain view','Each choice behind a result is listed with its reason.'],['Clear about its limits','Gaps in the data are stated beside the results.']]},
+     {k:'practice',o:'Nature reporting',s:'Methods and disclosures',h:'Run several methods on the same sites',p:'Compare deforestation, biodiversity and carbon results side by side, from one set of plots, and see how much each depends on the choices behind it.',
+      g:[['Methods side by side','One upload gives every result for every plot.'],['Change a choice and watch it move','Thresholds, land use and time periods are settings.'],['Methods you can read','Each calculation is written out, not buried in a report.']]},
+     {k:'finance',o:'Finance and sourcing',s:'Lending, investing and buying',h:'Screen sourcing areas before you report',p:'Upload the farms or plots you source from and see which need a closer look, before a regulator or investor asks.',
+      g:[['Forest cleared since 2020','For each plot, ready for deforestation due diligence.'],['Overlap with protected and Indigenous lands','A flag and a share for each plot.'],['Results per tonne','Carbon and biodiversity per tonne of product, when the upload includes volumes.']]}
+    ];
+    const DATA=['Forest and forest loss: Hansen Global Forest Change v1.13 (CC BY 4.0)','Protected areas: World Database on Protected Areas (non-commercial use)','Key places for species: Key Biodiversity Areas (non-commercial use)','Indigenous and community lands: LandMark (CC BY-SA 4.0)','How intact nature is: GLOBIO 4 mean species abundance 2015 (CC BY 4.0)','Ecoregions: RESOLVE Ecoregions 2017 (CC BY 4.0)','Footprint factors: GLAM 1.0, Scherer et al. 2023 (CC BY 4.0)','Carbon stored in land: Conservation International 2018 (CC BY-NC 4.0)'];
+
+    stack(document.getElementById('heroArt'),['plots','forest','prot','intact','eco','carbon'],false);
+    document.getElementById('dataRows').innerHTML=DATA.map(x=>`<li>${x}</li>`).join('');
+
+    // The stage: the stack of blocks, lit for the card nearest the middle of the screen.
+    document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step" data-i="${i}"><div class="card"><div class="fw">${s.fw}</div><h3>${s.t}</h3><p>${s.p}</p><div class="chips" aria-label="Maps used">${Object.keys(s.lit).map(id=>{const l=L.find(x=>x.id===id);return `<span><i style="background:${l.c}"></i>${l.name}</span>`}).join('')}</div></div></div>`).join('');
+    const stage=stack(document.getElementById('stageArt'),L.map(l=>l.id),true);
+    let cur=-1,tick=false;
+    const pickStep=()=>{tick=false;const cards=[...document.querySelectorAll('.step .card')],mid=innerHeight*(innerWidth<=860?.7:.5);let best=0,bd=1e9;
+     cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=i}});
+     document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('on',i===best));
+     if(best!==cur){cur=best;light(stage,S[best].lit,best>0)}};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(pickStep)}},{passive:true});
+    addEventListener('resize',pickStep);
+    pickStep();
+
+    // Audience: a menu in the header and a picker in the page, kept in step through the hash.
+    const sel=document.getElementById('aud'),panel=document.getElementById('audPanel'),menu=document.getElementById('menu');
+    sel.innerHTML=AUD.map(a=>`<button type="button" role="tab" id="pick-${a.k}" data-k="${a.k}" aria-selected="false"><span><b>${a.o}</b><span>${a.s}</span></span></button>`).join('');
+    document.getElementById('menuList').innerHTML=AUD.map(a=>`<a href="#${a.k}">${a.o}</a>`).join('');
+    const show=k=>{const a=AUD.find(x=>x.k===k)||AUD[0];
+     sel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===a.k));
+     panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">Try the app</a></div>
+     <div class="gets">${a.g.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div>`};
+    sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}});
+    const route=()=>{const k=location.hash.slice(1);if(AUD.some(a=>a.k===k)){show(k);menu.open=false;document.fonts.ready.then(()=>document.getElementById('who').scrollIntoView())}};
+    addEventListener('hashchange',route);
+    show(AUD[0].k);route();
+    }
+    </script>
+    </body>
+    </html>
+  screen--data--example-plots.geojson: |-
     {
      "type": "FeatureCollection",
      "name": "Synthetic example plots",
@@ -671,7 +1238,7 @@ data:
       }
      ]
     }
-  data--ucayali-cocoa-fields.geojson: '{"type":"FeatureCollection","name":"ucayali-cocoa-fields","features":[{"type":"Feature","properties":{"plot_id":"LS_CP_344","commodity":"cocoa","cover":"Cacao
+  screen--data--ucayali-cocoa-fields.geojson: '{"type":"FeatureCollection","name":"ucayali-cocoa-fields","features":[{"type":"Feature","properties":{"plot_id":"LS_CP_344","commodity":"cocoa","cover":"Cacao
     with other trees","district":"Tournavista","province":"Puerto Inca","image_year":"2020","mapped_ha":5.62},"geometry":{"type":"Polygon","coordinates":[[[-75.030528,-8.948688],[-75.031099,-8.949288],[-75.031325,-8.949493],[-75.031433,-8.94977],[-75.031514,-8.950349],[-75.031377,-8.950436],[-75.031464,-8.950687],[-75.031348,-8.95106],[-75.030838,-8.951129],[-75.030188,-8.950922],[-75.028997,-8.950844],[-75.028953,-8.950178],[-75.02909,-8.949958],[-75.029525,-8.949932],[-75.030127,-8.950177],[-75.030462,-8.950285],[-75.030563,-8.950214],[-75.030624,-8.949941],[-75.03025,-8.949531],[-75.029781,-8.949356],[-75.029098,-8.94917],[-75.028619,-8.949006],[-75.028631,-8.948643],[-75.028729,-8.948248],[-75.030103,-8.948619],[-75.030528,-8.948688]]]}},{"type":"Feature","properties":{"plot_id":"LS_CP_436","commodity":"cocoa","cover":"Cacao
     with other trees","district":"Campoverde","province":"Coronel Portillo","image_year":"2019","mapped_ha":2.28},"geometry":{"type":"Polygon","coordinates":[[[-74.926893,-8.775533],[-74.926743,-8.775437],[-74.926974,-8.775236],[-74.927135,-8.775093],[-74.926974,-8.774976],[-74.926663,-8.774891],[-74.926319,-8.77487],[-74.926191,-8.774807],[-74.926064,-8.774732],[-74.92625,-8.774589],[-74.92648,-8.774451],[-74.926558,-8.774229],[-74.926582,-8.774048],[-74.92655,-8.773789],[-74.926529,-8.773592],[-74.926797,-8.773619],[-74.927033,-8.773683],[-74.927183,-8.773592],[-74.927301,-8.77364],[-74.927438,-8.773619],[-74.927604,-8.773614],[-74.927744,-8.773616],[-74.92787,-8.773529],[-74.927851,-8.77364],[-74.927727,-8.77375],[-74.927525,-8.773852],[-74.927123,-8.773951],[-74.926986,-8.773982],[-74.926927,-8.774037],[-74.926999,-8.774052],[-74.92762,-8.774019],[-74.927744,-8.77408],[-74.928033,-8.774048],[-74.927966,-8.774181],[-74.927934,-8.77429],[-74.927832,-8.774382],[-74.9278,-8.77451],[-74.927655,-8.774642],[-74.927655,-8.774764],[-74.927577,-8.774865],[-74.927418,-8.774898],[-74.927443,-8.775048],[-74.927537,-8.77505],[-74.92755,-8.77517],[-74.927467,-8.775199],[-74.927381,-8.775374],[-74.927102,-8.77549],[-74.926893,-8.775533]]]}},{"type":"Feature","properties":{"plot_id":"MB_100","commodity":"cocoa","cover":"Cacao
     with other trees","district":"Irazola","province":"Padre Abad","image_year":"2020","mapped_ha":2.52},"geometry":{"type":"Polygon","coordinates":[[[-75.178216,-8.819729],[-75.178066,-8.819726],[-75.177926,-8.819662],[-75.17785,-8.819662],[-75.177744,-8.819592],[-75.177669,-8.819546],[-75.177599,-8.819527],[-75.177502,-8.81946],[-75.177445,-8.819383],[-75.177375,-8.8193],[-75.177305,-8.819244],[-75.177256,-8.819215],[-75.177157,-8.819179],[-75.177092,-8.819164],[-75.177035,-8.819135],[-75.17696,-8.819086],[-75.176939,-8.819071],[-75.176911,-8.819045],[-75.176822,-8.818957],[-75.176794,-8.818926],[-75.176809,-8.818813],[-75.1767,-8.818733],[-75.176646,-8.81873],[-75.176599,-8.818735],[-75.1765,-8.818679],[-75.176402,-8.818609],[-75.176358,-8.818594],[-75.176358,-8.818446],[-75.176404,-8.818387],[-75.176428,-8.818302],[-75.17636,-8.818165],[-75.176425,-8.81808],[-75.176547,-8.818085],[-75.176752,-8.818075],[-75.176824,-8.818087],[-75.176985,-8.818111],[-75.177107,-8.818113],[-75.177193,-8.818116],[-75.177253,-8.8181],[-75.17731,-8.818092],[-75.177416,-8.818092],[-75.17752,-8.81811],[-75.177538,-8.818115],[-75.17765,-8.81818],[-75.177748,-8.818332],[-75.177834,-8.818446],[-75.178021,-8.818397],[-75.178104,-8.818332],[-75.17814,-8.818314],[-75.178242,-8.818358],[-75.178436,-8.818471],[-75.17847,-8.818507],[-75.17839,-8.818611],[-75.178304,-8.818699],[-75.178296,-8.818812],[-75.178265,-8.818877],[-75.178146,-8.818861],[-75.178102,-8.818959],[-75.17806,-8.819096],[-75.178097,-8.819148],[-75.178187,-8.819158],[-75.178234,-8.819194],[-75.178265,-8.819251],[-75.178312,-8.819308],[-75.178336,-8.819393],[-75.178419,-8.819457],[-75.178437,-8.81955],[-75.178434,-8.819615],[-75.178395,-8.819703],[-75.178216,-8.819729]]]}},{"type":"Feature","properties":{"plot_id":"MB_113","commodity":"cocoa","cover":"Pure
@@ -692,7 +1259,7 @@ data:
     cacao","district":"Irazola","province":"Padre Abad","image_year":"2020","mapped_ha":0.67},"geometry":{"type":"Polygon","coordinates":[[[-75.170606,-8.788425],[-75.170601,-8.788439],[-75.170868,-8.788568],[-75.170953,-8.788644],[-75.170958,-8.78883],[-75.170934,-8.788925],[-75.170844,-8.788991],[-75.170734,-8.789048],[-75.170634,-8.789067],[-75.17052,-8.789044],[-75.17033,-8.788991],[-75.170268,-8.78892],[-75.170159,-8.788796],[-75.170121,-8.788739],[-75.170044,-8.788515],[-75.170011,-8.788439],[-75.170016,-8.788325],[-75.170087,-8.788239],[-75.17032,-8.788154],[-75.17043,-8.788216],[-75.170501,-8.788297],[-75.170606,-8.788425]]]}},{"type":"Feature","properties":{"plot_id":"OR_256","commodity":"cocoa","cover":"Pure
     cacao","district":"Irazola","province":"Padre Abad","image_year":"2020","mapped_ha":0.94},"geometry":{"type":"Polygon","coordinates":[[[-75.172941,-8.790761],[-75.172903,-8.790482],[-75.172906,-8.790447],[-75.172917,-8.790332],[-75.172901,-8.790196],[-75.172909,-8.790128],[-75.172856,-8.790032],[-75.172835,-8.789943],[-75.172792,-8.789883],[-75.172703,-8.789822],[-75.172673,-8.789778],[-75.172632,-8.789718],[-75.172603,-8.789624],[-75.172684,-8.789662],[-75.172749,-8.789651],[-75.172893,-8.789648],[-75.173049,-8.789606],[-75.17315,-8.789544],[-75.173221,-8.789573],[-75.17336,-8.789647],[-75.173399,-8.789797],[-75.173463,-8.789975],[-75.173492,-8.790072],[-75.173545,-8.790227],[-75.173588,-8.790382],[-75.173588,-8.790493],[-75.173577,-8.7906],[-75.173513,-8.790682],[-75.173431,-8.79075],[-75.173324,-8.790839],[-75.173238,-8.790825],[-75.173033,-8.790819],[-75.172941,-8.790761]]]}},{"type":"Feature","properties":{"plot_id":"OR_270","commodity":"cocoa","cover":"Pure
     cacao","district":"Alexander von Humboldt","province":"Padre Abad","image_year":"2020","mapped_ha":5.23},"geometry":{"type":"Polygon","coordinates":[[[-75.139759,-8.895617],[-75.139906,-8.896345],[-75.140054,-8.896726],[-75.140158,-8.896926],[-75.14022,-8.897087],[-75.140344,-8.897254],[-75.140468,-8.897411],[-75.140534,-8.897544],[-75.140563,-8.897625],[-75.140601,-8.897749],[-75.14062,-8.897854],[-75.140629,-8.897968],[-75.140639,-8.898039],[-75.140634,-8.898092],[-75.14061,-8.898158],[-75.140591,-8.898358],[-75.140591,-8.898467],[-75.140539,-8.89862],[-75.140555,-8.898863],[-75.140698,-8.899238],[-75.140728,-8.8995],[-75.140591,-8.899732],[-75.140274,-8.899924],[-75.140109,-8.900077],[-75.139966,-8.900124],[-75.139883,-8.900041],[-75.139895,-8.899839],[-75.139871,-8.899494],[-75.139698,-8.899268],[-75.139496,-8.898982],[-75.139449,-8.898756],[-75.139556,-8.898578],[-75.139654,-8.898358],[-75.139697,-8.898187],[-75.139759,-8.897973],[-75.13983,-8.897854],[-75.139849,-8.897744],[-75.13983,-8.897601],[-75.139725,-8.897459],[-75.139644,-8.897344],[-75.139516,-8.897168],[-75.139387,-8.897035],[-75.13919,-8.896792],[-75.139035,-8.896664],[-75.138883,-8.896497],[-75.138793,-8.896383],[-75.138745,-8.896126],[-75.138712,-8.895998],[-75.138645,-8.895812],[-75.138569,-8.895617],[-75.138659,-8.895574],[-75.138916,-8.89546],[-75.139149,-8.895327],[-75.139383,-8.895298],[-75.139492,-8.895331],[-75.139649,-8.895455],[-75.139759,-8.895617]]]}}]}'
-  eudr.js: |
+  screen--eudr.js: |
     /**
      * eudr.js — app code for the plot screen (a plugin the app lists by URL).
      *
@@ -722,7 +1289,10 @@ data:
      *    metrics on show, for the assumptions table.
      */
 
-    const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2';
+    const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
+    // Read before glen writes its own state into the address.
+    const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
+    const EXAMPLE_PLOTS = 'data/example-plots.geojson';
     const NOTICE_VERSION = '2026-12-11b';
     const NOTICE_KEY = 'eudr-notice-accepted';
 
@@ -1161,20 +1731,27 @@ data:
 
             // Example plots. A link with data-example in the report loads a GeoJSON
             // file bundled with the app as if the reader had uploaded it, so glen
-            // and this plugin treat it exactly like an upload.
-            document.addEventListener('click', async (e) => {
-                const a = e.target.closest?.('a[data-example]');
-                if (!a) return;
-                e.preventDefault();
+            // and this plugin treat it exactly like an upload. A link to the app
+            // with ?example, such as the landing page's tour, loads them on arrival.
+            const loadExample = async (href, name) => {
                 try {
-                    const res = await fetch(a.getAttribute('href'));
+                    const res = await fetch(href);
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     const geojson = await res.json();
-                    window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: a.dataset.example } }));
+                    window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: name } }));
+                    // An upload brings the map to its file; the examples do the same.
+                    if (plots) plotMap.zoomTo(plots.features, plots.features.map(f => f.properties.__plot));
                 } catch (err) {
                     console.warn('Example plots did not load', err);
                 }
+            };
+            document.addEventListener('click', (e) => {
+                const a = e.target.closest?.('a[data-example]');
+                if (!a) return;
+                e.preventDefault();
+                loadExample(a.getAttribute('href'), a.dataset.example);
             });
+            if (EXAMPLE_ON_ARRIVAL) ctx.onReady?.(() => loadExample(EXAMPLE_PLOTS, 'Example plots'));
 
             // Drawn areas. glen's draw tool keeps one polygon, so the plugin keeps
             // each one drawn as Area 1, Area 2 and so on, and makes them the
@@ -1220,10 +1797,10 @@ data:
     This is an academic research tool, not a compliance certification. Never say that a product, plot, supplier or company is "compliant", "deforestation-free" or "EUDR-ready". Say what the maps show, for example "no tree cover loss after 2020 was detected in the maps used, at about 74 ha resolution". When you report a result, name the datasets and the assumptions it depends on.`);
         },
     };
-  geo-query-worker.js: |
+  screen--geo-query-worker.js: |
     // The geo-query-wasm worker: SQL runs in the visitor's browser, so uploaded plots never leave it.
     import 'https://cdn.jsdelivr.net/gh/SchmidtDSE/geo-query-wasm@v0.8.0/src/worker.js';
-  index.html: |
+  screen--index.html: |
     <!DOCTYPE html>
     <html lang="en">
     <head>
@@ -1233,10 +1810,10 @@ data:
     </head>
     <body>
         <div id="map"></div>
-        <script type="module" src="https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/main.js"></script>
+        <script type="module" src="https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/main.js"></script>
     </body>
     </html>
-  layers-input.json: |
+  screen--layers-input.json: |
     {
       "catalog": "https://s3-west.nrp-nautilus.io/public-data/stac/catalog.json",
       "titiler_url": "https://titiler.nrp-nautilus.io",
@@ -1348,7 +1925,7 @@ data:
       },
       "plugins": [
         {
-          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/mcp.js",
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/mcp.js",
           "options": {
             "servers": [
               {
@@ -1369,16 +1946,16 @@ data:
           }
         },
         {
-          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/uploads.js",
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
           "options": {
             "max_features": 5000,
             "storage": "browser"
           }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/draw.js",
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/charts.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/charts.js",
         {
-          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/controls.js",
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/controls.js",
           "options": {
             "controls": [
               {
@@ -1668,7 +2245,7 @@ data:
             ]
           }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/downloads.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/downloads.js",
         "eudr.js"
       ],
       "sections": [
@@ -2509,7 +3086,8 @@ data:
               "id": "loss-year-cog",
               "display_name": "Tree cover loss year",
               "visible": true,
-              "legend_label": "Year of tree cover loss"
+              "legend_label": "Year of tree cover loss",
+              "legend_type": "stepped"
             },
             {
               "id": "tree-cover-2000-cog",
@@ -2707,7 +3285,7 @@ data:
       ],
       "max_queries_in_flight": 16
     }
-  notice.html: |
+  screen--notice.html: |
     <!DOCTYPE html>
     <html lang="en">
     <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2735,7 +3313,7 @@ data:
     <p><a href="./">Back to the app</a></p>
     </body>
     </html>
-  sql--assumptions.sql: |
+  screen--sql--assumptions.sql: |
     -- Every choice the results depend on, with its current value and its basis.
     -- The values come from the app's settings, so this table changes with them.
     -- Each row lists the metrics it applies to, and only the rows of the metrics on
@@ -2760,7 +3338,7 @@ data:
       ('Amortisation of loss', '{{AMORT_LABEL}}', 'Loss after the cutoff and its carbon are divided by this many years before dividing by annual volume. The GHG Protocol Land Sector and Removals Guidance spreads land use change over 20 years. MSA and GLAM are footprints of one year of occupation and are not amortised.', 'eudr carbon')
     ) t(assumption, value, basis, metrics)
     WHERE list_has_any(string_split(metrics, ' '), {{METRICS}})
-  sql--carbon_plots.sql: |
+  screen--sql--carbon_plots.sql: |
     -- Carbon stock on each plot, and on the land the screen estimates was lost
     -- after the cutoff. The carbon layer holds tonnes of carbon per resolution-9
     -- cell, and some resolution-9 cells hold no source pixel, so density is the
@@ -2792,7 +3370,7 @@ data:
            s.status
     FROM s JOIN d USING (plot)
     ORDER BY carbon_on_loss_t DESC, s.plot
-  sql--carbon_table.sql: |
+  screen--sql--carbon_table.sql: |
     SELECT *,
            sum(carbon_t) OVER () AS total_carbon_t,
            sum(carbon_on_loss_t) OVER () AS total_carbon_on_loss_t,
@@ -2800,7 +3378,7 @@ data:
                  / nullif(sum(tonnes) OVER (), 0), 1) AS total_co2_kg_per_t
     FROM ({{CARBON}})
     ORDER BY carbon_on_loss_t DESC, plot
-  sql--context_plots.sql: |
+  screen--sql--context_plots.sql: |
     -- Plots that overlap protected areas (WDPA, resolution 9), Key Biodiversity
     -- Areas (resolution 8) or Indigenous and community lands (LandMark,
     -- resolution 10). A plot overlaps a layer when any of its resolution-10
@@ -2869,14 +3447,14 @@ data:
            coalesce(lm.community_land, '') AS community_land,
            (pa.plot IS NOT NULL)::INT + (kba.plot IS NOT NULL)::INT + (lm.plot IS NOT NULL)::INT AS flags
     FROM plots LEFT JOIN pa USING (plot) LEFT JOIN kba USING (plot) LEFT JOIN lm USING (plot)
-  sql--context_table.sql: |
+  screen--sql--context_table.sql: |
     SELECT *,
            count(*) FILTER (WHERE protected_area <> '') OVER () AS plots_pa,
            count(*) FILTER (WHERE kba <> '') OVER () AS plots_kba,
            count(*) FILTER (WHERE community_land <> '') OVER () AS plots_lm
     FROM ({{CONTEXT}})
     ORDER BY flags DESC, plot
-  sql--eudr_plots.sql: |
+  screen--sql--eudr_plots.sql: |
     -- EUDR screen, one row per plot. Hansen tree cover 2000 and annual loss are
     -- read at H3 resolution 8 (about 74 ha), so a plot gets the values of the
     -- cells it falls in, weighted by the share of the plot in each cell. Loss is
@@ -2935,7 +3513,7 @@ data:
            END AS status
     FROM s LEFT JOIN a USING (plot)
     ORDER BY CASE WHEN s.post >= {{LOSS_MIN}} THEN 0 ELSE 1 END, s.post DESC, s.plot
-  sql--eudr_table.sql: |
+  screen--sql--eudr_table.sql: |
     -- The screen's rows, with the totals over all plots on every row for the
     -- number cards, so the section runs the screen once. Volume totals count only
     -- plots with a volume in the upload.
@@ -2952,7 +3530,7 @@ data:
                  / nullif(sum(tonnes) OVER (), 0), 2) AS total_loss_m2_per_t
     FROM ({{SCREEN}})
     ORDER BY CASE WHEN status LIKE 'Tree cover loss%' THEN 0 ELSE 1 END, loss_after_cutoff_share DESC, plot
-  sql--footprint_plots.sql: |
+  screen--sql--footprint_plots.sql: |
     -- Two biodiversity footprints for one year of occupying each plot.
     -- MSA loss: the plot's area times one minus GLOBIO 4 mean species abundance
     -- in 2015, in hectare-equivalents of intact land lost (MSA.ha).
@@ -3024,7 +3602,7 @@ data:
     LEFT JOIN cf f ON lower(strip_accents(trim(pe.eco))) = lower(strip_accents(trim(f.eco_name))) AND f.habitat = c.class
     GROUP BY c.plot, c.commodity, c.class, c.polygon_ha, c.tonnes
     ORDER BY c.plot
-  sql--footprint_table.sql: |
+  screen--sql--footprint_table.sql: |
     SELECT *,
            sum(msa_loss_ha) OVER () AS total_msa_loss_ha,
            sum(glam_regional_updf) OVER () AS total_glam_regional_updf,
@@ -3033,7 +3611,7 @@ data:
            round(sum(glam_regional_updf) FILTER (WHERE tonnes IS NOT NULL) OVER () * 1e3 / nullif(sum(tonnes) OVER (), 0), 2) AS total_glam_regional_npdf_per_t
     FROM ({{FOOTPRINT}})
     ORDER BY plot
-  sql--loss_by_year.sql: |
+  screen--sql--loss_by_year.sql: |
     -- Tree cover loss on the plots by year, in hectares. Each plot takes the
     -- share of its resolution-8 cells lost in a year, times the plot's area,
     -- which assumes loss is spread evenly over each cell.
@@ -3053,7 +3631,7 @@ data:
     FROM wt JOIN ls USING (h0, h8) JOIN a USING (plot)
     GROUP BY ls.loss_year
     ORDER BY ls.loss_year
-  sql--sluc_plots.sql: |
+  screen--sql--sluc_plots.sql: |
     -- Landscape attribution of deforestation, the spatial statistical land use
     -- change (sLUC) method of LandGriffon (Gassert et al. 2023), rebuilt from the
     -- catalog's layers. Each plot's neighbourhood is every H3 resolution-6 cell
@@ -3121,7 +3699,7 @@ data:
            round(least(f.loss_ha_yr / nullif(f.lu_ha, 0), 1) * a.polygon_ha * 1e4 / a.tonnes, 2) AS attributed_m2_per_t
     FROM a JOIN f USING (plot) JOIN own USING (plot)
     ORDER BY factor DESC, a.plot
-  sql--sluc_table.sql: |
+  screen--sql--sluc_table.sql: |
     -- The attribution's rows, with totals over all plots on every row for the
     -- number cards. Per-tonne totals count only plots with a volume in the upload.
     SELECT *,
@@ -3131,7 +3709,7 @@ data:
                  / nullif(sum(tonnes) OVER (), 0), 2) AS total_attributed_m2_per_t
     FROM ({{SLUC}})
     ORDER BY factor DESC, plot
-  sql--suppliers.sql: |
+  screen--sql--suppliers.sql: |
     -- The screen rolled up by supplier: plots, hectares and volume by status. A
     -- plot with no supplier in the upload is counted under "No supplier given".
     -- Volume and loss per tonne count only plots with a volume in the upload.
@@ -3152,7 +3730,7 @@ data:
     FROM s
     GROUP BY ALL
     ORDER BY pct_plots_loss DESC, plots DESC, supplier
-  system-prompt.md: |
+  screen--system-prompt.md: |
     <!-- App guidance only. Paths, columns and coded values come from the lookup
          tools (get_schema, get_stac_details) at runtime. -->
 
@@ -3181,6 +3759,776 @@ data:
     ## Licences
 
     Carbon (CC BY-NC 4.0), WDPA and KBA data are for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, GLOBIO, Copernicus land cover and the GLAM factors are CC BY 4.0. Mention the terms when the user asks about using the results commercially.
+  stage.js: |
+    // The map behind the landing page's scroll section and its film. The site
+    // serves this folder at its root and app/ at /screen/, so the example plots
+    // are read from the app's own copy.
+    //
+    // createStage(container, {capture}) builds a MapLibre map over satellite imagery
+    // with every layer the app reads, all hidden. setState({key: opacity})
+    // shows them. The scroll section (index.html) and the film page (film.html)
+    // both take their states and cameras from storyboard.json, so the page and the
+    // film always show the same thing.
+    //
+    // Rasters come from the lab's titiler over the catalog's COGs. Boundaries come
+    // from the catalog's PMTiles. The URLs are those in app/layers-input.json's
+    // STAC collections.
+    (function () {
+      const S3 = 'https://s3-west.nrp-nautilus.io';
+      const TITILER = 'https://titiler.nrp-nautilus.io';
+      // Raster tiles go through the retry:// protocol below, since titiler can
+      // answer a busy moment with a 504 and MapLibre never asks for a tile again.
+      const cog = (url, q) => `retry://${TITILER.slice(8)}/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=${encodeURIComponent(url)}&${q}`;
+
+      // Loss year 1 to 20 is 2001 to 2020; 21 to 25 is 2021 to 2025.
+      const lossMap = {};
+      for (let y = 1; y <= 20; y++) lossMap[y] = [214, 196, 160, 190];
+      for (let y = 21; y <= 25; y++) lossMap[y] = [232, 72, 34, 255];
+
+      // Each state key, with its legend name and colour. index.html names the same
+      // maps in its cards, with the same colours.
+      const KEYS = {
+        plots:  { name: 'Your farms or sites', color: '#c2664a' },
+        cover:  { name: 'Forest in 2000', color: '#5f8a34' },
+        loss:   { name: 'Forest cleared since 2020', color: '#e84822', note: 'cleared before 2021 in pale tan' },
+        wdpa:   { name: 'Protected areas', color: '#5b7be0' },
+        kba:    { name: 'Key places for species', color: '#9a7fe0' },
+        land:   { name: 'Indigenous and community lands', color: '#d08a45' },
+        msa:    { name: 'How intact nature is', color: '#9fc46a', note: 'darker green is more intact' },
+        eco:    { name: 'Ecoregions', color: '#3f9f98' },
+        carbon: { name: 'Carbon stored in land', color: '#9a6230', note: 'darker is more carbon' },
+        grid:   { name: 'The shared hexagon grid', color: '#ffffff' },
+      };
+      // The colours match the blocks of blocks.js, so the film's map and its stack agree.
+
+      // In drawing order: cleared forest goes on top so it shows over carbon.
+      const RASTERS = {
+        cover:  cog(`${S3}/public-forest-change/tree-cover-loss/tree-cover-2000-cog.tif`, 'rescale=0,100&colormap_name=greens'),
+        msa:    cog(`${S3}/public-globio/globio-msa-2015-overall-cog.tif`, 'rescale=0,1&colormap_name=ylgn'),
+        carbon: cog(`${S3}/public-carbon/v2/cogs/vulnerable_c_total_2018.tif`, 'rescale=0,300&colormap_name=ylorbr'),
+        loss:   cog(`${S3}/public-forest-change/tree-cover-loss/loss-year-cog.tif`, 'colormap=' + encodeURIComponent(JSON.stringify(lossMap))),
+      };
+      // The forest layers cover 60 degrees south to 80 north; no tiles are asked for outside.
+      const BOUNDS = { cover: [-180, -60, 180, 80], loss: [-180, -60, 180, 80] };
+      const OPACITY = { cover: 0.45, loss: 0.85, msa: 0.85, carbon: 0.75 };
+      const VECTORS = {
+        wdpa: { url: `${S3}/public-wdpa/wdpa-june-2026.pmtiles`, layer: 'wdpa-june-2026' },
+        kba:  { url: `${S3}/public-kba/kba-2026-03/sites.pmtiles`, layer: 'sites' },
+        land: { url: `${S3}/public-indigenous/landmark/iplc-poly.pmtiles`, layer: 'iplc-poly' },
+        eco:  { url: `${S3}/public-ecoregion/ecoregion.pmtiles`, layer: 'ecoregion' },
+      };
+      // Fill opacity at full strength for each vector layer.
+      const FILL = { wdpa: 0.32, kba: 0.32, land: 0.32, eco: 0.42 };
+
+      let protocol = false;
+
+      function createStage(container, opts = {}) {
+        const capture = !!opts.capture;
+        if (!protocol) {
+          maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
+          // Fetch over https, retrying server errors up to five times with backoff.
+          maplibregl.addProtocol('retry', async (params, abort) => {
+            const url = 'https://' + params.url.slice(8);
+            for (let i = 0; ; i++) {
+              const r = await fetch(url, { signal: abort.signal });
+              if (r.ok) return { data: await r.arrayBuffer() };
+              if (r.status < 500 || i >= 4) throw new Error(`${r.status} ${url}`);
+              await new Promise((ok) => setTimeout(ok, 500 * 2 ** i));
+            }
+          });
+          protocol = true;
+        }
+        if (typeof container === 'string') container = document.getElementById(container);
+        const map = new maplibregl.Map({
+          container,
+          center: [20, 0], zoom: 1.5,
+          fadeDuration: capture ? 0 : 300,
+          interactive: !!opts.interactive,
+          attributionControl: { compact: true },
+          canvasContextAttributes: { preserveDrawingBuffer: capture, antialias: true },
+          style: {
+            version: 8,
+            sources: {
+              dem: {
+                type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 13,
+                tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+                attribution: 'Terrain: Mapzen, AWS Open Data',
+              },
+              imagery: {
+                type: 'raster', tileSize: 256, maxzoom: 17,
+                tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+              },
+            },
+            sky: {
+              'sky-color': '#0b1420', 'horizon-color': '#2a3540', 'fog-color': '#141a1f',
+              'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.8, 'atmosphere-blend': 0.7,
+            },
+            layers: [
+              { id: 'bg', type: 'background', paint: { 'background-color': '#05080a' } },
+              { id: 'imagery', type: 'raster', source: 'imagery',
+                paint: { 'raster-brightness-max': 0.72, 'raster-saturation': -0.35, 'raster-fade-duration': capture ? 0 : 300 } },
+            ],
+          },
+        });
+
+        let state = {};
+        const ready = new Promise((resolve) => map.on('load', async () => {
+          if (opts.globe) map.setProjection({ type: 'globe' });
+          if (opts.terrain) map.setTerrain({ source: 'dem', exaggeration: 1.5 });
+          const attrib = {
+            cover: 'Hansen Global Forest Change v1.13', loss: 'Hansen Global Forest Change v1.13',
+            msa: 'GLOBIO 4 MSA 2015', carbon: 'Conservation International 2018',
+            wdpa: 'WDPA', kba: 'Key Biodiversity Areas', land: 'LandMark', eco: 'RESOLVE Ecoregions 2017',
+          };
+          for (const [k, tiles] of Object.entries(RASTERS)) {
+            map.addSource(k, { type: 'raster', tiles: [tiles], tileSize: 256, maxzoom: 13, attribution: attrib[k], ...(BOUNDS[k] ? { bounds: BOUNDS[k] } : {}) });
+            map.addLayer({ id: k, type: 'raster', source: k, layout: { visibility: 'none' },
+              paint: { 'raster-opacity': 0, 'raster-fade-duration': capture ? 0 : 300, 'raster-resampling': 'nearest' } });
+          }
+          for (const [k, v] of Object.entries(VECTORS)) {
+            map.addSource(k, { type: 'vector', url: `pmtiles://${v.url}`, attribution: attrib[k] });
+            // Ecoregions get one of five teal and sage tones, so neighbours differ.
+            const fill = k === 'eco'
+              ? ['match', ['%', ['length', ['to-string', ['get', 'ECO_NAME']]], 5],
+                  0, '#58c4bc', 1, '#8fb86a', 2, '#3f8f8a', 3, '#c4b47a', '#7fb0d0']
+              : KEYS[k].color;
+            map.addLayer({ id: `${k}-fill`, type: 'fill', source: k, 'source-layer': v.layer, layout: { visibility: 'none' },
+              paint: { 'fill-color': fill, 'fill-opacity': 0 } });
+            map.addLayer({ id: `${k}-line`, type: 'line', source: k, 'source-layer': v.layer, layout: { visibility: 'none' },
+              paint: { 'line-color': k === 'eco' ? '#e8fff9' : KEYS[k].color, 'line-width': k === 'eco' ? 2.6 : 2, 'line-opacity': 0 } });
+          }
+          const plots = await fetch(opts.plots || 'screen/data/example-plots.geojson').then((r) => r.json());
+          const centres = { type: 'FeatureCollection', features: plots.features.map((f) => {
+            const ring = f.geometry.coordinates[0], n = ring.length - 1;
+            let x = 0, y = 0; for (let i = 0; i < n; i++) { x += ring[i][0]; y += ring[i][1]; }
+            return { type: 'Feature', properties: f.properties, geometry: { type: 'Point', coordinates: [x / n, y / n] } };
+          }) };
+          map.addSource('plots', { type: 'geojson', data: plots });
+          map.addSource('plot-pts', { type: 'geojson', data: centres });
+          map.addLayer({ id: 'plots-fill', type: 'fill', source: 'plots', paint: { 'fill-color': KEYS.plots.color, 'fill-opacity': 0 } });
+          map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', paint: { 'line-color': '#fff', 'line-width': 2.5, 'line-opacity': 0 } });
+          // Plots of a few hectares vanish below zoom 13, so a ring marks each one there.
+          map.addLayer({ id: 'plots-pt', type: 'circle', source: 'plot-pts', maxzoom: 13.5,
+            paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 5, 12, 9], 'circle-color': 'rgba(0,0,0,0)',
+                     'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } });
+          map.addLayer({ id: 'plots-dot', type: 'circle', source: 'plot-pts', maxzoom: 13.5,
+            paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 3, 12, 5], 'circle-color': KEYS.plots.color, 'circle-opacity': 0 } });
+          // The H3 resolution-7 cells (about 5 km²) around the Peru plots, as the
+          // shared grid every map is cut into. Needs h3-js; skipped without it.
+          if (window.h3 && opts.gridBox) {
+            const [w, sth, e, n] = opts.gridBox;
+            const cells = h3.polygonToCells([[sth, w], [sth, e], [n, e], [n, w], [sth, w]], 7);
+            const grid = { type: 'FeatureCollection', features: cells.map((c) => ({ type: 'Feature', properties: {},
+              geometry: { type: 'LineString', coordinates: h3.cellToBoundary(c, true) } })) };
+            map.addSource('grid', { type: 'geojson', data: grid });
+            map.addLayer({ id: 'grid', type: 'line', source: 'grid', layout: { visibility: 'none' },
+              paint: { 'line-color': '#fff', 'line-width': 1.1, 'line-opacity': 0 } }, 'plots-fill');
+          }
+          // Start with the credits folded behind their button, except in a film.
+          if (!capture) container.querySelector?.('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+          resolve(true);
+        }));
+
+        function setState(st) {
+          state = { ...state, ...st };
+          for (const k of Object.keys(KEYS)) {
+            const o = Math.max(0, Math.min(1, +(state[k] || 0)));
+            const vis = o > 0.001 ? 'visible' : 'none';
+            if (RASTERS[k]) {
+              map.setLayoutProperty(k, 'visibility', vis);
+              map.setPaintProperty(k, 'raster-opacity', o * OPACITY[k]);
+            } else if (VECTORS[k]) {
+              map.setLayoutProperty(`${k}-fill`, 'visibility', vis);
+              map.setLayoutProperty(`${k}-line`, 'visibility', vis);
+              map.setPaintProperty(`${k}-fill`, 'fill-opacity', o * FILL[k]);
+              map.setPaintProperty(`${k}-line`, 'line-opacity', o * 0.95);
+            } else if (k === 'grid') {
+              if (!map.getLayer('grid')) continue;
+              map.setLayoutProperty('grid', 'visibility', vis);
+              map.setPaintProperty('grid', 'line-opacity', o * 0.7);
+            } else if (k === 'plots') {
+              map.setPaintProperty('plots-fill', 'fill-opacity', o * 0.35);
+              map.setPaintProperty('plots-line', 'line-opacity', o);
+              map.setPaintProperty('plots-pt', 'circle-stroke-opacity', o);
+              map.setPaintProperty('plots-dot', 'circle-opacity', o);
+            }
+          }
+        }
+
+        // Resolves once every tile is loaded and the current state is drawn.
+        async function frameReady() {
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          while (!(map.loaded() && map.areTilesLoaded() && !map.isMoving())) await sleep(30);
+          await new Promise((r) => { map.once('render', () => requestAnimationFrame(() => r())); map.triggerRepaint(); });
+        }
+
+        return { map, ready, setState, frameReady, getState: () => ({ ...state }) };
+      }
+
+      // The storyboard's shots with the state each one starts from and ends on, as
+      // glen-videos' storyboard recorder computes them: "set" applies at a shot's
+      // first frame and "fade" runs from its first value to its last.
+      function planShots(board) {
+        let state = { ...(board.state || {}) }, start = 0;
+        return board.shots.map((shot) => {
+          state = { ...state, ...(shot.set || {}) };
+          const s = { ...shot, start, state0: { ...state } };
+          for (const [k, f] of Object.entries(shot.fade || {})) state[k] = f[1];
+          s.state1 = { ...state };
+          start += shot.seconds;
+          return s;
+        });
+      }
+
+      window.NatureStage = { createStage, planShots, KEYS };
+    })();
+  storyboard.json: |
+    {
+     "title": "One set of open maps for every nature report",
+     "notes": "The film of the landing page's story. Each shot names a method in blocks.js (METHODS), whose framework, plain description, question and blocks the film shows; title, caption and lit override them. set.chapter tells the page which shot it is in, since the recorder passes only state, camera and caption. Cameras frame 1920 by 1080 with the right 700 px kept for the stack panel. clock is unused and kept for the recorder. The plots are the invented examples in app/data/example-plots.geojson.",
+     "query": "?capture=1",
+     "fps": 30,
+     "width": 1920,
+     "height": 1080,
+     "state": {
+      "plots": 0,
+      "cover": 0,
+      "loss": 0,
+      "wdpa": 0,
+      "kba": 0,
+      "land": 0,
+      "msa": 0,
+      "eco": 0,
+      "carbon": 0,
+      "grid": 0
+     },
+     "shots": [
+      {
+       "id": "globe",
+       "seconds": 9,
+       "method": "blocks",
+       "title": "Shared building blocks",
+       "caption": "Nature reporting methods all read the same few global maps",
+       "camera": [
+        {
+         "center": [
+          -20,
+          2
+         ],
+         "zoom": 2.4,
+         "pitch": 0,
+         "bearing": 0
+        },
+        {
+         "center": [
+          -55,
+          -5
+         ],
+         "zoom": 2.7,
+         "pitch": 0,
+         "bearing": 0
+        }
+       ],
+       "set": {
+        "plots": 1,
+        "chapter": 0
+       },
+       "fade": {
+        "cover": [
+         0,
+         1,
+         1,
+         4
+        ]
+       },
+       "lit": {
+        "plots": "13 example farms",
+        "forest": "forest cover worldwide"
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "place": false
+      },
+      {
+       "id": "descent",
+       "seconds": 10,
+       "method": "blocks",
+       "title": "The example",
+       "caption": "Four example cocoa farms in Ucayali, Peru",
+       "camera": [
+        {
+         "center": [
+          -55,
+          -5
+         ],
+         "zoom": 2.7,
+         "pitch": 0,
+         "bearing": 0
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": -30
+        }
+       ],
+       "set": {
+        "plots": 1,
+        "cover": 1,
+        "chapter": 1
+       },
+       "lit": {
+        "plots": "four example farms",
+        "forest": "forest cover in 2000"
+       },
+       "clock": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "grid",
+       "seconds": 9,
+       "method": "blocks",
+       "title": "Shared building blocks",
+       "caption": "Every map is cut into the same hexagons, so any method can read any of them",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": -30
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": -20
+        }
+       ],
+       "fade": {
+        "cover": [
+         1,
+         0.35,
+         0,
+         2
+        ],
+        "grid": [
+         0,
+         1,
+         0.5,
+         2.5
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 2
+       }
+      },
+      {
+       "id": "eudr",
+       "seconds": 12,
+       "method": "eudr",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": -20
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 11.0,
+         "pitch": 58,
+         "bearing": -4
+        }
+       ],
+       "fade": {
+        "grid": [
+         1,
+         0,
+         0,
+         1.5
+        ],
+        "cover": [
+         0.35,
+         1,
+         0,
+         2
+        ],
+        "loss": [
+         0,
+         1,
+         3,
+         6
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 3
+       }
+      },
+      {
+       "id": "leap",
+       "seconds": 11,
+       "method": "leap",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 11.0,
+         "pitch": 58,
+         "bearing": -4
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.6,
+         "pitch": 58,
+         "bearing": 12
+        }
+       ],
+       "fade": {
+        "cover": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "loss": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "wdpa": [
+         0,
+         1,
+         1,
+         3
+        ],
+        "kba": [
+         0,
+         1,
+         1,
+         3
+        ],
+        "land": [
+         0,
+         1,
+         1,
+         3
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 4
+       }
+      },
+      {
+       "id": "msa",
+       "seconds": 9,
+       "method": "msa",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.6,
+         "pitch": 58,
+         "bearing": 12
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.6,
+         "pitch": 58,
+         "bearing": 26
+        }
+       ],
+       "fade": {
+        "wdpa": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "kba": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "land": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "msa": [
+         0,
+         1,
+         1,
+         3
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 5
+       }
+      },
+      {
+       "id": "glam",
+       "seconds": 10,
+       "method": "glam",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.6,
+         "pitch": 58,
+         "bearing": 26
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.3,
+         "pitch": 58,
+         "bearing": 40
+        }
+       ],
+       "fade": {
+        "msa": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "eco": [
+         0,
+         1,
+         1,
+         3
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 6
+       }
+      },
+      {
+       "id": "carbon",
+       "seconds": 10,
+       "method": "carbon",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.3,
+         "pitch": 58,
+         "bearing": 40
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": 54
+        }
+       ],
+       "fade": {
+        "eco": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "carbon": [
+         0,
+         1,
+         1,
+         3
+        ],
+        "loss": [
+         0,
+         1,
+         4,
+         6
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 7
+       }
+      },
+      {
+       "id": "roles",
+       "seconds": 9,
+       "method": "roles",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": 54
+        },
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": 66
+        }
+       ],
+       "fade": {
+        "carbon": [
+         1,
+         0,
+         0,
+         2
+        ],
+        "cover": [
+         0,
+         1,
+         1,
+         3
+        ],
+        "msa": [
+         0,
+         0
+        ],
+        "eco": [
+         0,
+         0.6,
+         2,
+         4
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 8
+       }
+      },
+      {
+       "id": "outro",
+       "seconds": 11,
+       "method": "blocks",
+       "title": "Nature accounting on GLEN",
+       "caption": "One set of open maps, and every method in the open",
+       "sub": "nature-policy.nrp-nautilus.io",
+       "camera": [
+        {
+         "center": [
+          -74.52,
+          -8.4
+         ],
+         "zoom": 10.7,
+         "pitch": 58,
+         "bearing": 66
+        },
+        {
+         "center": [
+          -62,
+          -6
+         ],
+         "zoom": 2.9,
+         "pitch": 0,
+         "bearing": 0
+        },
+        {
+         "center": [
+          -35,
+          0
+         ],
+         "zoom": 2.5,
+         "pitch": 0,
+         "bearing": 0
+        }
+       ],
+       "fade": {
+        "eco": [
+         0.6,
+         0,
+         0,
+         2
+        ],
+        "loss": [
+         1,
+         0,
+         0,
+         3
+        ]
+       },
+       "clock": [
+        0,
+        0
+       ],
+       "set": {
+        "chapter": 9
+       },
+       "place": false
+      }
+     ]
+    }
 kind: ConfigMap
 metadata:
   name: nature-policy-content

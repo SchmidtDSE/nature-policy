@@ -109,7 +109,7 @@
   },
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -130,16 +130,16 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
       "options": {
         "max_features": 5000,
         "storage": "browser"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/draw.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/charts.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/charts.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -429,7 +429,7 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/downloads.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/downloads.js",
     "eudr.js"
   ],
   "sections": [
@@ -1270,7 +1270,8 @@
           "id": "loss-year-cog",
           "display_name": "Tree cover loss year",
           "visible": true,
-          "legend_label": "Year of tree cover loss"
+          "legend_label": "Year of tree cover loss",
+          "legend_type": "stepped"
         },
         {
           "id": "tree-cover-2000-cog",
