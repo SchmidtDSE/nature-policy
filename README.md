@@ -1,6 +1,6 @@
 # Open plot screen
 
-This repository holds an academic prototype for screening plots of land against open global maps, and the plan it comes from. A user uploads plot polygons and gets, for each plot, tree cover loss after the EU Deforestation Regulation cutoff of 31 December 2020, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon stock, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). Every query, dataset and assumption is shown in the app, and the assumptions can be changed there.
+This repository holds an academic prototype for screening plots of land against open global maps, and the plan it comes from. A user uploads plot polygons and gets, for each plot, tree cover loss after the EU Deforestation Regulation cutoff of 31 December 2020, the deforestation in its landscape that LandGriffon's method would attribute to it, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon stock, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). Every query, dataset and assumption is shown in the app, and the assumptions can be changed there. Each section is one framework for reporting on nature, and states the question it answers, so the app shows how the frameworks ask different questions of the same maps.
 
 The results are not a compliance certification, an audit or legal advice. `plan.md` sets out why we are building this, what it covers and what it does not yet cover.
 
@@ -17,7 +17,7 @@ mkdir -p /tmp/site && cp -r landing/. /tmp/site/ && cp -r app/. /tmp/site/screen
 cd /tmp/site && python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/screen/, accept the notice, and click the 13 example plots in the About card, which load as if they were uploaded. A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
+Then open http://localhost:8000/screen/, accept the notice, and click one of the two examples in the About card, which load as if they were uploaded: 13 invented plots, or 20 real cocoa fields in Ucayali (see `app/data/README.md`). A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
 
 ## Methods
 
@@ -25,6 +25,7 @@ Then open http://localhost:8000/screen/, accept the notice, and click the 13 exa
 |---|---|---|
 | EUDR deforestation screen | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
 | Sensitive locations | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
+| Landscape deforestation attribution | Hansen Global Forest Change v1.13 and Copernicus land cover 2019 | H3 resolution 6 to 9, over about 50 km |
 | MSA biodiversity footprint | GLOBIO 4 MSA 2015 | H3 resolution 8 |
 | GLAM biodiversity footprint | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
 | Carbon emissions | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
@@ -35,7 +36,7 @@ Each section's Method panel in the app shows its SQL with the current settings f
 
 ## Data terms
 
-Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, GLOBIO, the ecoregions and the GLAM factors are CC BY 4.0.
+Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
 
 ## Deployment
 
