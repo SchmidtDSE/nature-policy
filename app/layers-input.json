@@ -101,7 +101,7 @@
         ]
       }
     ],
-    "hint": "Upload a GeoJSON file of plot polygons. Columns named plot_id, supplier and commodity are used when present. The file stays in your browser."
+    "hint": "Upload a GeoJSON file of plot polygons. Columns named plot_id, supplier and commodity are used when present. The file is stored in the lab's private storage, not in public storage."
   },
   "plugins": [
     {
@@ -115,12 +115,6 @@
               "register_hex_tiles",
               "get_hex_tile_status"
             ]
-          },
-          {
-            "worker": "geo-query-worker.js",
-            "include": [
-              "query"
-            ]
           }
         ]
       }
@@ -129,7 +123,7 @@
       "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
       "options": {
         "max_features": 5000,
-        "storage": "browser"
+        "storage": "server"
       }
     },
     "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",

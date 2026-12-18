@@ -1293,14 +1293,14 @@ data:
     // Read before glen writes its own state into the address.
     const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
     const EXAMPLE_PLOTS = 'data/example-plots.geojson';
-    const NOTICE_VERSION = '2026-12-11b';
+    const NOTICE_VERSION = '2026-12-16';
     const NOTICE_KEY = 'eudr-notice-accepted';
 
     export const NOTICE_HTML = `
     <p><strong>This is an academic research tool.</strong> It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard.</p>
     <p>Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it.</p>
     <p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon, protected area and Key Biodiversity Area data are licensed for non-commercial use.</p>
-    <p>Your file stays in your browser and is not stored anywhere. The queries, which contain your plots' coordinates, run on the lab's query server on the National Research Platform and read only public data.</p>`;
+    <p>Your file is stored in the lab's private storage on the National Research Platform, where the query server can read it. It is never put in public storage. The queries, which contain your plots' coordinates, run on the lab's query server and read only public data.</p>`;
 
     const FOOTER_TEXT = 'Academic research tool. Not a compliance certification or legal advice.';
 
@@ -1797,9 +1797,6 @@ data:
     This is an academic research tool, not a compliance certification. Never say that a product, plot, supplier or company is "compliant", "deforestation-free" or "EUDR-ready". Say what the maps show, for example "no tree cover loss after 2020 was detected in the maps used, at about 74 ha resolution". When you report a result, name the datasets and the assumptions it depends on.`);
         },
     };
-  screen--geo-query-worker.js: |
-    // The geo-query-wasm worker: SQL runs in the visitor's browser, so uploaded plots never leave it.
-    import 'https://cdn.jsdelivr.net/gh/SchmidtDSE/geo-query-wasm@v0.8.0/src/worker.js';
   screen--index.html: |
     <!DOCTYPE html>
     <html lang="en">
@@ -1917,7 +1914,7 @@ data:
             ]
           }
         ],
-        "hint": "Upload a GeoJSON file of plot polygons. Columns named plot_id, supplier and commodity are used when present. The file stays in your browser."
+        "hint": "Upload a GeoJSON file of plot polygons. Columns named plot_id, supplier and commodity are used when present. The file is stored in the lab's private storage, not in public storage."
       },
       "plugins": [
         {
@@ -1931,12 +1928,6 @@ data:
                   "register_hex_tiles",
                   "get_hex_tile_status"
                 ]
-              },
-              {
-                "worker": "geo-query-worker.js",
-                "include": [
-                  "query"
-                ]
               }
             ]
           }
@@ -1945,7 +1936,7 @@ data:
           "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
           "options": {
             "max_features": 5000,
-            "storage": "browser"
+            "storage": "server"
           }
         },
         "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
@@ -3294,7 +3285,7 @@ data:
     <p><strong>This is an academic research tool.</strong> It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard.</p>
     <p>Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it.</p>
     <p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon, protected area and Key Biodiversity Area data are licensed for non-commercial use.</p>
-    <p>Your file stays in your browser and is not stored anywhere. The queries, which contain your plots' coordinates, run on the lab's query server on the National Research Platform and read only public data.</p>
+    <p>Your file is stored in the lab's private storage on the National Research Platform, where the query server can read it. It is never put in public storage. The queries, which contain your plots' coordinates, run on the lab's query server and read only public data.</p>
     <h2>Licences</h2>
     <ul>
     <li>Hansen Global Forest Change v1.13: CC BY 4.0.</li>
