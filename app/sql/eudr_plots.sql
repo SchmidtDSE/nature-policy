@@ -31,7 +31,9 @@ s AS (
          sum(wt.wt * coalesce(tc.tc, 0)) AS tc2000,
          sum(wt.wt * coalesce(ls.pre, 0)) AS pre,
          sum(wt.wt * coalesce(ls.post, 0)) AS post,
-         max(ls.last_year) + 2000 AS last_year
+         max(ls.last_year) + 2000 AS last_year,
+         -- the area of the resolution-8 cells the plot touches
+         sum(h3_cell_area(wt.h8, 'km^2') * 100) AS cells_ha
   FROM wt LEFT JOIN tc USING (h0, h8) LEFT JOIN ls USING (h0, h8)
   GROUP BY wt.plot
 ),
@@ -40,6 +42,9 @@ SELECT s.plot,
        a.supplier,
        a.commodity,
        round(a.polygon_ha, 1) AS polygon_ha,
+       -- The plot's share of the cells its results describe. A small share
+       -- means the results describe the plot's surroundings more than the plot.
+       round(100 * a.polygon_ha / s.cells_ha, 1) AS plot_cell_share_pct,
        round(s.tc2000, 0) AS tree_cover_2000_pct,
        round(s.tc2000 * greatest(1 - s.pre, 0), 0) AS tree_cover_2020_pct,
        round(s.post, 3) AS loss_after_cutoff_share,
