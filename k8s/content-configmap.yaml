@@ -1266,7 +1266,7 @@ data:
      *    metrics on show, for the assumptions table.
      */
 
-    const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1';
+    const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
     // Read before glen writes its own state into the address.
     const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
     const EXAMPLE_PLOTS = 'data/example-plots.geojson';
@@ -1770,7 +1770,7 @@ data:
     </head>
     <body>
         <div id="map"></div>
-        <script type="module" src="https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/main.js"></script>
+        <script type="module" src="https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/main.js"></script>
     </body>
     </html>
   screen--layers-input.json: |
@@ -1877,7 +1877,7 @@ data:
       },
       "plugins": [
         {
-          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/plugins/mcp.js",
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/mcp.js",
           "options": {
             "servers": [
               {
@@ -1898,16 +1898,16 @@ data:
           }
         },
         {
-          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/plugins/uploads.js",
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
           "options": {
             "max_features": 5000,
             "storage": "browser"
           }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/plugins/draw.js",
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/plugins/charts.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/charts.js",
         {
-          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/plugins/controls.js",
+          "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/controls.js",
           "options": {
             "controls": [
               {
@@ -2147,7 +2147,7 @@ data:
             ]
           }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1/core/plugins/downloads.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/downloads.js",
         "eudr.js"
       ],
       "sections": [

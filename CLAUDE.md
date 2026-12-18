@@ -1,6 +1,6 @@
 # Working on this repository
 
-This is an academic prototype for screening plots of land against open global maps (see `README.md` and `plan.md`). The app in `app/` is a GLEN v5.6.1 application: configuration, SQL and one plugin, `app/eudr.js`. The site serves the landing page in `landing/` at its root and the app at `/screen/`.
+This is an academic prototype for screening plots of land against open global maps (see `README.md` and `plan.md`). The app in `app/` is a GLEN v5.7.0 application: configuration, SQL and one plugin, `app/eudr.js`. The site serves the landing page in `landing/` at its root and the app at `/screen/`.
 
 ## Layout
 
@@ -20,7 +20,7 @@ This is an academic prototype for screening plots of land against open global ma
 
 ## Testing
 
-Assemble the site as it is deployed, with `landing/` at the root and `app/` under `screen/` (`mkdir -p /tmp/site && cp -r landing/. /tmp/site/ && cp -r app/. /tmp/site/screen/`), serve it with `python3 -m http.server --bind 127.0.0.1`, and load `/screen/` in a headless browser (Playwright). Accept the notice, upload `app/data/example-plots.geojson` through the Screen tab, and wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with every metric on. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
+Assemble the site as it is deployed, with `landing/` at the root and `app/` under `screen/` (`mkdir -p /tmp/site && cp -r landing/. /tmp/site/ && cp -r app/. /tmp/site/screen/`), serve it with `python3 -m http.server --bind 127.0.0.1`, and load `/screen/` in a headless browser (Playwright). Accept the notice, then load the example plots with the "13 example plots" link in the About card (`a[data-example]`), which loads `app/data/example-plots.geojson` as an upload would. Setting the file on the upload input from a headless browser does not load the plots. Wait for every card to leave "Loading…". The 13 example plots take about 12 seconds with every metric on once the server is warm, and up to 90 seconds on a cold first run. A local copy queries the live server's `/api/mcp`, so deploy before testing a change to the deployment itself. Check that no card says "This did not load".
 
 ## Deployment
 

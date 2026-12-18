@@ -25,7 +25,7 @@
  *    metrics on show, for the assumptions table.
  */
 
-const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.6.1';
+const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
 // Read before glen writes its own state into the address.
 const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
 const EXAMPLE_PLOTS = 'data/example-plots.geojson';
