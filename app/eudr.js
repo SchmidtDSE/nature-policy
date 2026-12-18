@@ -126,6 +126,11 @@ const CSS = `
 .eudr-areas button { margin-top: 4px; border: 1px solid #888; border-radius: 4px; background: #fff; font: inherit; padding: 2px 8px; cursor: pointer; }
 .eudr-frameworks { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
 .eudr-frameworks th, .eudr-frameworks td { text-align: left; vertical-align: top; padding: 3px 6px 3px 0; border-bottom: 1px solid #ddd; }
+.eudr-compare { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
+.eudr-compare th, .eudr-compare td { padding: 3px 6px; border: 1px solid #fff; text-align: left; vertical-align: middle; }
+.eudr-compare thead th { font-weight: 600; vertical-align: bottom; background: #f4f4f4; }
+.eudr-compare tbody th { font-weight: 600; white-space: nowrap; background: #f4f4f4; }
+.eudr-compare td { min-width: 64px; }
 .eudr-popup { font-size: 13px; }
 .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
 .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
@@ -153,6 +158,53 @@ function rampColor(t) {
     const f = x - i;
     const [a, b] = [RAMP[i], RAMP[i + 1]].map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)));
     return `#${a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** Black or white text, whichever reads on a background colour given as #rrggbb. */
+function textOn(hex) {
+    const m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return '#000';
+    const [r, g, b] = [0, 2, 4].map(k => parseInt(m[1].slice(k, k + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? '#000' : '#fff';
+}
+
+/**
+ * The comparison of metrics: one row per plot and one column per metric on
+ * show, each cell coloured as that metric colours the map. A metric drawn as
+ * classes shows its class, and one drawn on a ramp shows the plot's rank among
+ * these plots, 1 for the highest value. cols: [{ label, card, rows }].
+ */
+function renderCompare(body, plotIds, cols) {
+    if (!plotIds.length) {
+        body.innerHTML = '<p class="eudr-status-note">Load plots to compare the metrics on them.</p>';
+        return;
+    }
+    if (!cols.length) {
+        body.innerHTML = '<p class="eudr-status-note">The metrics are still running.</p>';
+        return;
+    }
+    const cells = cols.map(({ card, rows }) => {
+        const scheme = colourScheme(card, rows);
+        const byPlot = new Map(rows.map(r => [r.plot, r]));
+        let rank = null;
+        if (scheme.ramp) {
+            const order = rows.filter(r => isNum(r[card.field])).sort((a, b) => Number(b[card.field]) - Number(a[card.field]));
+            rank = new Map(order.map((r, i) => [r.plot, i + 1]));
+        }
+        return (id) => {
+            const r = byPlot.get(id);
+            if (!r) return '<td></td>';
+            const bg = scheme.colour(r);
+            let text;
+            if (rank) text = rank.has(id) ? String(rank.get(id)) : '—';
+            else if (card.mode === 'status') text = String(r.status || '').replace(/ detected$/, '').replace(/ (after|in) \d{4}$/, '');
+            else text = scheme.text(r);
+            return `<td style="background:${bg};color:${textOn(bg)}" title="${esc(scheme.text(r))}">${esc(text)}</td>`;
+        };
+    });
+    const head = cols.map(c => `<th scope="col">${esc(c.label)}</th>`).join('');
+    const body_ = plotIds.map(id => `<tr><th scope="row">${esc(id)}</th>${cells.map(f => f(id)).join('')}</tr>`).join('');
+    body.innerHTML = `<table class="eudr-compare"><thead><tr><th scope="col">Plot</th>${head}</tr></thead><tbody>${body_}</tbody></table>`;
 }
 
 /**
@@ -387,7 +439,9 @@ export default {
         // One metric colours the map: the one the reader chose with a card's
         // button while its section is on, else the first section on show in
         // the Metrics menu that has a plot-colour card.
-        const MAP_SECTIONS = ['eudr', 'landscape', 'context', 'msa', 'glam', 'carbon'];
+        const MAP_SECTIONS = ['eudr', 'context', 'landscape', 'msa', 'glam', 'carbon'];
+        // Column headings of the comparison of metrics.
+        const SHORT_LABELS = { eudr: 'EUDR screen', context: 'Sensitive locations', landscape: 'Landscape attribution', msa: 'MSA footprint', glam: 'GLAM footprint', carbon: 'Carbon' };
         // Assumption rows are tagged by metric (sql/assumptions.sql).
         const METRIC_TAGS = { eudr: 'eudr', landscape: 'sluc', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
         const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
@@ -405,11 +459,27 @@ export default {
                 if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
             }, () => { chosen = card.section; redraw(); });
             if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
+            drawCompare();
         };
+        let compareBody = null;
+        const drawCompare = () => {
+            if (!compareBody) return;
+            const on = shown();
+            const cols = MAP_SECTIONS.filter(id => on.includes(id) && drawn.has(id))
+                .map(id => ({ label: SHORT_LABELS[id] || id, card: drawn.get(id).card, rows: drawn.get(id).rows }));
+            renderCompare(compareBody, plots ? plots.features.map(f => f.properties.__plot) : [], cols);
+        };
+        ctx.cardType('metric-compare', {
+            render(body) {
+                compareBody = body;
+                drawCompare();
+            },
+        });
         const redraw = () => {
             const p = painter();
             if (plots && !drawn.has(p)) plotMap.show(plots.features, null);
             for (const st of drawn.values()) drawCard(st);
+            drawCompare();
         };
         ctx.cardType('plot-colour', {
             render(body, card, rows, helpers) {
@@ -420,7 +490,7 @@ export default {
         });
         // A new setting: the plots go neutral until the colouring card draws
         // them with the new results.
-        ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); });
+        ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); drawCompare(); });
         // Metrics turned on or off: another card may colour the map now.
         ctx.onReady?.(() => ctx.report?.onSections?.(() => redraw()));
         ctx.reportToken('METRICS', () => {
@@ -458,6 +528,7 @@ export default {
                 attrs: typedAttrs(`SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`),
             };
             plotMap.show(feats, null);
+            drawCompare();
             return feats;
         };
 
