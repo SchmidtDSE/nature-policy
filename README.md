@@ -6,18 +6,18 @@ The results are not a compliance certification, an audit or legal advice. `plan.
 
 ## Application
 
-`app/` is a GLEN v5 application (SchmidtDSE/glen v5.1.2). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the map of plots coloured by the chosen metric and the GLAM factor table.
+`app/` is a GLEN v5 application (SchmidtDSE/glen v5.7.0). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the map of plots coloured by the chosen metric and the GLAM factor table.
 
 The queries run on the lab's geo-query server on NRP, and they read public H3-indexed parquet files from the lab's data catalog. The uploaded file stays in the browser. The plots' coordinates reach the server only inside the SQL of each query.
 
-To run it locally:
+The site serves the landing page in `landing/` at its root and the app at `/screen/` (see `landing/README.md`). To run it locally, assemble the two as they are deployed:
 
 ```sh
-cd app
-python3 -m http.server 8000
+mkdir -p /tmp/site && cp -r landing/. /tmp/site/ && cp -r app/. /tmp/site/screen/
+cd /tmp/site && python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000, accept the notice, and click the 13 example plots in the About card, which load as if they were uploaded. A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
+Then open http://localhost:8000/screen/, accept the notice, and click the 13 example plots in the About card, which load as if they were uploaded. A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
 
 ## Methods
 
@@ -39,7 +39,7 @@ Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. La
 
 ## Deployment
 
-The app is served at https://nature-policy.nrp-nautilus.io from the `schmidtdse` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `duckdb-mcp` query server in the same namespace and attaches the `public` token from the `duckdb-mcp-tokens` Secret. The chat uses the visitor's own OpenRouter key. The repository is private, so the app's files reach the pod in the `nature-policy-content` ConfigMap. After a change to `app/`:
+The landing page is served at https://nature-policy.nrp-nautilus.io and the app at https://nature-policy.nrp-nautilus.io/screen/, from the `schmidtdse` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `duckdb-mcp` query server in the same namespace and attaches the `public` token from the `duckdb-mcp-tokens` Secret. The chat uses the visitor's own OpenRouter key. The repository is private, so the site's files reach the pod in the `nature-policy-content` ConfigMap. After a change to `app/` or `landing/`:
 
 ```sh
 bash scripts/generate-configmap.sh

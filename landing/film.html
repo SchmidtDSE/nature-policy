@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature accounting tour</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+/* Sizes are in vh so the film looks the same at any window size; 1vh is 10.8 px at 1080p. */
+:root{--paper:#2b2722;--rule:#5d5349;--ink:#f1ebe2}
+html,body{margin:0;height:100%;background:#05080a;color:#f1ebe2;font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow:hidden}
+#map{position:absolute;inset:0}
+#cap{position:absolute;left:4vw;right:4vw;top:3.6vh;text-align:center;pointer-events:none;text-shadow:0 .2vh 1.8vh rgba(0,0,0,.8),0 0 .4vh rgba(0,0,0,.6)}
+#cap .fw{font-size:2.3vh;font-weight:500;color:#f4b49a}
+#cap .q{font-size:4.1vh;font-weight:700;line-height:1.15;max-width:86vw;margin:.6vh auto 0}
+#cap .sub{font:500 2.2vh "DM Mono",monospace;color:#d8cdbf;margin-top:1vh}
+#panel{position:absolute;right:2.2vw;top:17vh;width:36vw;max-width:69vh;background:rgba(28,26,23,.86);border-radius:1.4vh;padding:1.6vh 1.6vh .8vh;pointer-events:none}
+#panel .h{font-size:1.9vh;font-weight:500;color:#c9bdae;margin:0 0 .4vh .6vh}
+#panel svg{width:100%;height:auto;display:block}
+#place{transition:opacity .6s;position:absolute;left:2.2vw;bottom:3vh;font-size:2vh;color:#d8cdbf;text-shadow:0 0 1vh rgba(0,0,0,.8)}
+#place b{display:block;font-size:2.6vh;color:#fff}
+.lay{transition:opacity .6s,transform .6s}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:rgba(28,26,23,.9);z-index:3}
+#bar button,#bar .go{font:500 15px "Bricolage Grotesque",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#c2664a;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+#bar .quiet{background:transparent;color:#f1ebe2;box-shadow:inset 0 0 0 1px #8a7d6f}
+#bar .go{background:#f1ebe2;color:#2b2722}
+#home{position:absolute;left:16px;top:14px;z-index:3;font:500 14px "Bricolage Grotesque",sans-serif;color:#f1ebe2;text-decoration:none;background:rgba(28,26,23,.7);padding:8px 12px;border-radius:999px}
+body.capture #home{display:none}
+/* A stopped tour leaves the map to the reader: no words over it. */
+body.stopped #cap,body.stopped #panel{opacity:0!important;transition:opacity .4s}
+#bar [hidden]{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap}#bar input{flex-basis:100%;order:-1}#panel{display:none}#cap{top:62px}#cap .q{font-size:3.2vh}body:not(.capture) .maplibregl-ctrl-bottom-right{bottom:112px}body:not(.capture) #place{bottom:124px}}
+#bar input{flex:1}
+#bar output{font:13px "DM Mono",monospace;color:#c9bdae;white-space:nowrap}
+body:not(.capture) .maplibregl-ctrl-bottom-right{bottom:60px}
+body:not(.capture) #place{bottom:calc(3vh + 60px)}
+body.capture #bar{display:none}
+body.capture .lay{transition:none}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="cap"><div class="fw" id="fw"></div><div class="q" id="q"></div><div class="sub" id="sub"></div></div>
+<div id="panel"><div class="h">Maps this method reads</div><div id="stack"></div></div>
+<div id="place"><b>Ucayali, Peru</b>Four invented example farms</div>
+<div id="bar"><button id="play" type="button">Pause</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time in the tour"><output id="clock"></output><button id="stop" class="quiet" type="button">Stop the tour</button><a id="app" class="go" href="screen/?example">Open the app</a></div>
+<a id="home" href="./">Nature accounting on GLEN</a>
+<script src="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
+<script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+<script src="blocks.js"></script>
+<script src="stage.js"></script>
+<script>
+{
+// The film of the landing page's story. glen-videos' storyboard recorder opens
+// this page with ?capture=1 and drives every frame through window.anim; without
+// it, the page is a tour that plays on arrival: the reader can pause it, seek,
+// stop it and explore the map, or leave for the app. storyboard.json holds the
+// shots; blocks.js names each method's framework, its plain description, its question
+// and its maps.
+const P = new URLSearchParams(location.search);
+const CAPTURE = P.has('capture');
+if (CAPTURE) document.body.classList.add('capture');
+const { BLOCKS, METHODS, stack, light } = window.NatureBlocks;
+const { createStage, planShots } = window.NatureStage;
+const stage = createStage('map', { capture: CAPTURE, interactive: !CAPTURE, globe: true, terrain: true,
+  plots: 'screen/data/example-plots.geojson', gridBox: [-75.1, -9.0, -73.9, -7.8] });
+const map = stage.map;
+const svg = stack(document.getElementById('stack'), BLOCKS.map(b => b.id), true);
+const cap = document.getElementById('cap'), panel = document.getElementById('panel');
+
+let shots = [], total = 0, t = 0, playing = false, last = null, chapter = -1;
+
+// One chapter's words and panel: the framework's name and the method in plain
+// words above its question, and its maps lit on the stack. A shot's title, caption and lit
+// override the method's.
+function showChapter(i) {
+  if (i === chapter || !shots[i]) return;
+  chapter = i;
+  const s = shots[i], m = METHODS.find(x => x.id === s.method) || METHODS[0];
+  document.getElementById('fw').textContent = s.title || (m.plain ? `${m.fw} · ${m.plain}` : m.fw);
+  document.getElementById('q').textContent = s.caption || m.t;
+  document.getElementById('sub').textContent = s.sub || '';
+  document.getElementById('place').style.opacity = s.place === false ? 0 : 1;
+  light(svg, s.lit || m.lit, m.id !== 'blocks' || !!s.lit);
+}
+function setCaption(_html, opacity) {
+  cap.style.opacity = opacity ?? 1;
+}
+
+// Camera and fades as glen-videos' recorder computes them.
+const easeT = u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const mx = lon => lon / 360 + 0.5;
+const my = lat => 0.5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI);
+const unmy = y => (2 * Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) - Math.PI / 2) * 180 / Math.PI;
+function cameraAt(cams, u) {
+  if (cams.length === 1) return cams[0];
+  u = easeT(u) * (cams.length - 1);
+  const i = Math.min(Math.floor(u), cams.length - 2), w = u - i, a = cams[i], b = cams[i + 1];
+  return { center: [(lerp(mx(a.center[0]), mx(b.center[0]), w) - 0.5) * 360, unmy(lerp(my(a.center[1]), my(b.center[1]), w))],
+           zoom: lerp(a.zoom, b.zoom, w), pitch: lerp(a.pitch || 0, b.pitch || 0, w), bearing: lerp(a.bearing || 0, b.bearing || 0, w) };
+}
+function fadeAt(f, secs, length) {
+  const [a, b] = f, [t0, t1] = f.length === 4 ? [f[2], f[3]] : [0, length];
+  return lerp(a, b, easeT((secs - t0) / Math.max(t1 - t0, 1e-6)));
+}
+function frame(time) {
+  const shot = shots.find(s => time < s.start + s.seconds) || shots[shots.length - 1];
+  const secs = Math.min(time - shot.start, shot.seconds), u = secs / shot.seconds;
+  const cIn = shot.caption_in ?? 0.6, cOut = shot.caption_out ?? shot.seconds - 0.6;
+  const op = Math.min(1, Math.max(0, (secs - cIn) / 0.7), Math.max(0, (cOut - secs) / 0.7));
+  const state = { ...shot.state0 };
+  for (const [k, f] of Object.entries(shot.fade || {})) state[k] = +fadeAt(f, secs, shot.seconds).toFixed(3);
+  return { cam: cameraAt(shot.camera, u), caption: shot.caption || '', op, state };
+}
+function applyState(st) {
+  stage.setState(st);
+  if (st.chapter !== undefined) showChapter(Math.round(st.chapter));
+}
+// The storyboard frames 1920 by 1080; a smaller window zooms out to show the same ground.
+const fit = () => CAPTURE ? 0 : Math.log2(Math.min(innerWidth / 1920, innerHeight / 1080));
+function show(time) {
+  const f = frame(time);
+  applyState(f.state);
+  map.jumpTo({ ...f.cam, zoom: f.cam.zoom + fit() });
+  setCaption(f.caption, f.op);
+  document.getElementById('seek').value = time;
+  const i = shots.indexOf(shots.find(x => time < x.start + x.seconds) || shots[shots.length - 1]);
+  document.getElementById('clock').textContent = `${i + 1} of ${shots.length}`;
+}
+function tick(now) {
+  if (playing && last !== null) {
+    t = Math.min(total, t + (now - last) / 1000);
+    show(t);
+    if (t >= total) setPlaying(false);
+  }
+  last = now;
+  requestAnimationFrame(tick);
+}
+function setPlaying(on) {
+  if (on && t >= total) t = 0;
+  if (on && stopped) resume();
+  playing = on;
+  document.getElementById('play').textContent = on ? 'Pause' : (t >= total ? 'Replay' : 'Play');
+}
+
+// Stopping the tour, as on the wolves site: the words and panel go, the map
+// keeps the layers of that moment and is the reader's to move. Play picks the
+// tour up again where it stopped. Dragging, scrolling or pinching the map stops
+// it too.
+let stopped = false;
+function stop() {
+  if (stopped) return;
+  setPlaying(false);
+  stopped = true;
+  document.body.classList.add('stopped');
+  document.getElementById('stop').hidden = true;
+  map.setPadding({ right: 0, top: 0 });
+  map.easeTo({ pitch: Math.min(map.getPitch(), 45), duration: 800 });
+}
+function resume() {
+  stopped = false;
+  document.body.classList.remove('stopped');
+  document.getElementById('stop').hidden = false;
+  padForPanel();
+}
+function padForPanel() {
+  // Keep the farms clear of the panel on the right.
+  map.setPadding({ right: panel.offsetWidth + innerWidth * 0.03, top: innerHeight * 0.12 });
+}
+
+// Hooks for the recorder. setTime, setFilter, setTrail and setWolfTrail are
+// called by the ca-wolves recorder and do nothing here.
+window.anim = {
+  ready: null,
+  setState: applyState,
+  setCaption,
+  jumpTo(cam) { map.jumpTo(cam); },
+  frameReady: () => stage.frameReady(),
+  setTime() {}, setFilter() {}, setTrail() {}, setWolfTrail() {},
+  play() { setPlaying(true); }, pause() { setPlaying(false); },
+  // Draw the film at time t, for checking frames without the recorder.
+  seek(time) { t = time; show(time); },
+  map,
+};
+
+window.anim.ready = (async () => {
+  const board = await fetch('storyboard.json').then(r => r.json());
+  shots = planShots(board);
+  total = shots.reduce((a, s) => a + s.seconds, 0);
+  document.getElementById('seek').max = total;
+  await stage.ready;
+  padForPanel();
+  t = +(P.get('t') || 0);
+  show(t);
+  if (!CAPTURE) {
+    requestAnimationFrame(tick);
+    // The tour plays on arrival unless the link says ?paused, or ?t= asks for one moment.
+    if (!P.has('paused') && !P.has('t')) setPlaying(true);
+    else setPlaying(false);
+  }
+  return true;
+})();
+
+document.getElementById('play').onclick = () => setPlaying(!playing);
+document.getElementById('seek').oninput = e => { setPlaying(false); if (stopped) resume(); t = +e.target.value; show(t); };
+document.getElementById('stop').onclick = stop;
+// Listened for on the canvas itself, since the tour's camera moves cancel
+// MapLibre's own drag before it starts.
+if (!CAPTURE) for (const ev of ['pointerdown', 'wheel', 'touchstart'])
+  map.getCanvasContainer().addEventListener(ev, () => { if (!stopped) stop(); }, { passive: true });
+}
+</script>
+</body>
+</html>

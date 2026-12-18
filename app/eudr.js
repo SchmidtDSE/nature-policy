@@ -26,6 +26,9 @@
  */
 
 const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
+// Read before glen writes its own state into the address.
+const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
+const EXAMPLE_PLOTS = 'data/example-plots.geojson';
 const NOTICE_VERSION = '2026-12-11b';
 const NOTICE_KEY = 'eudr-notice-accepted';
 
@@ -448,20 +451,27 @@ export default {
 
         // Example plots. A link with data-example in the report loads a GeoJSON
         // file bundled with the app as if the reader had uploaded it, so glen
-        // and this plugin treat it exactly like an upload.
-        document.addEventListener('click', async (e) => {
-            const a = e.target.closest?.('a[data-example]');
-            if (!a) return;
-            e.preventDefault();
+        // and this plugin treat it exactly like an upload. A link to the app
+        // with ?example, such as the landing page's tour, loads them on arrival.
+        const loadExample = async (href, name) => {
             try {
-                const res = await fetch(a.getAttribute('href'));
+                const res = await fetch(href);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const geojson = await res.json();
-                window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: a.dataset.example } }));
+                window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: name } }));
+                // An upload brings the map to its file; the examples do the same.
+                if (plots) plotMap.zoomTo(plots.features, plots.features.map(f => f.properties.__plot));
             } catch (err) {
                 console.warn('Example plots did not load', err);
             }
+        };
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest?.('a[data-example]');
+            if (!a) return;
+            e.preventDefault();
+            loadExample(a.getAttribute('href'), a.dataset.example);
         });
+        if (EXAMPLE_ON_ARRIVAL) ctx.onReady?.(() => loadExample(EXAMPLE_PLOTS, 'Example plots'));
 
         // Drawn areas. glen's draw tool keeps one polygon, so the plugin keeps
         // each one drawn as Area 1, Area 2 and so on, and makes them the

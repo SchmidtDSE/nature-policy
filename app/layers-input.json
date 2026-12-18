@@ -1072,7 +1072,8 @@
           "id": "loss-year-cog",
           "display_name": "Tree cover loss year",
           "visible": true,
-          "legend_label": "Year of tree cover loss"
+          "legend_label": "Year of tree cover loss",
+          "legend_type": "stepped"
         },
         {
           "id": "tree-cover-2000-cog",
