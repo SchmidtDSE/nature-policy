@@ -3,10 +3,27 @@
 #
 # The report's SQL runs on the geo-query server in this namespace (duckdb-mcp).
 # nginx proxies /api/mcp to it and attaches the "public" token from the
-# duckdb-mcp-tokens Secret, so the browser never holds the token. The chat uses the visitor's own
-# OpenRouter key. The repository is private, so the site's files come from the
+# duckdb-mcp-tokens Secret, so the browser never holds the token. The chat goes
+# through /api/llm to open-llm-proxy in this namespace with the namespace's
+# public-tier key (open-llm-proxy-namespace-keys, key "public"), which nginx
+# attaches; config.json names only the relative endpoint, and the models come
+# from the proxy's public tier. The repository is private, so the site's files come from the
 # nature-policy-content ConfigMap (scripts/generate-configmap.sh). The shared nginx
 # snippets are glen-template's nginx-v5, fetched by commit (glen-ops#340).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nature-policy-config
+  namespace: schmidtdse
+data:
+  # Client config, no secrets and no models. render.sh writes it to config.json
+  # at the root and, through CONFIG_JSON_COPIES, beside the app at /screen/.
+  config.template.json: |
+    {
+        "mcp_server_url": "${MCP_SERVER_URL}",
+        "llm_endpoint": "/api/llm"
+    }
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -25,6 +42,7 @@ data:
         absolute_redirect off;
 
         include /etc/nginx/glen/base.conf;
+        include /etc/nginx/glen/llm.conf;
         include /etc/nginx/glen/mcp.conf;
         include /etc/nginx/glen/spa.conf;
     }
@@ -89,6 +107,15 @@ spec:
           value: "/tmp"
         - name: GLEN_APP
           value: "nature-policy"
+        - name: LLM_UPSTREAM
+          value: "http://open-llm-proxy.schmidtdse.svc.cluster.local:8002"
+        - name: PROXY_KEY
+          valueFrom:
+            secretKeyRef:
+              name: open-llm-proxy-namespace-keys
+              key: public
+        - name: CONFIG_JSON_COPIES
+          value: "/usr/share/nginx/html/screen/config.json"
         - name: MCP_UPSTREAM
           value: "http://duckdb-mcp.schmidtdse.svc.cluster.local:8000"
         - name: MCP_HOST
@@ -117,6 +144,9 @@ spec:
         - name: glen-nginx
           mountPath: /glen-nginx
           readOnly: true
+        - name: config-template
+          mountPath: /config
+          readOnly: true
         livenessProbe:
           httpGet: {path: /health, port: 80}
           initialDelaySeconds: 10
@@ -131,6 +161,9 @@ spec:
           name: nature-policy-content
       - name: html
         emptyDir: {}
+      - name: config-template
+        configMap:
+          name: nature-policy-config
       - name: nginx-template
         configMap:
           name: nature-policy-nginx
