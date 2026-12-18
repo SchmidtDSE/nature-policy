@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 16px;line-height:1.5;color:#222}
+table{border-collapse:collapse;width:100%;margin:8px 0 20px;font-size:14px}
+th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f4f4f4}
+h2{margin-top:32px}
+</style>
+</head>
+<body>
+<p><a href="./">Back to the app</a></p>
+<h1>Guide</h1>
+
+<p>The app takes a set of farm plots, as polygons, and runs six metrics on them. Each metric comes from a different framework for reporting on nature. The metrics read many of the same open global maps but ask different questions of them. So the same plot can have no tree cover loss of its own and still carry deforestation in its landscape, or have intact tree cover and a large footprint on species. The Overview on the Results tab shows where the metrics agree and disagree on each plot.</p>
+
+<h2>Getting started</h2>
+<p>The app opens with 13 example plots loaded. They are on the Layers tab, the Results tab runs every metric on them, and the chat can answer questions about them. The Plots menu on the Results tab switches to 20 real cocoa fields in Ucayali, Peru. To use your own plots, upload a GeoJSON file of polygons with the Upload button on the Results tab, or draw areas on the map. Columns named plot_id, supplier, commodity and tonnes are used when present, and tonnes gives the per-tonne results.</p>
+<p>Every layer on the Layers tab has an ⓘ that opens its record in the data catalog, with its description, licence and files. The cocoa reference plots in Ucayali and Huánuco are one such layer, so their record is where to download them.</p>
+
+<h2>Metrics</h2>
+<p>The metrics follow the steps of an assessment: screen the plots, locate those in sensitive places, estimate their footprints, and disclose. Bagstad et al. (2013, Ecosystem Services 5:27–39) describe the same sequence of screening, modelling and valuation for ecosystem service tools.</p>
+<table class="eudr-frameworks"><thead><tr><th>Step</th><th>Metric</th><th>Question</th><th>Unit</th><th>Decision</th></tr></thead><tbody><tr><td>Screen</td><td>Deforestation since 2020</td><td>Was there tree cover loss on the plot after 2020?</td><td>Status and hectares</td><td>Which plots need follow-up before the EU market</td></tr><tr><td>Locate</td><td>Protected and community lands</td><td>Is the plot in a place important for nature or people?</td><td>Flags</td><td>Where to check land rights and consent first</td></tr><tr><td>Footprint</td><td>Deforestation in the landscape</td><td>How much clearing nearby does land use here carry?</td><td>Hectares per year</td><td>Which sourcing landscapes carry the most pressure</td></tr><tr><td>Footprint</td><td>Biodiversity intactness</td><td>How intact is biodiversity on the land?</td><td>MSA·ha</td><td>How sourcing regions compare</td></tr><tr><td>Footprint</td><td>Potential species loss</td><td>What share of species could occupying the land cost?</td><td>PDF·yr</td><td>Product footprints in life cycle assessment</td></tr><tr><td>Disclose</td><td>Carbon emissions</td><td>How much carbon is stored, and released by loss?</td><td>Tonnes of carbon and kg CO₂ per tonne</td><td>Scope 3 land use change emissions</td></tr></tbody></table>
+
+<h2>Frameworks</h2>
+<p>The metrics map to reporting frameworks as follows. A dash means the metric does not serve that framework directly.</p>
+<table class="eudr-frameworks"><thead><tr><th>Metric</th><th>EUDR</th><th>TNFD and ESRS</th><th>SEEA Ecosystem Accounting</th><th>Climate</th></tr></thead><tbody><tr><td>Deforestation since 2020</td><td>Due diligence on deforestation after the cutoff</td><td>—</td><td>Extent account of forest</td><td>—</td></tr><tr><td>Protected and community lands</td><td>Legality and land rights</td><td>Locate phase of LEAP; sites in or near sensitive areas under ESRS E4</td><td>—</td><td>—</td></tr><tr><td>Deforestation in the landscape</td><td>—</td><td>—</td><td>—</td><td>Statistical land use change in the GHG Protocol Land Sector and Removals Guidance</td></tr><tr><td>Biodiversity intactness</td><td>—</td><td>Corporate biodiversity footprints</td><td>Condition account</td><td>—</td></tr><tr><td>Potential species loss</td><td>—</td><td>Life cycle assessment and product footprints</td><td>—</td><td>—</td></tr><tr><td>Carbon emissions</td><td>—</td><td>—</td><td>Carbon stock account</td><td>GHG Protocol Land Sector and Removals Guidance and SBTi FLAG</td></tr></tbody></table>
+
+<h2>Units</h2>
+<p>Each metric uses the units of its own framework.</p>
+<table class="eudr-frameworks"><thead><tr><th>Unit</th><th>Meaning</th></tr></thead><tbody><tr><td>MSA·ha</td><td>Hectares of intact nature lost: area times one minus mean species abundance. One MSA·km² is 100 MSA·ha.</td></tr><tr><td>PDF·yr</td><td>The potentially disappeared fraction of species, for one year of occupying the land. µPDF·yr, nPDF·yr and pPDF·yr are millionths, billionths and trillionths of it.</td></tr><tr><td>t C and kg CO₂ per tonne</td><td>Tonnes of carbon stored, and kilograms of CO₂ released by loss after 2020 for each tonne of annual volume. One tonne of carbon is 44/12 tonnes of CO₂.</td></tr><tr><td>Manageable, vulnerable and irrecoverable carbon</td><td>Conservation International’s nested carbon pools. Manageable carbon is the carbon people can affect through land use. Vulnerable carbon is the part a typical conversion of the land would release. Irrecoverable carbon is the part of that which could not recover by 2050 once lost.</td></tr><tr><td>Little tree cover in 2020</td><td>A plot whose estimated tree cover in 2020 is below the threshold in Settings, so the screen does not treat it as forest on the cutoff date.</td></tr></tbody></table>
+<p><strong>Per-tonne results.</strong> A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields per hectare are low. A cocoa plot yields far fewer tonnes per hectare than an oil palm plot, so a comparison of per-tonne results across commodities compares their yields as much as their land.</p>
+
+<h2>Commercial use</h2>
+<p>The protected area and Key Biodiversity Area data behind Protected and community lands, and the carbon layer behind Carbon emissions, are licensed for non-commercial use only. A company screening its own supply chain or preparing a disclosure is likely making commercial use of them. IBAT licenses WDPA and KBA data for commercial use. Otherwise, tick Leave out the two metrics that use data licensed for non-commercial use only, on the Results tab.</p>
+
+<h2>Example plots</h2>
+<p>The 13 example plots are invented. The cocoa fields are reference polygons from Becerra et al. (Harvard Dataverse, CC BY 4.0) and outline patches of cocoa, not farms or suppliers.</p>
+
+<h2>Limits</h2>
+<p>This is an academic research tool, and its results are not a compliance certification, an audit or legal advice. See the <a href="notice.html">Notice</a>.</p>
+</body>
+</html>

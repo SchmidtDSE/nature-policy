@@ -1,6 +1,8 @@
 /**
  * eudr.js — app code for the plot screen (a plugin the app lists by URL).
  *
+ * 0. The example plots, imported on arrival (EXAMPLES), the Plots menu, and
+ *    the metric view: the Overview or one metric at a time.
  * 1. The notice. A first-visit dialog that must be acknowledged, shown again
  *    whenever NOTICE_VERSION changes, and a one-line footer that stays.
  * 2. Per-plot tokens. glen's uploaded-area subject gives the report the
@@ -29,8 +31,30 @@
 
 const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
 // Read before glen writes its own state into the address.
-const EXAMPLE_ON_ARRIVAL = new URLSearchParams(location.search).has('example');
-const EXAMPLE_PLOTS = 'data/example-plots.geojson';
+const ARRIVAL = new URLSearchParams(location.search);
+// The example plot sets. The first is imported when the page opens, as if the
+// reader had uploaded it, so it is on the layer list, the report runs on it and
+// the chat can read it. ?plots=ucayali opens on another set, and ?plots=none on
+// none. The note is a sentence about the set, shown under the plots menu.
+const EXAMPLES = [
+    { id: 'example', file: 'data/example-plots.geojson', name: 'Example plots',
+      note: 'Thirteen invented plots in Côte d’Ivoire, Indonesia and Peru, chosen so that each outcome of the deforestation check appears at least once. Each has an invented supplier and annual volume.' },
+    { id: 'ucayali', file: 'data/ucayali-cocoa-fields.geojson', name: 'Cocoa fields in Ucayali',
+      note: 'Twenty real cocoa fields in Ucayali, Peru, traced from satellite imagery by SERVIR-Amazonia, ACCA and CIAT (CC BY 4.0). They have no supplier or volume, so per-tonne results are empty. The full set of 462 is the layer Cacao reference plots in Ucayali and Huánuco.' },
+];
+const FIRST_PLOTS = ARRIVAL.get('plots') || 'example';
+
+// Settings start folded on a visitor's first visit, so the plots and their
+// results come first. glen keeps each visitor's folds per page in
+// localStorage, and a visitor who opens Settings keeps it open.
+try {
+    const FOLD_KEY = 'glen.panel.folded';
+    const all = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}');
+    if (!(location.pathname in all)) {
+        all[location.pathname] = ['settings'];
+        localStorage.setItem(FOLD_KEY, JSON.stringify(all));
+    }
+} catch { /* storage blocked: Settings start open */ }
 const NOTICE_VERSION = '2026-12-16';
 const NOTICE_KEY = 'eudr-notice-accepted';
 
@@ -126,6 +150,17 @@ const CSS = `
 .eudr-areas button { margin-top: 4px; border: 1px solid #888; border-radius: 4px; background: #fff; font: inherit; padding: 2px 8px; cursor: pointer; }
 .eudr-frameworks { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
 .eudr-frameworks th, .eudr-frameworks td { text-align: left; vertical-align: top; padding: 3px 6px 3px 0; border-bottom: 1px solid #ddd; }
+.report-menu, .report-menu-note { display: none !important; }
+.eudr-pick { display: grid; gap: 6px; margin: 2px 0 4px; }
+.eudr-pick label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.eudr-pick select { font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid #bbb; background: #fff; max-width: 100%; }
+.eudr-pick p { margin: 0; font-size: 13px; color: #444; }
+.eudr-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.eudr-metrics button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 16px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+.eudr-metrics button[aria-pressed="true"] { background: #1f3b2d; border-color: #1f3b2d; color: #fff; }
+.eudr-metric-note { margin: 0; font-size: 13px; color: #444; }
+.eudr-nc { display: flex; gap: 6px; align-items: baseline; font-size: 13px; color: #444; margin-top: 4px; }
+.eudr-compare thead th button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .eudr-compare { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
 .eudr-compare th, .eudr-compare td { padding: 3px 6px; border: 1px solid #fff; text-align: left; vertical-align: middle; }
 .eudr-compare thead th { font-weight: 600; vertical-align: bottom; background: #f4f4f4; }
@@ -172,9 +207,10 @@ function textOn(hex) {
  * The comparison of metrics: one row per plot and one column per metric on
  * show, each cell coloured as that metric colours the map. A metric drawn as
  * classes shows its class, and one drawn on a ramp shows the plot's rank among
- * these plots, 1 for the highest value. cols: [{ label, card, rows }].
+ * these plots, 1 for the highest value. cols: [{ id, label, card, rows }].
+ * A column heading opens that metric (onMetric).
  */
-function renderCompare(body, plotIds, cols) {
+function renderCompare(body, plotIds, cols, onMetric) {
     if (!plotIds.length) {
         body.innerHTML = '<p class="eudr-status-note">Load plots to compare the metrics on them.</p>';
         return;
@@ -202,9 +238,10 @@ function renderCompare(body, plotIds, cols) {
             return `<td style="background:${bg};color:${textOn(bg)}" title="${esc(scheme.text(r))}">${esc(text)}</td>`;
         };
     });
-    const head = cols.map(c => `<th scope="col">${esc(c.label)}</th>`).join('');
+    const head = cols.map(c => `<th scope="col"><button type="button" data-metric="${esc(c.id)}">${esc(c.label)}</button></th>`).join('');
     const body_ = plotIds.map(id => `<tr><th scope="row">${esc(id)}</th>${cells.map(f => f(id)).join('')}</tr>`).join('');
     body.innerHTML = `<table class="eudr-compare"><thead><tr><th scope="col">Plot</th>${head}</tr></thead><tbody>${body_}</tbody></table>`;
+    body.querySelectorAll('button[data-metric]').forEach(b => b.addEventListener('click', () => onMetric?.(b.dataset.metric)));
 }
 
 /**
@@ -344,6 +381,13 @@ function createPlotMap(map) {
             features.filter(f => want.has(f.properties.__plot)).forEach(f => visit(f.geometry.coordinates));
             if (w <= e) map.fitBounds([[w, s], [e, n]], { padding: 60, maxZoom: 15, duration: 800 });
         },
+        /** Show or hide the plots, as their row on the layer list does. */
+        setVisible(on) {
+            for (const id of [`${SRC}-fill`, `${SRC}-casing`, `${SRC}-line`, `${SRC}-dot`]) {
+                if (map?.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+            }
+            if (!on) popup?.remove();
+        },
         clear() {
             popup?.remove();
             current = null;
@@ -436,28 +480,67 @@ export default {
         };
 
         const plotMap = createPlotMap(ctx.map?.map);
-        // One metric colours the map: the one the reader chose with a card's
-        // button while its section is on, else the first section on show in
-        // the Metrics menu that has a plot-colour card.
+        // The report shows one view at a time: the overview, or one metric.
+        // Every metric's queries still run, because the overview compares
+        // them all; the others are only hidden. The metric on view colours the
+        // map, and the overview colours it by the deforestation check.
         const MAP_SECTIONS = ['eudr', 'context', 'landscape', 'msa', 'glam', 'carbon'];
-        // Column headings of the comparison of metrics.
-        const SHORT_LABELS = { eudr: 'EUDR screen', context: 'Sensitive locations', landscape: 'Landscape attribution', msa: 'MSA footprint', glam: 'GLAM footprint', carbon: 'Carbon' };
-        // Assumption rows are tagged by metric (sql/assumptions.sql).
-        const METRIC_TAGS = { eudr: 'eudr', landscape: 'sluc', context: 'sites', carbon: 'carbon', msa: 'msa', glam: 'glam' };
+        // Names on the metric buttons and the comparison's column headings.
+        const SHORT_LABELS = { eudr: 'Deforestation', context: 'Protected and community lands', landscape: 'Landscape deforestation', msa: 'Biodiversity intactness', glam: 'Species loss', carbon: 'Carbon' };
+        // Sections whose data are licensed for non-commercial use only.
+        const NON_COMMERCIAL = ['context', 'carbon'];
         const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
-        let chosen = null;
+        let view = MAP_SECTIONS.includes(ARRIVAL.get('metric')) ? ARRIVAL.get('metric') : 'overview';
         const painter = () => {
             const on = shown();
-            if (chosen && on.includes(chosen)) return chosen;
+            if (view !== 'overview' && on.includes(view)) return view;
             return MAP_SECTIONS.find(id => on.includes(id)) || null;
         };
+        const viewStyle = document.createElement('style');
+        document.head.appendChild(viewStyle);
+        let metricBody = null;
+        const applyView = () => {
+            const on = shown();
+            if (view !== 'overview' && !on.includes(view)) view = 'overview';
+            const hide = [...MAP_SECTIONS.filter(id => id !== view), ...(view === 'overview' ? [] : ['compare'])];
+            viewStyle.textContent = hide.map(id => `.report-group[data-group="${id}"]`).join(', ') + ' { display: none !important; }';
+            drawMetricPicker();
+        };
+        const setView = (id) => {
+            view = id;
+            applyView();
+            redraw();
+            const url = new URL(location.href);
+            if (id === 'overview') url.searchParams.delete('metric'); else url.searchParams.set('metric', id);
+            history.replaceState(history.state, '', url);
+            metricBody?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+        };
+        const drawMetricPicker = () => {
+            if (!metricBody) return;
+            const on = shown();
+            const ids = ['overview', ...MAP_SECTIONS.filter(id => on.includes(id))];
+            const nc = NON_COMMERCIAL.every(id => !on.includes(id));
+            metricBody.innerHTML = `<div class="eudr-metrics" role="group" aria-label="Metric">${ids.map(id => `<button type="button" data-view="${id}" aria-pressed="${id === view}">${esc(id === 'overview' ? 'Overview' : SHORT_LABELS[id])}</button>`).join('')}</div>
+              <p class="eudr-metric-note">${view === 'overview'
+                ? 'The overview compares every metric on each plot. Choose a metric to see its results, and the map colours the plots by it.'
+                : 'The map colours the plots by this metric. Click a plot on the map to see its results.'}</p>
+              <label class="eudr-nc"><input type="checkbox" ${nc ? 'checked' : ''}> Leave out the two metrics that use data licensed for non-commercial use only</label>`;
+            metricBody.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+            metricBody.querySelector('.eudr-nc input').addEventListener('change', (e) => {
+                const menu = MAP_SECTIONS.filter(id => !(e.target.checked && NON_COMMERCIAL.includes(id)));
+                ctx.report?.showSections?.(menu);
+            });
+        };
+        ctx.cardType('metric-picker', {
+            render(body) { metricBody = body; applyView(); },
+        });
         const drawn = new Map();   // section id → the card's last { body, card, rows, helpers }
         const drawCard = ({ body, card, rows, helpers }) => {
             const scheme = colourScheme(card, rows);
             const painting = card.section === painter();
             renderColourCard(body, card, scheme, painting, (key) => {
                 if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
-            }, () => { chosen = card.section; redraw(); });
+            }, () => setView(card.section));
             if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
             drawCompare();
         };
@@ -466,8 +549,8 @@ export default {
             if (!compareBody) return;
             const on = shown();
             const cols = MAP_SECTIONS.filter(id => on.includes(id) && drawn.has(id))
-                .map(id => ({ label: SHORT_LABELS[id] || id, card: drawn.get(id).card, rows: drawn.get(id).rows }));
-            renderCompare(compareBody, plots ? plots.features.map(f => f.properties.__plot) : [], cols);
+                .map(id => ({ id, label: SHORT_LABELS[id] || id, card: drawn.get(id).card, rows: drawn.get(id).rows }));
+            renderCompare(compareBody, plots ? plots.features.map(f => f.properties.__plot) : [], cols, setView);
         };
         ctx.cardType('metric-compare', {
             render(body) {
@@ -492,11 +575,7 @@ export default {
         // them with the new results.
         ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); drawCompare(); });
         // Metrics turned on or off: another card may colour the map now.
-        ctx.onReady?.(() => ctx.report?.onSections?.(() => redraw()));
-        ctx.reportToken('METRICS', () => {
-            const tags = [...new Set(shown().map(id => METRIC_TAGS[id]).filter(Boolean))];
-            return `[${(tags.length ? tags : ['none']).map(t => `'${t}'`).join(', ')}]`;
-        });
+        ctx.onReady?.(() => ctx.report?.onSections?.(() => { applyView(); redraw(); }));
 
         // The last uploaded file's plots, kept until another file is read.
         let plots = null;
@@ -532,43 +611,100 @@ export default {
             return feats;
         };
 
+        // The plots' own layer. glen lists an imported file on the layer list
+        // and draws it in one colour; this plugin draws the plots coloured by
+        // the metric on view instead. So glen's drawing is made transparent,
+        // and the file's row on the layer list shows and hides the plugin's.
+        let plotsLayerId = null;
+        const mm = ctx.map;
+        if (mm?.hideLayer && mm?.showLayer) {
+            const hide = mm.hideLayer.bind(mm);
+            const show = mm.showLayer.bind(mm);
+            mm.hideLayer = (id) => { const r = hide(id); if (id === plotsLayerId) plotMap.setVisible(false); return r; };
+            mm.showLayer = (id) => { const r = show(id); if (id === plotsLayerId) plotMap.setVisible(true); return r; };
+        }
+        const muteGlenLayer = (layerId) => {
+            const m = ctx.map?.map;
+            try {
+                if (m?.getLayer(layerId)) m.setPaintProperty(layerId, 'fill-opacity', 0);
+                if (m?.getLayer(`${layerId}-outline`)) m.setPaintProperty(`${layerId}-outline`, 'line-opacity', 0);
+            } catch { /* glen's drawing stays */ }
+        };
+
         window.addEventListener('geojson-read', (e) => {
             const rec = e.detail;
             if (rec?.kind !== 'polygon' || !rec.geojson?.features) return;
             drawnAreas.length = 0;
             areaBox.update();
+            // The previous file stays on the layer list, unticked.
+            if (plotsLayerId && plotsLayerId !== rec.layerId) { try { mm.hideLayer(plotsLayerId); } catch { /* gone */ } }
+            plotsLayerId = rec.layerId || null;
+            plotMap.setVisible(true);
             setPlots(rec.geojson.features, rec.displayName || null);
-            // The plugin's own layer replaces glen's drawing of the file, so a
-            // click opens one popup, with the results and the file's columns.
-            if (rec.layerId) { try { ctx.map?.hideLayer(rec.layerId); } catch { /* still drawn */ } }
+            if (rec.layerId) muteGlenLayer(rec.layerId);
+            current = EXAMPLES.find(x => x.name === rec.displayName)?.id || 'upload';
+            uploadName = current === 'upload' ? rec.displayName : uploadName;
+            drawPlotPicker();
         });
 
-        // Example plots. A link with data-example in the report loads a GeoJSON
-        // file bundled with the app as if the reader had uploaded it, so glen
-        // and this plugin treat it exactly like an upload. A link to the app
-        // with ?example, such as the landing page's tour, loads them on arrival.
-        const loadExample = async (href, name) => {
+        // Example plots, imported through glen's own upload path, so they are
+        // on the layer list, in the report and readable by the chat, exactly
+        // as a file the reader uploads would be.
+        let current = null;      // the example id on show, 'upload', 'drawn' or null
+        let uploadName = null;   // the reader's last file
+        let pickerBody = null;
+        const importExample = async (id) => {
+            const ex = EXAMPLES.find(x => x.id === id);
+            if (!ex) return;
+            current = id;
+            drawPlotPicker('Loading…');
             try {
-                const res = await fetch(href);
+                const res = await fetch(ex.file);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const text = await res.text();
-                const geojson = JSON.parse(text);
-                // With the file's text glen stores it as given, so its feature
-                // numbers match the plots'.
-                window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, text, displayName: name } }));
-                // An upload brings the map to its file; the examples do the same.
+                const file = new File([text], `${ex.name}.geojson`, { type: 'application/geo+json' });
+                if (ctx.uploads?.handleFile) await ctx.uploads.handleFile(file);
+                else window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson: JSON.parse(text), text, displayName: ex.name } }));
                 if (plots) plotMap.zoomTo(plots.features, plots.features.map(f => f.properties.__plot));
             } catch (err) {
                 console.warn('Example plots did not load', err);
+                drawPlotPicker('The example did not load. Reload the page to try again.');
             }
         };
-        document.addEventListener('click', (e) => {
-            const a = e.target.closest?.('a[data-example]');
-            if (!a) return;
-            e.preventDefault();
-            loadExample(a.getAttribute('href'), a.dataset.example);
+        const drawPlotPicker = (status) => {
+            if (!pickerBody) return;
+            const opts = EXAMPLES.map(x => `<option value="${x.id}" ${current === x.id ? 'selected' : ''}>${esc(x.name)}</option>`);
+            if (current === 'upload') opts.push(`<option value="upload" selected>${esc(uploadName || 'Your file')}</option>`);
+            if (current === 'drawn') opts.push('<option value="drawn" selected>Drawn areas</option>');
+            if (!current) opts.unshift('<option value="" selected>No plots</option>');
+            const ex = EXAMPLES.find(x => x.id === current);
+            const note = status || (ex ? ex.note
+                : current === 'upload' ? 'Your file. The report runs on its plots, and the chat can read it.'
+                : current === 'drawn' ? 'The areas drawn on the map, one plot each.'
+                : 'Choose a set of plots, or upload your own.');
+            pickerBody.innerHTML = `<div class="eudr-pick"><label for="eudr-plots">Plots</label>
+              <select id="eudr-plots">${opts.join('')}</select>
+              <p>${esc(note)}</p></div>`;
+            pickerBody.querySelector('select').addEventListener('change', (e) => importExample(e.target.value));
+        };
+        // The plots menu sits at the top of glen's own Plots block, above its
+        // Draw and Upload buttons, and is put back if glen redraws the block.
+        const mountPicker = () => {
+            const host = document.getElementById('panel-section-subject-body');
+            if (!host) return false;
+            if (!pickerBody) pickerBody = document.createElement('div');
+            if (pickerBody.parentElement !== host) {
+                host.insertBefore(pickerBody, host.firstChild);
+                drawPlotPicker();
+            }
+            return true;
+        };
+        ctx.onReady?.(() => {
+            mountPicker();
+            const host = document.getElementById('panel-section-subject-body');
+            if (host) new MutationObserver(() => mountPicker()).observe(host, { childList: true });
         });
-        if (EXAMPLE_ON_ARRIVAL) ctx.onReady?.(() => loadExample(EXAMPLE_PLOTS, 'Example plots'));
+        if (FIRST_PLOTS !== 'none') ctx.onReady?.(() => importExample(EXAMPLES.some(x => x.id === FIRST_PLOTS) ? FIRST_PLOTS : 'example'));
 
         // Drawn areas. glen's draw tool keeps one polygon, so the plugin keeps
         // each one drawn as Area 1, Area 2 and so on, and makes them the
@@ -580,6 +716,8 @@ export default {
             areaBox.update();
             plots = null;
             plotMap.clear();
+            current = null;
+            drawPlotPicker();
             ctx.report?.clear?.({ source: 'draw' });
         });
         window.addEventListener('region-drawn', () => {
@@ -592,6 +730,8 @@ export default {
                 try { ctx.draw?.draw?.deleteAll(); } catch { /* glen's copy stays drawn */ }
                 const feats = setPlots(drawnAreas.map((geometry, i) => ({ type: 'Feature', properties: { name: `Area ${i + 1}` }, geometry })), 'Drawn areas');
                 areaBox.update(drawnAreas.length);
+                current = 'drawn';
+                drawPlotPicker();
                 const kind = ctx.report?.shapeKinds?.find(k => k.pick?.includes('draw'))?.id;
                 // source 'map' keeps the view, so the next area can be drawn where the last one was.
                 if (feats) ctx.report?.chooseShape?.(null, { features: feats, name: 'Drawn areas', kind, source: 'map' });
