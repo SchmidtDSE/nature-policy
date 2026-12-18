@@ -17,20 +17,20 @@ mkdir -p /tmp/site && cp -r landing/. /tmp/site/ && cp -r app/. /tmp/site/screen
 cd /tmp/site && python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/screen/, accept the notice, and click one of the two examples in the About card, which load as if they were uploaded: 13 invented plots, or 20 real cocoa fields in Ucayali (see `app/data/README.md`). A screen of the 13 example plots takes about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
+Then open http://localhost:8000/screen/, and accept the notice. The 13 invented example plots load on arrival, as if they were uploaded, so they are on the layer list, the Results tab runs on them and the chat can read them. The Plots menu switches to 20 real cocoa fields in Ucayali (see `app/data/README.md`); `?plots=ucayali` opens on them and `?plots=none` on no plots. The 13 example plots take about 12 seconds. A local copy sends its queries to the deployed app's `/api/mcp` route.
 
 ## Methods
 
-| Section | Data | Resolution |
+| Metric | Data | Resolution |
 |---|---|---|
-| EUDR deforestation screen | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
-| Sensitive locations | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
-| Landscape deforestation attribution | Hansen Global Forest Change v1.13 and Copernicus land cover 2019 | H3 resolution 6 to 9, over about 50 km |
-| MSA biodiversity footprint | GLOBIO 4 MSA 2015 | H3 resolution 8 |
-| GLAM biodiversity footprint | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
+| Deforestation since 2020 | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
+| Protected and community lands | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
+| Deforestation in the landscape | Hansen Global Forest Change v1.13 and Copernicus land cover 2019 | H3 resolution 6 to 9, over about 50 km |
+| Biodiversity intactness | GLOBIO 4 MSA 2015 | H3 resolution 8 |
+| Potential species loss | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
 | Carbon emissions | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
 
-Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Metrics menu at the top of the report turns each of these sections on or off, and a section turned off does not run. The map colours the plots by the first metric on show, or by the one whose "Colour the map by this metric" button was pressed. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
+Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Results tab opens on an Overview that compares every metric on each plot, and shows one metric at a time when one is chosen; `?metric=msa` opens on one. The map colours the plots by the metric on view. Every metric runs, unless the reader leaves out the two that use data licensed for non-commercial use only. `app/guide.html` explains the metrics, frameworks and units. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
 
 Each section's Method panel in the app shows its SQL with the current settings filled in. The forest layers stand in for the EU reference map (JRC Global Forest Cover 2020) until it is in the catalog (boettiger-lab/geo-workflows#1152).
 

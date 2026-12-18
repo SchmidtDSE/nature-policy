@@ -1,8 +1,8 @@
 -- Every choice the results depend on, with its current value and its basis.
 -- The values come from the app's settings, so this table changes with them.
--- Each row lists the metrics it applies to, and only the rows of the metrics on
--- show in the Metrics menu appear ({{METRICS}}, from app/eudr.js).
-SELECT assumption, value, basis FROM (VALUES
+-- Each row lists the metrics it applies to, and each metric's section shows
+-- its own rows, through the assumptions query of each section.
+SELECT * FROM (VALUES
   ('Cutoff date', '31 December {{CUTOFF}}', 'Set by the EU Deforestation Regulation (Article 2). Not adjustable.', 'eudr carbon'),
   ('Forest in {{CUTOFF}}', 'Hansen tree cover in 2000 less loss 2001–{{CUTOFF}}', 'A stand-in. The EU reference map, JRC Global Forest Cover 2020, is not yet in the catalog (geo-workflows#1152). Hansen counts shaded cocoa and other agroforestry as tree cover, while the regulation does not count land under agricultural use as forest, so the screen can read agroforestry as forest in {{CUTOFF}} and its renovation as loss.', 'eudr carbon'),
   ('Tree cover threshold', '{{TC_MIN}}% mean canopy cover', 'Plots below it are reported as having little tree cover in {{CUTOFF}}. The FAO forest definition the regulation uses is 10% canopy cover on more than 0.5 ha.', 'eudr carbon'),
@@ -21,4 +21,3 @@ SELECT assumption, value, basis FROM (VALUES
   ('Allocation', 'All of a plot''s results go to its volume', 'Each plot is taken to produce one commodity. Co-products and intercropping are not split.', 'eudr sluc carbon msa glam'),
   ('Amortisation of loss', '{{AMORT_LABEL}}', 'Loss after the cutoff and its carbon are divided by this many years before dividing by annual volume. The GHG Protocol Land Sector and Removals Guidance spreads land use change over 20 years. MSA and GLAM are footprints of one year of occupation and are not amortised.', 'eudr carbon')
 ) t(assumption, value, basis, metrics)
-WHERE list_has_any(string_split(metrics, ' '), {{METRICS}})
