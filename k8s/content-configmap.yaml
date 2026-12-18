@@ -3000,6 +3000,13 @@ data:
               "format": "num1"
             },
             {
+              "type": "number",
+              "query": "plots",
+              "field": "plots_without_carbon",
+              "label": "Plots with no carbon data",
+              "format": "int"
+            },
+            {
               "type": "plot-colour",
               "query": "plots",
               "title": "Plots on the map",
@@ -3040,6 +3047,11 @@ data:
                   "format": "int"
                 },
                 {
+                  "field": "carbon_mapped_pct",
+                  "label": "Share of plot with carbon data (%)",
+                  "format": "int"
+                },
+                {
                   "field": "carbon_t",
                   "label": "t C on plot",
                   "format": "int"
@@ -3062,7 +3074,7 @@ data:
               ]
             }
           ],
-          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
+          "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its mapped cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so land that was already farmland or plantation in 2018 has no carbon value. A plot with no mapped cell shows a dash, not zero, and is left out of the per-tonne total; a plot partly mapped takes the density of its mapped cells, and the table gives the share of the plot with carbon data. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
         }
       ],
       "collections": [
@@ -3332,7 +3344,11 @@ data:
     -- after the cutoff. The carbon layer holds tonnes of carbon per resolution-9
     -- cell, and some resolution-9 cells hold no source pixel, so density is the
     -- carbon summed over each resolution-8 cell (about 74 ha) divided by its area.
-    -- A plot takes the mean density of its cells, weighted by its share in each.
+    -- A plot takes the mean density of its mapped cells, weighted by its share in
+    -- each. Conservation International maps carbon in natural ecosystems only, and
+    -- the hex layer stores 0 where the source raster has no value, so a cell whose
+    -- resolution-9 cells are all 0 counts as not mapped, and a plot with no mapped
+    -- cell has no carbon value (NULL, shown as a dash) rather than zero carbon.
     WITH p AS MATERIALIZED ({{PLOTS}}),
     p8 AS (SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL),
     c AS (
@@ -3341,15 +3357,19 @@ data:
       SEMI JOIN p8 USING (h0, h8)
       WHERE {{H0}} AND carbon IS NOT NULL AND NOT isnan(carbon)
       GROUP BY h0, h8
+      HAVING sum(carbon) > 0
     ),
     d AS (
-      SELECT p8.plot, sum(p8.n * coalesce(c.t_per_ha, 0)) / sum(p8.n) AS t_per_ha
+      SELECT p8.plot,
+             sum(p8.n * c.t_per_ha) / nullif(sum(p8.n) FILTER (WHERE c.t_per_ha IS NOT NULL), 0) AS t_per_ha,
+             coalesce(sum(p8.n) FILTER (WHERE c.t_per_ha IS NOT NULL), 0) / sum(p8.n) AS mapped_share
       FROM p8 LEFT JOIN c USING (h0, h8)
       GROUP BY p8.plot
     ),
     s AS (SELECT plot, polygon_ha, loss_after_cutoff_ha, tonnes, status FROM ({{SCREEN}}))
     SELECT s.plot,
            round(d.t_per_ha, 0) AS carbon_t_per_ha,
+           round(100 * d.mapped_share, 0) AS carbon_mapped_pct,
            round(d.t_per_ha * s.polygon_ha, 0) AS carbon_t,
            round(d.t_per_ha * s.loss_after_cutoff_ha, 0) AS carbon_on_loss_t,
            s.tonnes,
@@ -3364,7 +3384,8 @@ data:
            sum(carbon_t) OVER () AS total_carbon_t,
            sum(carbon_on_loss_t) OVER () AS total_carbon_on_loss_t,
            round(sum(carbon_on_loss_t) FILTER (WHERE tonnes IS NOT NULL) OVER () * 44 / 12 * 1000 / {{AMORT}}
-                 / nullif(sum(tonnes) OVER (), 0), 1) AS total_co2_kg_per_t
+                 / nullif(sum(tonnes) FILTER (WHERE carbon_on_loss_t IS NOT NULL) OVER (), 0), 1) AS total_co2_kg_per_t,
+           count(*) FILTER (WHERE carbon_t_per_ha IS NULL) OVER () AS plots_without_carbon
     FROM ({{CARBON}})
     ORDER BY carbon_on_loss_t DESC, plot
   screen--sql--context_plots.sql: |
