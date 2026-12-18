@@ -1781,7 +1781,9 @@ data:
                 }, 0);
             });
 
-            const isUpload = (subject) => plots && subject?.kind === 'plots' && String(subject?.id || '').startsWith('poly:') && subject?.name !== 'Drawn area';
+            // glen gives an uploaded file the id poly:… when the browser fills its cells,
+            // and up:… when it is stored on the query server (glen v5.7.0, storage "server").
+            const isUpload = (subject) => plots && subject?.kind === 'plots' && /^(poly|up):/.test(String(subject?.id || '')) && subject?.name !== 'Drawn area';
 
             ctx.reportToken('PLOTS', ({ subject }) => (isUpload(subject)
                 ? plots.sql
