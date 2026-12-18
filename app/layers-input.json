@@ -1185,6 +1185,13 @@
           "format": "num1"
         },
         {
+          "type": "number",
+          "query": "plots",
+          "field": "plots_without_carbon",
+          "label": "Plots with no carbon data",
+          "format": "int"
+        },
+        {
           "type": "plot-colour",
           "query": "plots",
           "title": "Plots on the map",
@@ -1225,6 +1232,11 @@
               "format": "int"
             },
             {
+              "field": "carbon_mapped_pct",
+              "label": "Share of plot with carbon data (%)",
+              "format": "int"
+            },
+            {
               "field": "carbon_t",
               "label": "t C on plot",
               "format": "int"
@@ -1247,7 +1259,7 @@
           ]
         }
       ],
-      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so a plot on land that was already farmland or plantation in 2018 reads zero. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
+      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its mapped cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so land that was already farmland or plantation in 2018 has no carbon value. A plot with no mapped cell shows a dash, not zero, and is left out of the per-tonne total; a plot partly mapped takes the density of its mapped cells, and the table gives the share of the plot with carbon data. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
     }
   ],
   "collections": [
