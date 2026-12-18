@@ -1694,7 +1694,10 @@ data:
             let plots = null;
             const setPlots = (features, name) => {
                 const seen = new Map();
+                // __feature is the feature's place in the file, counted from 1, as
+                // geo-query numbers the features of a file stored on the query server.
                 const feats = features
+                    .map((f, i) => (f ? { ...f, properties: { ...f.properties, __feature: i + 1 } } : f))
                     .filter(f => f?.geometry && (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon'))
                     .map((f, i) => {
                         let id = pick(f.properties, ID_COLUMNS) || `Plot ${i + 1}`;
@@ -1710,6 +1713,8 @@ data:
                     features: feats,
                     name,
                     sql: grouped.sql,
+                    // Each plot's features in the stored file, for {{PLOTS}} read by path.
+                    featureMap: `SELECT * FROM (VALUES ${feats.map(f => `(${f.properties.__feature}, ${sqlText(f.properties.__plot)})`).join(', ')}) t(feature, grp)`,
                     h0: h0Filter(feats),
                     h0_50km: h0Filter50km(feats),
                     attrs: typedAttrs(`SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`),
@@ -1737,8 +1742,11 @@ data:
                 try {
                     const res = await fetch(href);
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    const geojson = await res.json();
-                    window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, displayName: name } }));
+                    const text = await res.text();
+                    const geojson = JSON.parse(text);
+                    // With the file's text glen stores it as given, so its feature
+                    // numbers match the plots'.
+                    window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson, text, displayName: name } }));
                     // An upload brings the map to its file; the examples do the same.
                     if (plots) plotMap.zoomTo(plots.features, plots.features.map(f => f.properties.__plot));
                 } catch (err) {
@@ -1785,8 +1793,22 @@ data:
             // and up:… when it is stored on the query server (glen v5.7.0, storage "server").
             const isUpload = (subject) => plots && subject?.kind === 'plots' && /^(poly|up):/.test(String(subject?.id || '')) && subject?.name !== 'Drawn area';
 
+            // A file stored on the query server (an up:… subject) is read there by
+            // path, so a query carries the path and one row per plot rather than
+            // every plot's outline, which kept large uploads under nginx's request
+            // limit (#1). A file filled in the browser sends the outlines.
+            const storedPath = (subject) => {
+                if (!String(subject?.id || '').startsWith('up:')) return null;
+                const m = /read_parquet\('(s3:\/\/[^'\s]+\.parquet)'\)/.exec(String(subject?.shape || ''));
+                return m ? m[1] : null;
+            };
+            const plotsSql = (subject) => {
+                const path = storedPath(subject);
+                if (!path) return plots.sql;
+                return `SELECT DISTINCT s.h0::UBIGINT AS h0, s.h8::UBIGINT AS h8, s.h10::UBIGINT AS h10, m.grp FROM read_parquet(${sqlText(path)}) s JOIN (${plots.featureMap}) m USING (feature) WHERE s.h10 IS NOT NULL`;
+            };
             ctx.reportToken('PLOTS', ({ subject }) => (isUpload(subject)
-                ? plots.sql
+                ? plotsSql(subject)
                 : "SELECT h0, h8, h10, 'Drawn area' AS grp FROM ({{SHAPE}})"));
             ctx.reportToken('H0', ({ subject }) => (isUpload(subject) ? plots.h0 : 'TRUE'));
             ctx.reportToken('H0_50KM', ({ subject }) => (isUpload(subject) ? plots.h0_50km : 'TRUE'));
