@@ -40,7 +40,7 @@ Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. La
 
 ## Deployment
 
-The landing page is served at https://nature-policy.nrp-nautilus.io and the app at https://nature-policy.nrp-nautilus.io/screen/, from the `schmidtdse` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `duckdb-mcp` query server in the same namespace and attaches the `public` token from the `duckdb-mcp-tokens` Secret. The chat uses the visitor's own OpenRouter key. The repository is private, so the site's files reach the pod in the `nature-policy-content` ConfigMap. After a change to `app/` or `landing/`:
+The landing page is served at https://nature-policy.nrp-nautilus.io and the app at https://nature-policy.nrp-nautilus.io/screen/, from the `schmidtdse` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `duckdb-mcp` query server in the same namespace and attaches the `public` token from the `duckdb-mcp-tokens` Secret. It proxies `/api/llm` to `open-llm-proxy` in the same namespace with the namespace's public-tier key, so the chat offers the proxy's public models and visitors need no key of their own. The repository is private, so the site's files reach the pod in the `nature-policy-content` ConfigMap. After a change to `app/` or `landing/`:
 
 ```sh
 bash scripts/generate-configmap.sh

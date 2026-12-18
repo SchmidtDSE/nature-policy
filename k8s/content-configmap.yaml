@@ -1867,10 +1867,6 @@ data:
           }
         ]
       },
-      "llm": {
-        "user_provided": true,
-        "default_endpoint": "https://openrouter.ai/api/v1"
-      },
       "welcome": {
         "message": "Upload a GeoJSON file of plot polygons in the Screen tab, or try the example plots. Ask me what the results mean, or to change an assumption.",
         "examples": [
