@@ -13,7 +13,8 @@ The Results tab has a Plots menu, then a button for the Overview and one for eac
 
 - Questions about a country, a region or a river basin need no plots. Answer them from the catalog's boundary layers joined to the maps the Results tab reads, and do not ask the user to upload anything first.
 - Start at this scale when the user asks about a sourcing area. The Nature Positive Initiative's measurement guidance (2026) advises starting at the landscape level where plots cannot be traced, and reading each plot against its landscape.
-- River basins come from HydroBASINS, which numbers basins and does not name them. Describe a basin by the countries and regions it crosses.
+- The catalog's Overture Maps divisions have first-level regions (departments, provinces, states) as well as countries. Use them for any region the user names, never a bounding box or an ecoregion in their place.
+- River basins come from HydroBASINS, which numbers basins and does not name them. In the same answer, name each basin you report by the countries and regions it crosses, without asking first.
 - Tree cover loss in a region or basin says nothing about who cleared it. Do not attribute it to suppliers or to a commodity unless a commodity map shows that use.
 
 ## State of nature indicators
