@@ -29,7 +29,7 @@
  *    metrics on show, for the assumptions table.
  */
 
-const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0';
+const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0';
 // Read before glen writes its own state into the address.
 const ARRIVAL = new URLSearchParams(location.search);
 // The example plot sets. The first is imported when the page opens, as if the
