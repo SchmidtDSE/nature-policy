@@ -1,12 +1,12 @@
 # Open plot screen
 
-This repository holds an academic prototype for screening plots of land against open global maps, and the plan it comes from. A user uploads plot polygons and gets, for each plot, tree cover loss after the EU Deforestation Regulation cutoff of 31 December 2020, the deforestation in its landscape that LandGriffon's method would attribute to it, overlap with protected areas, Key Biodiversity Areas and Indigenous and community lands, carbon stock, and two biodiversity footprints (GLOBIO mean species abundance and UNEP GLAM 1.0). Every query, dataset and assumption is shown in the app, and the assumptions can be changed there. Each section is one framework for reporting on nature, and states the question it answers, so the app shows how the frameworks ask different questions of the same maps.
+This repository holds an academic prototype that explains the frameworks banks, investors and companies use to report on nature, one framework at a time, on a set of farm plots, and the plan it comes from. The frameworks are the EU Deforestation Regulation (EUDR), the TNFD's LEAP approach, ESRS E4, the UN System of Environmental-Economic Accounting (SEEA), GLOBIO mean species abundance (MSA), UN GLAM and the GHG Protocol's land sector guidance. Each has its own tab, which says what the framework asks, which data it draws on, how it turns them into its numbers for the plots, what it assumes, what it cannot tell you and where the result goes. The data layers themselves, such as tree cover loss, species and protected areas, are explored in the lab's global app (https://global.nrp-nautilus.io); here they are inputs that a framework uses. Every query, dataset and assumption is shown in the app, and the assumptions can be changed there.
 
 The results are not a compliance certification, an audit or legal advice. `plan.md` sets out why we are building this, what it covers and what it does not yet cover.
 
 ## Application
 
-`app/` is a GLEN v5 application (SchmidtDSE/glen v5.7.0). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the map of plots coloured by the chosen metric and the GLAM factor table.
+`app/` is a GLEN v5 application (SchmidtDSE/glen v5.9.0). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the framework tabs, the map of plots coloured by the framework on view and the GLAM factor table.
 
 The queries run on the lab's geo-query server on NRP, and they read public H3-indexed parquet files from the lab's data catalog. The uploaded file is stored in the query server's private bucket (geo-query's `/uploads` route), never in public storage, and the plots' coordinates also travel inside the SQL of each query.
 
@@ -21,16 +21,17 @@ Then open http://localhost:8000/screen/, and accept the notice. The 13 invented 
 
 ## Methods
 
-| Metric | Data | Resolution |
-|---|---|---|
-| Deforestation since 2020 | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
-| Land rights check, with Deforestation since 2020 | WDPA, LandMark | H3 resolutions 9 and 10 |
-| Deforestation in the landscape | Hansen Global Forest Change v1.13 and Copernicus land cover 2019 | H3 resolution 6 to 9, over about 50 km |
-| Biodiversity intactness | GLOBIO 4 MSA 2015 | H3 resolution 8 |
-| Potential species loss | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
-| Carbon emissions | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
+| Tab | Kind | Data | Resolution |
+|---|---|---|---|
+| EUDR | Rule | Hansen Global Forest Change v1.13; WDPA and LandMark for the land rights check | H3 resolution 8, about 74 ha; 9 and 10 for land rights |
+| TNFD LEAP | Reporting process | The land rights check for Locate; the other tabs for Evaluate; ENCORE once it is in the catalog (SchmidtDSE/geo-workflows#1190) | As the tabs it draws on |
+| ESRS E4 | Reporting standard | Datapoints from the EUDR, GLOBIO MSA and UN GLAM tabs | As those tabs |
+| UN SEEA | Accounting standard | Extent from Hansen tree cover, condition from GLOBIO MSA | H3 resolution 8 |
+| GLOBIO MSA | Metric model | GLOBIO 4 MSA 2015 | H3 resolution 8 |
+| UN GLAM | Metric model | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
+| GHG land sector | Reporting standard with models | Carbon: Conservation International vulnerable, irrecoverable and manageable carbon 2018. Landscape: Hansen Global Forest Change v1.13 and Copernicus land cover 2019 | H3 resolution 8; 6 to 9 over about 50 km for the landscape |
 
-Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Results tab opens on an Overview that compares every metric on each plot, and shows one metric at a time when one is chosen; `?metric=msa` opens on one. The map colours the plots by the metric on view. Every metric runs, unless the reader leaves out the land rights check and Carbon, which use data licensed for non-commercial use only. Each metric's text sets out what it asks, what was observed, what was modelled, what was assumed, what it cannot tell you and where it goes in a disclosure, and the Overview says which kind of framework each is and where its number goes (#24). `app/guide.html` covers getting started, commercial use and limits. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
+Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Results tab shows one framework at a time, as tabs. The Overview tab comes first: it says which kind of thing each framework is (a rule, a reporting standard or a metric model), what each gives for the plots, and compares their numbers on each plot. `?metric=leap` opens on one tab. The map colours the plots by the number of the tab on view. Every tab's queries run, unless the reader leaves out the land rights check and Carbon, which use data licensed for non-commercial use only. The design is in #24. `app/guide.html` covers getting started, commercial use and limits. If the upload has an annual volume per plot, in a column such as `tonnes`, the EUDR, GLOBIO MSA, UN GLAM and GHG land sector tabs also report results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
 
 Each section's Method panel in the app shows its SQL with the current settings filled in. The forest layers stand in for the EU reference map (JRC Global Forest Cover 2020) until it is in the catalog (boettiger-lab/geo-workflows#1152).
 
