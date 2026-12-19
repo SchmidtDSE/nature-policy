@@ -15,6 +15,7 @@ The Results tab has a Plots menu, then a button for the Overview and one for eac
 - Start at this scale when the user asks about a sourcing area. The Nature Positive Initiative's measurement guidance (2026) advises starting at the landscape level where plots cannot be traced, and reading each plot against its landscape.
 - The catalog's Overture Maps divisions have first-level regions (departments, provinces, states) as well as countries. Use them for any region the user names, never a bounding box or an ecoregion in their place.
 - River basins come from HydroBASINS, which numbers basins and does not name them. In the same answer, name each basin you report by the countries and regions it crosses, without asking first.
+- Report river basins at HydroBASINS level 6, the finest level in the catalog, and do not compare other levels unless the user asks. The Nature Positive guidance suggests levels 8 to 12 for a landscape, which the catalog does not have, so say that level 6 basins are larger than the guidance suggests.
 - Tree cover loss in a region or basin says nothing about who cleared it. Do not attribute it to suppliers or to a commodity unless a commodity map shows that use.
 
 ## State of nature indicators
