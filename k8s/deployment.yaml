@@ -76,7 +76,10 @@ spec:
         - sh
         - -ceu
         - |
-          git clone -q --depth 1 https://github.com/SchmidtDSE/nature-policy.git /tmp/repo
+          # Only landing/ and app/ are fetched: sources/ holds large PDFs the site does not serve.
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/SchmidtDSE/nature-policy.git /tmp/repo
+          git -C /tmp/repo sparse-checkout set landing app
+          git -C /tmp/repo checkout -q
           rm -rf /tmp/repo/landing/render
           cp -r /tmp/repo/landing/. /html/
           mkdir -p /html/screen

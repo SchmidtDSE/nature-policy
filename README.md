@@ -2,6 +2,8 @@
 
 This repository holds an academic prototype that explains the frameworks banks, investors and companies use to report on nature, one framework at a time, on a set of farm plots, and the plan it comes from. The frameworks are the EU Deforestation Regulation (EUDR), the TNFD's LEAP approach, ESRS E4, the UN System of Environmental-Economic Accounting (SEEA), GLOBIO mean species abundance (MSA), UN GLAM and the GHG Protocol's land sector guidance. Each has its own tab, which says what the framework asks, which data it draws on, how it turns them into its numbers for the plots, what it assumes, what it cannot tell you and where the result goes. The data layers themselves, such as tree cover loss, species and protected areas, are explored in the lab's global app (https://global.nrp-nautilus.io); here they are inputs that a framework uses. Every query, dataset and assumption is shown in the app, and the assumptions can be changed there.
 
+The technical guidance the app follows is the Nature Positive Initiative's State of Nature Indicators and Metrics (2026, CC BY 4.0). The framework, the Initial Measurement Guidance and the Technical Output Report are in `sources/nature-positive/`, with their text by page and `NOTES.md`, which sets out what they require and what that means for this app.
+
 The results are not a compliance certification, an audit or legal advice. `plan.md` sets out why we are building this, what it covers and what it does not yet cover.
 
 ## Application
