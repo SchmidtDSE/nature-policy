@@ -67,7 +67,7 @@
     "byline": "Boettiger Lab, UC Berkeley. Academic research tool, not a compliance certification or legal advice.",
     "citation": "Boettiger Lab. {app}: {title}. Report generated {date}. {url}",
     "section_menu": {
-      "label": "Metrics"
+      "label": "Frameworks"
     }
   },
   "tokens": {
@@ -433,22 +433,18 @@
       "in_menu": false,
       "cards": [
         {
-          "type": "text",
-          "html": "<p>This app explains the frameworks that banks, investors and companies use to report on nature, on a set of farm plots. Each metric below shows what it asks, what a satellite actually saw, what a model added, what was assumed, what the number cannot tell you and where it goes in a disclosure.</p><p>The frameworks are not one kind of thing. A <strong>rule</strong>, the EU Deforestation Regulation, says what a company must prove about each plot. <strong>Reporting standards</strong>, the TNFD recommendations, ESRS E4 and E1, the UN System of Environmental-Economic Accounting (SEEA) and the GHG Protocol, say what to report and where. <strong>Metric models</strong>, GLOBIO mean species abundance, UN GLAM, carbon maps and landscape attribution, turn maps into one number. A rule gives a verdict to check and a model gives an estimate, so compare them with care.</p>"
-        },
-        {
           "type": "metric-picker"
         }
       ]
     },
     {
       "id": "compare",
-      "label": "Comparison of metrics",
+      "label": "Overview of the frameworks",
       "in_menu": false,
       "cards": [
         {
           "type": "text",
-          "html": "<p>Each row is a plot and each column a metric, coloured as that metric colours the map. Deforestation shows its class, and the other metrics show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the metrics disagree, because each answers a different question. Click a column heading to open that metric.</p><p><strong>The TNFD sequence.</strong> The TNFD asks a company to work through four steps it calls LEAP. <em>Locate</em> finds where the company meets nature: the plots, and whether they fall in protected areas, Key Biodiversity Areas or Indigenous lands. The ecology of those places is in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app, and the land rights check in the Deforestation tab covers what the EUDR asks about them. <em>Evaluate</em> estimates the pressure on nature: the landscape, intactness and species footprints. <em>Assess</em> turns those into risks, of which losing access to the EU market under the EUDR is the most direct. <em>Prepare</em> reports them, under ESRS E4 for biodiversity and E1 for emissions.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Metric</th><th>Kind</th><th>Where the number goes</th></tr></thead><tbody><tr><td>Deforestation since 2020</td><td>Rule</td><td>The EUDR due diligence statement. In SEEA, the extent account of forest.</td></tr><tr><td>Deforestation in the landscape</td><td>Metric model</td><td>Statistical land use change in the GHG Protocol Land Sector and Removals Guidance, where plots cannot be traced.</td></tr><tr><td>Biodiversity intactness</td><td>Metric model</td><td>Corporate and financial biodiversity footprints, ESRS E4 and TNFD metrics on ecosystem condition, and the SEEA condition account.</td></tr><tr><td>Potential species loss</td><td>Metric model</td><td>Life cycle assessment and product footprints.</td></tr><tr><td>Carbon emissions</td><td>Metric model</td><td>Scope 3 land use change emissions under the GHG Protocol and ESRS E1, SBTi FLAG targets, and the SEEA carbon account.</td></tr></tbody></table><p>The SEEA cells are our reading of where each metric fits, not a mapping published by the frameworks. A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low: comparing cocoa with oil palm per tonne compares their yields as much as their land.</p>"
+          "html": "<p>This app explains the frameworks that banks, investors and companies use to report on nature, one framework per tab, using the same farm plots in every tab. Each tab says what its framework asks, which data it draws on, how it turns them into its numbers for these plots, what it assumes, what it cannot tell you and where the result goes next. The data layers themselves, tree cover loss, species ranges and protected areas, are explored in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p>The frameworks are not one kind of thing. A <strong>rule</strong>, the EU Deforestation Regulation, says what a company must prove about each plot. <strong>Reporting standards</strong>, the TNFD recommendations, ESRS E4, the UN System of Environmental-Economic Accounting (SEEA) and the GHG Protocol, say what to report and where. <strong>Metric models</strong>, GLOBIO mean species abundance and UN GLAM, turn maps into one number. A rule gives a verdict to check and a model gives an estimate, so compare them with care.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Framework</th><th>Kind</th><th>What it gives for these plots</th></tr></thead><tbody><tr><td>EUDR</td><td>Rule</td><td>A check on each plot: tree cover loss after 2020, and land rights.</td></tr><tr><td>TNFD LEAP</td><td>Reporting process</td><td>The order of work, Locate, Evaluate, Assess and Prepare, which draws on every other tab.</td></tr><tr><td>ESRS E4</td><td>Reporting standard</td><td>The biodiversity datapoints a company under EU law discloses.</td></tr><tr><td>UN SEEA</td><td>Accounting standard</td><td>Extent and condition accounts, whose terms the other standards borrow.</td></tr><tr><td>GLOBIO MSA</td><td>Metric model</td><td>Intact land lost on the plots, in hectares.</td></tr><tr><td>UN GLAM</td><td>Metric model</td><td>Potential species loss from the land use, in PDF·yr.</td></tr><tr><td>GHG land sector</td><td>Reporting standard with models</td><td>Emissions from land use change, for Scope 3 and ESRS E1.</td></tr></tbody></table><p>The table below has a row for each plot and a column for each number a tab computes, coloured as that tab colours the map. EUDR shows its class, and the other columns show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the frameworks disagree, because each answers a different question. Click a column heading to open its tab.</p><p>A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low: comparing cocoa with oil palm per tonne compares their yields as much as their land.</p>"
         },
         {
           "type": "metric-compare"
@@ -457,7 +453,7 @@
     },
     {
       "id": "eudr",
-      "label": "Deforestation since 2020",
+      "label": "EU Deforestation Regulation",
       "color": "#b3261e",
       "queries": {
         "plots": {
@@ -738,6 +734,18 @@
       "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. The plot share of its cells is the plot's area over the area of the resolution-8 cells it touches. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume. Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload."
     },
     {
+      "id": "leap",
+      "label": "TNFD LEAP",
+      "color": "#00695c",
+      "method": "LEAP is the sequence of the TNFD recommendations. This tab shows the data each step would draw on for these plots. It is not an assessment of any company.",
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> Where does a company meet nature through these plots, what does it depend on and affect there, which risks follow, and what should it disclose?</p><p><strong>Kind.</strong> A reporting process. The Taskforce on Nature-related Financial Disclosures (TNFD) sets out four steps it calls LEAP and a set of metrics to disclose. LEAP makes no number of its own: it says which numbers to gather, in what order, and why.</p><p><strong>Locate.</strong> Where the business meets nature, and whether those places are sensitive. Here that is the plots, and whether they fall in protected areas or on Indigenous and community lands, in the check below. The species and Key Biodiversity Areas of those places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p><strong>Evaluate.</strong> What the business depends on from nature, such as water and pollination, and the pressures it puts on nature. Dependencies come from the ENCORE knowledge base, which is not yet in this app. The pressures are the land use change and footprints in the EUDR, GLOBIO MSA and UN GLAM tabs.</p><p><strong>Assess.</strong> Which dependencies and pressures become risks or opportunities for the business. For these commodities the most direct risk is losing access to the EU market under the EUDR.</p><p><strong>Prepare.</strong> What to disclose and where. The TNFD core metrics include land use change and the area of land under management. A company under EU law reports the same numbers under ESRS E4, in its own tab.</p><p><strong>What it cannot tell you.</strong> LEAP is a company’s own assessment, and which risks matter depends on its business. This tab shows the data steps, not their outcome.</p>"
+        }
+      ]
+    },
+    {
       "id": "rights",
       "label": "Land rights and protected areas",
       "color": "#6a1b9a",
@@ -805,6 +813,475 @@
         }
       ],
       "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0."
+    },
+    {
+      "id": "esrs",
+      "label": "ESRS E4 biodiversity and ecosystems",
+      "color": "#283593",
+      "queries": {
+        "datapoints": {
+          "file": "sql/esrs_table.sql"
+        }
+      },
+      "method": "Each datapoint is taken from the tab that computes it, which states its assumptions. The datapoint names are our reading of disclosure E4-5, not its wording.",
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> What must a company under EU law report about biodiversity and ecosystems?</p><p><strong>Kind.</strong> A reporting standard. ESRS E4 is the European Sustainability Reporting Standard on biodiversity and ecosystems, under the Corporate Sustainability Reporting Directive. A company reports it when its materiality assessment finds biodiversity material.</p><p><strong>What it asks.</strong> Disclosure E4-5 asks for impact metrics: land use change, and the number and area of sites in or near biodiversity-sensitive areas. It does not prescribe a method, so footprints such as mean species abundance or GLAM may be reported as entity-specific metrics.</p><p><strong>For these plots.</strong> The table gives each datapoint and the tab its number comes from. Sites in or near sensitive areas come from the land rights check in the EUDR and TNFD LEAP tabs.</p><p><strong>What it cannot tell you.</strong> The standard says what to report, not whether the number is good or bad. Emissions from land use change are reported under ESRS E1, in the GHG land sector tab.</p>"
+        },
+        {
+          "type": "table",
+          "query": "datapoints",
+          "columns": [
+            {
+              "field": "disclosure",
+              "label": "Disclosure"
+            },
+            {
+              "field": "datapoint",
+              "label": "Datapoint"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "unit",
+              "label": "Unit"
+            },
+            {
+              "field": "source",
+              "label": "From the tab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seea",
+      "label": "UN SEEA ecosystem accounts",
+      "color": "#5d4037",
+      "queries": {
+        "accounts": {
+          "file": "sql/seea_table.sql"
+        }
+      },
+      "method": "The entries are our reading of the SEEA accounts applied to a set of plots. A compiled account covers a whole area by ecosystem type.",
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How much of each ecosystem is there, in what condition, and how is that changing?</p><p><strong>Kind.</strong> An accounting standard. The UN System of Environmental-Economic Accounting Ecosystem Accounting, adopted in 2021, is written for national statistics. It keeps an extent account of the area of each ecosystem type, a condition account of indicators of its state, and accounts of the services it provides. TNFD and ESRS borrow its terms.</p><p><strong>Observed.</strong> Tree canopy area and its loss, from Hansen Global Forest Change, as in the EUDR tab.</p><p><strong>Modelled.</strong> Mean species abundance from GLOBIO, used as a condition indicator.</p><p><strong>What it cannot tell you.</strong> Tree canopy is not an ecosystem type in the SEEA’s typology, and a real extent account classifies every hectare of an area, not a set of plots. The services accounts need data on water, pollination and other services that this app does not have.</p>"
+        },
+        {
+          "type": "table",
+          "query": "accounts",
+          "columns": [
+            {
+              "field": "account",
+              "label": "Account"
+            },
+            {
+              "field": "entry",
+              "label": "Entry"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "unit",
+              "label": "Unit"
+            },
+            {
+              "field": "source",
+              "label": "From the tab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msa",
+      "label": "GLOBIO mean species abundance",
+      "color": "#2e7d32",
+      "queries": {
+        "plots": {
+          "file": "sql/footprint_table.sql"
+        },
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'msa')"
+      },
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How much of the original nature on these plots is left, on a scale from 0 (none) to 1 (untouched)?</p><p><strong>Kind.</strong> A metric model: mean species abundance (MSA) from GLOBIO 4, the model of the PBL Netherlands Environmental Assessment Agency.</p><p><strong>Observed.</strong> Nothing on the plot itself. GLOBIO starts from global maps of land use, roads, nitrogen deposition, hunting pressure and climate change in 2015, several of them modelled in turn.</p><p><strong>Modelled.</strong> Each pressure lowers species abundance by an amount fitted to hundreds of field studies around the world, and the effects are multiplied. MSA is the abundance of the species of the undisturbed ecosystem, relative to that ecosystem. The loss is the plot’s area times one minus MSA, in hectares of intact nature lost (MSA·ha, where 100 MSA·ha is one MSA·km²).</p><p><strong>Assumed.</strong> The 2015 map and the species group in Settings.</p><p><strong>What it cannot tell you.</strong> It is a model’s estimate for a typical place under these pressures, not a survey of the plot, and it does not say which species are affected. The map is from 2015, so a plot cleared after 2020 shows the abundance it had before. The map is read on hexagons of about 74 ha.</p><p><strong>Where it goes.</strong> Corporate and financial biodiversity footprints such as the Global Biodiversity Score report MSA·km². The Nature Positive Initiative’s state of nature guidance lists MSA as an early-stage measure of ecosystem condition, and in SEEA it is a condition indicator.</p>"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_msa_loss_ha",
+          "label": "MSA loss in hectares of intact land",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_msa_m2_per_t",
+          "label": "MSA loss per tonne in square metres",
+          "format": "num1"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "field": "msa_loss_share",
+          "label": "Share of mean species abundance lost",
+          "popup": [
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "msa",
+              "label": "Mean species abundance"
+            },
+            {
+              "field": "msa_loss_ha",
+              "label": "MSA loss (ha)"
+            },
+            {
+              "field": "msa_m2_per_t",
+              "label": "MSA loss per tonne (m²)"
+            }
+          ],
+          "section": "msa"
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "msa",
+              "label": "MSA"
+            },
+            {
+              "field": "msa_loss_ha",
+              "label": "MSA loss (ha)",
+              "format": "num1"
+            },
+            {
+              "field": "msa_m2_per_t",
+              "label": "MSA loss per tonne (m²)",
+              "format": "num1"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
+            }
+          ]
+        }
+      ],
+      "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. MSA is the mean abundance of original species relative to their abundance in undisturbed land, so MSA loss is in hectare-equivalents of intact land lost. It counts only losses against that reference and does not observe species on the plot. MSA loss per tonne divides one year of occupation by the plot's annual volume, so it is not amortised."
+    },
+    {
+      "id": "glam",
+      "label": "UN GLAM potential species loss",
+      "color": "#00796b",
+      "queries": {
+        "plots": {
+          "file": "sql/footprint_table.sql"
+        },
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'glam')"
+      },
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> What share of species could eventually disappear because these plots are farmed for a year?</p><p><strong>Kind.</strong> A metric model: the land use factors of the UN Environment Programme Life Cycle Initiative’s Global Guidance for Life Cycle Impact Assessment (GLAM 1.0, Scherer et al. 2023).</p><p><strong>Observed.</strong> Nothing on the plot itself. The factors come from field studies that count species in each kind of land use, scaled up by the number of species in each ecoregion.</p><p><strong>Modelled.</strong> GLAM gives each ecoregion and land use class a factor: the potentially disappeared fraction of species (PDF) for each square metre farmed for a year. The plot’s footprint is its area times one year times that factor. Regional results count the ecoregion’s own species, in millionths (µPDF·yr). Global results weight them by how rare and threatened they are, in billionths (nPDF·yr).</p><p><strong>Assumed.</strong> The land use class and its intensity, in Settings, which can change the result up to five times. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region.</p><p><strong>What it cannot tell you.</strong> It cannot tell good farming from bad within a class, or which species are on the plot. A potential loss is a long-run tendency, not a count of extinctions.</p><p><strong>Where it goes.</strong> Life cycle assessment and product footprints, where the per-tonne result is the number a product carries.</p>"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_glam_regional_updf",
+          "label": "GLAM regional footprint in µPDF·yr",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_glam_global_npdf",
+          "label": "GLAM global footprint in nPDF·yr",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_glam_regional_npdf_per_t",
+          "label": "GLAM regional footprint per tonne in nPDF·yr",
+          "format": "num1"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "field": "glam_regional_updf_per_ha",
+          "label": "GLAM regional footprint per hectare in µPDF·yr",
+          "popup": [
+            {
+              "field": "class",
+              "label": "GLAM class"
+            },
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "glam_regional_updf",
+              "label": "GLAM regional (µPDF·yr)"
+            },
+            {
+              "field": "glam_global_npdf",
+              "label": "GLAM global (nPDF·yr)"
+            },
+            {
+              "field": "glam_factor",
+              "label": "GLAM factor"
+            },
+            {
+              "field": "glam_regional_npdf_per_t",
+              "label": "GLAM regional per tonne (nPDF·yr)"
+            }
+          ],
+          "section": "glam"
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "class",
+              "label": "GLAM class"
+            },
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "glam_regional_updf",
+              "label": "GLAM regional (µPDF·yr)"
+            },
+            {
+              "field": "glam_global_npdf",
+              "label": "GLAM global (nPDF·yr)"
+            },
+            {
+              "field": "glam_factor",
+              "label": "GLAM factor"
+            },
+            {
+              "field": "glam_regional_npdf_per_t",
+              "label": "GLAM regional per tonne (nPDF·yr)",
+              "format": "num1"
+            },
+            {
+              "field": "glam_global_ppdf_per_t",
+              "label": "GLAM global per tonne (pPDF·yr)",
+              "format": "num1"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
+            }
+          ]
+        }
+      ],
+      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
+    },
+    {
+      "id": "ghg",
+      "label": "GHG Protocol land sector",
+      "color": "#37474f",
+      "method": "The two methods below follow the GHG Protocol Land Sector and Removals Guidance. Each states its own assumptions.",
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How much carbon dioxide does the land use behind these products emit?</p><p><strong>Kind.</strong> A reporting standard with metric models. The GHG Protocol Land Sector and Removals Guidance says how a company counts emissions from land use change in its Scope 3, SBTi FLAG sets targets on them, and ESRS E1 asks for them.</p><p><strong>Two methods.</strong> When the plot is known, direct land use change counts the carbon on land cleared there, as in Carbon on the plots below. When it is not, statistical land use change shares the deforestation of the surrounding landscape among its farmland, as in Deforestation in the landscape below.</p><p><strong>Why it is here.</strong> Climate is not nature, but the same deforestation counts in both, and carbon numbers look more observed than they are: the carbon on a plot comes from a biomass model, not a measurement.</p>"
+        }
+      ]
+    },
+    {
+      "id": "carbon",
+      "label": "Carbon on the plots",
+      "color": "#795548",
+      "queries": {
+        "plots": {
+          "file": "sql/carbon_table.sql"
+        },
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'carbon')"
+      },
+      "cards": [
+        {
+          "type": "text",
+          "html": "<p><strong>Question.</strong> How much carbon is stored on the plots, and how much CO₂ would the tree cover lost after 2020 release, per tonne of product?</p><p><strong>Kind.</strong> A metric model feeding a reporting standard. Carbon looks like a satellite reading, but the number is modelled at every step.</p><p><strong>Observed.</strong> Satellite radar and lidar maps of plant biomass, and soil carbon maps built from soil samples, behind Conservation International’s carbon maps.</p><p><strong>Modelled.</strong> Conservation International turns these into tonnes of carbon per hectare in 2018 (Noon et al. 2022), and splits it into carbon that land use can affect (manageable), the part a typical conversion would release (vulnerable), and the part of that which could not recover by 2050 (irrecoverable). The emissions are that density times the hectares lost found by the deforestation check, times 44/12 to convert carbon to CO₂.</p><p><strong>Assumed.</strong> The carbon pool in Settings, the 2018 density for every year, that all of it is released when tree cover is lost, and 20 years of amortisation before dividing by annual volume.</p><p><strong>What it cannot tell you.</strong> It is not a carbon inventory of the plot. Where the maps have no value the plot shows no data, not zero, which is common outside natural ecosystems. The carbon maps are licensed for non-commercial use only.</p><p><strong>Where it goes.</strong> Land use change emissions in a company’s Scope 3 inventory under the GHG Protocol Land Sector and Removals Guidance and ESRS E1, progress toward Science Based Targets initiative FLAG targets, and the carbon account of SEEA.</p>"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_carbon_t",
+          "label": "Tonnes of carbon on the plots",
+          "format": "int"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_carbon_on_loss_t",
+          "label": "Tonnes of carbon on land lost after 2020",
+          "format": "int"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_co2_kg_per_t",
+          "label": "CO₂ from loss after 2020 per tonne in kilograms",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "plots_without_carbon",
+          "label": "Plots with no carbon data",
+          "format": "int"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "ramp",
+          "field": "carbon_t_per_ha",
+          "label": "Tonnes of carbon per hectare",
+          "popup": [
+            {
+              "field": "carbon_t",
+              "label": "Tonnes of carbon on the plot"
+            },
+            {
+              "field": "carbon_on_loss_t",
+              "label": "Tonnes of carbon on loss after 2020"
+            },
+            {
+              "field": "co2_kg_per_t",
+              "label": "kg CO₂ per tonne"
+            },
+            {
+              "field": "status",
+              "label": "Tree cover loss status"
+            }
+          ],
+          "section": "carbon"
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "carbon_t_per_ha",
+              "label": "t C per ha",
+              "format": "int"
+            },
+            {
+              "field": "carbon_mapped_pct",
+              "label": "Share of plot with carbon data (%)",
+              "format": "int"
+            },
+            {
+              "field": "carbon_t",
+              "label": "t C on plot",
+              "format": "int"
+            },
+            {
+              "field": "carbon_on_loss_t",
+              "label": "t C on loss after 2020",
+              "format": "int"
+            },
+            {
+              "field": "tonnes",
+              "label": "Volume (t per year)",
+              "format": "num1"
+            },
+            {
+              "field": "co2_kg_per_t",
+              "label": "kg CO₂ per tonne",
+              "format": "num1"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
+            }
+          ]
+        }
+      ],
+      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its mapped cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so land that was already farmland or plantation in 2018 has no carbon value. A plot with no mapped cell shows a dash, not zero, and is left out of the per-tonne total; a plot partly mapped takes the density of its mapped cells, and the table gives the share of the plot with carbon data. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
     },
     {
       "id": "landscape",
@@ -944,377 +1421,6 @@
         }
       ],
       "method": "This section rebuilds the deforestation indicator of LandGriffon (Gassert et al. 2023) from the catalog’s layers. Each plot’s landscape is every H3 resolution-6 cell (about 36 km²) within 8 rings of the cells the plot touches, which reaches about 50 km. The factor is the hectares of Hansen tree cover loss in the landscape per year of the window in Settings, divided by the hectares of land use in the landscape, and capped at 1 as LandGriffon caps it. Attributed deforestation is the factor times the plot’s area, because a known plot is its own land footprint. Loss on the plot is the tree cover loss on the plot’s own resolution-8 cells over the same window, per year, as in the EUDR section. LandGriffon differs in two ways. It removes loss in plantations, rotational forestry and fires outside the tropics, and this rebuild counts all tree cover loss, so its factor is higher where plantations are harvested, as in Riau. It divides by non-natural land in the SBTN Natural Lands map, which is not yet in the catalog (geo-workflows#978), so this rebuild divides by Copernicus land cover 2019. Copernicus maps most cocoa, agroforestry and pasture as forest or herbaceous cover, so its cropland alone is far too small a denominator, and the default divides by all land except water and built-up land instead. At the 13 example plots, LandGriffon’s published layer gives 0.003 to 0.005 in Côte d’Ivoire, 0.006 to 0.010 in Riau and about 0.03 in Ucayali, and this rebuild gives 0.006 to 0.009, 0.020 to 0.025 and 0.008 to 0.013 with the default settings. The factor belongs to the landscape: a plot that cleared nothing carries its neighbours’ clearing, and restoring one plot barely changes it. Attributed deforestation per tonne divides the attributed hectares per year by the plot’s annual volume, so nothing is amortised."
-    },
-    {
-      "id": "msa",
-      "label": "Biodiversity intactness",
-      "color": "#2e7d32",
-      "queries": {
-        "plots": {
-          "file": "sql/footprint_table.sql"
-        },
-        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'msa')"
-      },
-      "cards": [
-        {
-          "type": "text",
-          "html": "<p><strong>Question.</strong> How much of the original nature on these plots is left, on a scale from 0 (none) to 1 (untouched)?</p><p><strong>Kind.</strong> A metric model: mean species abundance (MSA) from GLOBIO 4, the model of the PBL Netherlands Environmental Assessment Agency.</p><p><strong>Observed.</strong> Nothing on the plot itself. GLOBIO starts from global maps of land use, roads, nitrogen deposition, hunting pressure and climate change in 2015, several of them modelled in turn.</p><p><strong>Modelled.</strong> Each pressure lowers species abundance by an amount fitted to hundreds of field studies around the world, and the effects are multiplied. MSA is the abundance of the species of the undisturbed ecosystem, relative to that ecosystem. The loss is the plot’s area times one minus MSA, in hectares of intact nature lost (MSA·ha, where 100 MSA·ha is one MSA·km²).</p><p><strong>Assumed.</strong> The 2015 map and the species group in Settings.</p><p><strong>What it cannot tell you.</strong> It is a model’s estimate for a typical place under these pressures, not a survey of the plot, and it does not say which species are affected. The map is from 2015, so a plot cleared after 2020 shows the abundance it had before. The map is read on hexagons of about 74 ha.</p><p><strong>Where it goes.</strong> Corporate and financial biodiversity footprints such as the Global Biodiversity Score report MSA·km². The Nature Positive Initiative’s state of nature guidance lists MSA as an early-stage measure of ecosystem condition, and in SEEA it is a condition indicator.</p>"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_msa_loss_ha",
-          "label": "MSA loss in hectares of intact land",
-          "format": "num1"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_msa_m2_per_t",
-          "label": "MSA loss per tonne in square metres",
-          "format": "num1"
-        },
-        {
-          "type": "plot-colour",
-          "query": "plots",
-          "title": "Plots on the map",
-          "mode": "ramp",
-          "field": "msa_loss_share",
-          "label": "Share of mean species abundance lost",
-          "popup": [
-            {
-              "field": "ecoregion",
-              "label": "Ecoregion"
-            },
-            {
-              "field": "msa",
-              "label": "Mean species abundance"
-            },
-            {
-              "field": "msa_loss_ha",
-              "label": "MSA loss (ha)"
-            },
-            {
-              "field": "msa_m2_per_t",
-              "label": "MSA loss per tonne (m²)"
-            }
-          ],
-          "section": "msa"
-        },
-        {
-          "type": "table",
-          "query": "plots",
-          "columns": [
-            {
-              "field": "plot",
-              "label": "Plot"
-            },
-            {
-              "field": "ecoregion",
-              "label": "Ecoregion"
-            },
-            {
-              "field": "msa",
-              "label": "MSA"
-            },
-            {
-              "field": "msa_loss_ha",
-              "label": "MSA loss (ha)",
-              "format": "num1"
-            },
-            {
-              "field": "msa_m2_per_t",
-              "label": "MSA loss per tonne (m²)",
-              "format": "num1"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "query": "assumptions",
-          "title": "Assumptions",
-          "columns": [
-            {
-              "field": "assumption",
-              "label": "Assumption"
-            },
-            {
-              "field": "value",
-              "label": "Value"
-            },
-            {
-              "field": "basis",
-              "label": "Basis"
-            }
-          ]
-        }
-      ],
-      "method": "MSA loss is each plot's area times one minus GLOBIO 4 mean species abundance in 2015 (Schipper et al. 2020, CC BY 4.0), read at H3 resolution 8. MSA is the mean abundance of original species relative to their abundance in undisturbed land, so MSA loss is in hectare-equivalents of intact land lost. It counts only losses against that reference and does not observe species on the plot. MSA loss per tonne divides one year of occupation by the plot's annual volume, so it is not amortised."
-    },
-    {
-      "id": "glam",
-      "label": "Potential species loss",
-      "color": "#00796b",
-      "queries": {
-        "plots": {
-          "file": "sql/footprint_table.sql"
-        },
-        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'glam')"
-      },
-      "cards": [
-        {
-          "type": "text",
-          "html": "<p><strong>Question.</strong> What share of species could eventually disappear because these plots are farmed for a year?</p><p><strong>Kind.</strong> A metric model: the land use factors of the UN Environment Programme Life Cycle Initiative’s Global Guidance for Life Cycle Impact Assessment (GLAM 1.0, Scherer et al. 2023).</p><p><strong>Observed.</strong> Nothing on the plot itself. The factors come from field studies that count species in each kind of land use, scaled up by the number of species in each ecoregion.</p><p><strong>Modelled.</strong> GLAM gives each ecoregion and land use class a factor: the potentially disappeared fraction of species (PDF) for each square metre farmed for a year. The plot’s footprint is its area times one year times that factor. Regional results count the ecoregion’s own species, in millionths (µPDF·yr). Global results weight them by how rare and threatened they are, in billionths (nPDF·yr).</p><p><strong>Assumed.</strong> The land use class and its intensity, in Settings, which can change the result up to five times. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region.</p><p><strong>What it cannot tell you.</strong> It cannot tell good farming from bad within a class, or which species are on the plot. A potential loss is a long-run tendency, not a count of extinctions.</p><p><strong>Where it goes.</strong> Life cycle assessment and product footprints, where the per-tonne result is the number a product carries.</p>"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_glam_regional_updf",
-          "label": "GLAM regional footprint in µPDF·yr",
-          "format": "num1"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_glam_global_npdf",
-          "label": "GLAM global footprint in nPDF·yr",
-          "format": "num1"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_glam_regional_npdf_per_t",
-          "label": "GLAM regional footprint per tonne in nPDF·yr",
-          "format": "num1"
-        },
-        {
-          "type": "plot-colour",
-          "query": "plots",
-          "title": "Plots on the map",
-          "mode": "ramp",
-          "field": "glam_regional_updf_per_ha",
-          "label": "GLAM regional footprint per hectare in µPDF·yr",
-          "popup": [
-            {
-              "field": "class",
-              "label": "GLAM class"
-            },
-            {
-              "field": "ecoregion",
-              "label": "Ecoregion"
-            },
-            {
-              "field": "glam_regional_updf",
-              "label": "GLAM regional (µPDF·yr)"
-            },
-            {
-              "field": "glam_global_npdf",
-              "label": "GLAM global (nPDF·yr)"
-            },
-            {
-              "field": "glam_factor",
-              "label": "GLAM factor"
-            },
-            {
-              "field": "glam_regional_npdf_per_t",
-              "label": "GLAM regional per tonne (nPDF·yr)"
-            }
-          ],
-          "section": "glam"
-        },
-        {
-          "type": "table",
-          "query": "plots",
-          "columns": [
-            {
-              "field": "plot",
-              "label": "Plot"
-            },
-            {
-              "field": "class",
-              "label": "GLAM class"
-            },
-            {
-              "field": "ecoregion",
-              "label": "Ecoregion"
-            },
-            {
-              "field": "glam_regional_updf",
-              "label": "GLAM regional (µPDF·yr)"
-            },
-            {
-              "field": "glam_global_npdf",
-              "label": "GLAM global (nPDF·yr)"
-            },
-            {
-              "field": "glam_factor",
-              "label": "GLAM factor"
-            },
-            {
-              "field": "glam_regional_npdf_per_t",
-              "label": "GLAM regional per tonne (nPDF·yr)",
-              "format": "num1"
-            },
-            {
-              "field": "glam_global_ppdf_per_t",
-              "label": "GLAM global per tonne (pPDF·yr)",
-              "format": "num1"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "query": "assumptions",
-          "title": "Assumptions",
-          "columns": [
-            {
-              "field": "assumption",
-              "label": "Assumption"
-            },
-            {
-              "field": "value",
-              "label": "Value"
-            },
-            {
-              "field": "basis",
-              "label": "Basis"
-            }
-          ]
-        }
-      ],
-      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
-    },
-    {
-      "id": "carbon",
-      "label": "Carbon emissions",
-      "color": "#795548",
-      "queries": {
-        "plots": {
-          "file": "sql/carbon_table.sql"
-        },
-        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'carbon')"
-      },
-      "cards": [
-        {
-          "type": "text",
-          "html": "<p><strong>Question.</strong> How much carbon is stored on the plots, and how much CO₂ would the tree cover lost after 2020 release, per tonne of product?</p><p><strong>Kind.</strong> A metric model feeding a reporting standard. Carbon looks like a satellite reading, but the number is modelled at every step.</p><p><strong>Observed.</strong> Satellite radar and lidar maps of plant biomass, and soil carbon maps built from soil samples, behind Conservation International’s carbon maps.</p><p><strong>Modelled.</strong> Conservation International turns these into tonnes of carbon per hectare in 2018 (Noon et al. 2022), and splits it into carbon that land use can affect (manageable), the part a typical conversion would release (vulnerable), and the part of that which could not recover by 2050 (irrecoverable). The emissions are that density times the hectares lost found by the deforestation check, times 44/12 to convert carbon to CO₂.</p><p><strong>Assumed.</strong> The carbon pool in Settings, the 2018 density for every year, that all of it is released when tree cover is lost, and 20 years of amortisation before dividing by annual volume.</p><p><strong>What it cannot tell you.</strong> It is not a carbon inventory of the plot. Where the maps have no value the plot shows no data, not zero, which is common outside natural ecosystems. The carbon maps are licensed for non-commercial use only.</p><p><strong>Where it goes.</strong> Land use change emissions in a company’s Scope 3 inventory under the GHG Protocol Land Sector and Removals Guidance and ESRS E1, progress toward Science Based Targets initiative FLAG targets, and the carbon account of SEEA.</p>"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_carbon_t",
-          "label": "Tonnes of carbon on the plots",
-          "format": "int"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_carbon_on_loss_t",
-          "label": "Tonnes of carbon on land lost after 2020",
-          "format": "int"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "total_co2_kg_per_t",
-          "label": "CO₂ from loss after 2020 per tonne in kilograms",
-          "format": "num1"
-        },
-        {
-          "type": "number",
-          "query": "plots",
-          "field": "plots_without_carbon",
-          "label": "Plots with no carbon data",
-          "format": "int"
-        },
-        {
-          "type": "plot-colour",
-          "query": "plots",
-          "title": "Plots on the map",
-          "mode": "ramp",
-          "field": "carbon_t_per_ha",
-          "label": "Tonnes of carbon per hectare",
-          "popup": [
-            {
-              "field": "carbon_t",
-              "label": "Tonnes of carbon on the plot"
-            },
-            {
-              "field": "carbon_on_loss_t",
-              "label": "Tonnes of carbon on loss after 2020"
-            },
-            {
-              "field": "co2_kg_per_t",
-              "label": "kg CO₂ per tonne"
-            },
-            {
-              "field": "status",
-              "label": "Tree cover loss status"
-            }
-          ],
-          "section": "carbon"
-        },
-        {
-          "type": "table",
-          "query": "plots",
-          "columns": [
-            {
-              "field": "plot",
-              "label": "Plot"
-            },
-            {
-              "field": "carbon_t_per_ha",
-              "label": "t C per ha",
-              "format": "int"
-            },
-            {
-              "field": "carbon_mapped_pct",
-              "label": "Share of plot with carbon data (%)",
-              "format": "int"
-            },
-            {
-              "field": "carbon_t",
-              "label": "t C on plot",
-              "format": "int"
-            },
-            {
-              "field": "carbon_on_loss_t",
-              "label": "t C on loss after 2020",
-              "format": "int"
-            },
-            {
-              "field": "tonnes",
-              "label": "Volume (t per year)",
-              "format": "num1"
-            },
-            {
-              "field": "co2_kg_per_t",
-              "label": "kg CO₂ per tonne",
-              "format": "num1"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "query": "assumptions",
-          "title": "Assumptions",
-          "columns": [
-            {
-              "field": "assumption",
-              "label": "Assumption"
-            },
-            {
-              "field": "value",
-              "label": "Value"
-            },
-            {
-              "field": "basis",
-              "label": "Basis"
-            }
-          ]
-        }
-      ],
-      "method": "Carbon density comes from Conservation International's carbon layers (Noon et al. 2022, v2 2025), held as tonnes of carbon per H3 resolution-9 cell and summed to resolution 8 (about 74 ha) for density. A plot takes the mean density of its mapped cells. Carbon on land lost after 2020 is that density times the screen's estimate of hectares lost, using the 2018 stock. The emissions estimate assumes all of that carbon is released, with no regrowth or carbon left in wood products. The data are licensed CC BY-NC 4.0, for non-commercial use only. Conservation International maps carbon in natural ecosystems only, so land that was already farmland or plantation in 2018 has no carbon value. A plot with no mapped cell shows a dash, not zero, and is left out of the per-tonne total; a plot partly mapped takes the density of its mapped cells, and the table gives the share of the plot with carbon data. CO₂ per tonne is the carbon on land lost after the cutoff times 44/12, divided by the amortisation period in Settings and by the plot's annual volume."
     }
   ],
   "collections": [

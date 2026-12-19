@@ -155,9 +155,10 @@ const CSS = `
 .eudr-pick label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .eudr-pick select { font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid #bbb; background: #fff; max-width: 100%; }
 .eudr-pick p { margin: 0; font-size: 13px; color: #444; }
-.eudr-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
-.eudr-metrics button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 16px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
-.eudr-metrics button[aria-pressed="true"] { background: #1f3b2d; border-color: #1f3b2d; color: #fff; }
+.eudr-metrics { display: flex; flex-wrap: wrap; gap: 0 2px; margin: 2px 0 8px; border-bottom: 1px solid #ccc; }
+.eudr-metrics button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 10px 6px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: #555; cursor: pointer; }
+.eudr-metrics button:hover { color: #1f3b2d; border-bottom-color: #bbb; }
+.eudr-metrics button[aria-selected="true"] { color: #1f3b2d; border-bottom-color: #1f3b2d; }
 .eudr-metric-note { margin: 0; font-size: 13px; color: #444; }
 .eudr-crosswalk { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }
 .eudr-crosswalk th, .eudr-crosswalk td { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; vertical-align: top; }
@@ -482,59 +483,69 @@ export default {
         };
 
         const plotMap = createPlotMap(ctx.map?.map);
-        // The report shows one view at a time: the overview, or one metric.
-        // Every metric's queries still run, because the overview compares
-        // them all; the others are only hidden. The metric on view colours the
-        // map, and the overview colours it by the deforestation check.
-        const MAP_SECTIONS = ['eudr', 'landscape', 'msa', 'glam', 'carbon'];
-        // Sections that show with a metric rather than as one: the EUDR's
-        // land rights check shows with Deforestation.
-        const WITH_VIEW = { eudr: ['rights'] };
-        const EXTRA_SECTIONS = Object.values(WITH_VIEW).flat();
-        // Names on the metric buttons and the comparison's column headings.
-        const SHORT_LABELS = { eudr: 'Deforestation', landscape: 'Landscape deforestation', msa: 'Biodiversity intactness', glam: 'Species loss', carbon: 'Carbon' };
+        // The report shows one framework at a time, as tabs. A tab shows its
+        // own sections and hides the rest, which still run, because the
+        // overview compares them all. Until glen's one-at-a-time section menu
+        // (SchmidtDSE/glen#651) ships, the tabs are drawn here.
+        const VIEWS = [
+            { id: 'overview', label: 'Overview', sections: ['compare'], paint: 'eudr' },
+            { id: 'eudr', label: 'EUDR', sections: ['eudr', 'rights'], paint: 'eudr' },
+            { id: 'leap', label: 'TNFD LEAP', sections: ['leap', 'rights'], paint: 'eudr' },
+            { id: 'esrs', label: 'ESRS E4', sections: ['esrs'], paint: 'eudr' },
+            { id: 'seea', label: 'UN SEEA', sections: ['seea'], paint: 'msa' },
+            { id: 'msa', label: 'GLOBIO MSA', sections: ['msa'], paint: 'msa' },
+            { id: 'glam', label: 'UN GLAM', sections: ['glam'], paint: 'glam' },
+            { id: 'ghg', label: 'GHG land sector', sections: ['ghg', 'carbon', 'landscape'], paint: 'carbon' },
+        ];
+        const VIEW_SECTIONS = [...new Set(VIEWS.flatMap(v => v.sections))];
+        const MENU_SECTIONS = VIEW_SECTIONS.filter(id => id !== 'compare');
+        // Sections with a card that colours the map, in the comparison's order.
+        const MAP_SECTIONS = ['eudr', 'msa', 'glam', 'carbon', 'landscape'];
+        // The tab each colouring section opens from the comparison.
+        const VIEW_OF = { eudr: 'eudr', msa: 'msa', glam: 'glam', carbon: 'ghg', landscape: 'ghg' };
+        // The comparison's column headings.
+        const SHORT_LABELS = { eudr: 'EUDR', msa: 'GLOBIO MSA', glam: 'UN GLAM', carbon: 'Carbon', landscape: 'Landscape' };
         // Sections whose data are licensed for non-commercial use only.
         const NON_COMMERCIAL = ['rights', 'carbon'];
-        const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
-        let view = MAP_SECTIONS.includes(ARRIVAL.get('metric')) ? ARRIVAL.get('metric') : 'overview';
+        const shown = () => ctx.report?.shownSections?.() ?? MENU_SECTIONS;
+        const viewOf = (id) => VIEWS.find(v => v.id === id) || VIEWS[0];
+        let view = viewOf(ARRIVAL.get('metric')).id;
         const painter = () => {
             const on = shown();
-            if (view !== 'overview' && on.includes(view)) return view;
+            const want = viewOf(view).paint;
+            if (on.includes(want)) return want;
             return MAP_SECTIONS.find(id => on.includes(id)) || null;
         };
         const viewStyle = document.createElement('style');
         document.head.appendChild(viewStyle);
         let metricBody = null;
         const applyView = () => {
-            const on = shown();
-            if (view !== 'overview' && !on.includes(view)) view = 'overview';
-            const keep = [view, ...(WITH_VIEW[view] || [])];
-            const hide = [...MAP_SECTIONS, ...EXTRA_SECTIONS].filter(id => !keep.includes(id)).concat(view === 'overview' ? [] : ['compare']);
+            const keep = viewOf(view).sections;
+            const hide = VIEW_SECTIONS.filter(id => !keep.includes(id));
             viewStyle.textContent = hide.map(id => `.report-group[data-group="${id}"]`).join(', ') + ' { display: none !important; }';
             drawMetricPicker();
         };
         const setView = (id) => {
-            view = id;
+            view = viewOf(VIEW_OF[id] || id).id;
             applyView();
             redraw();
             const url = new URL(location.href);
-            if (id === 'overview') url.searchParams.delete('metric'); else url.searchParams.set('metric', id);
+            if (view === 'overview') url.searchParams.delete('metric'); else url.searchParams.set('metric', view);
             history.replaceState(history.state, '', url);
             metricBody?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
         };
         const drawMetricPicker = () => {
             if (!metricBody) return;
             const on = shown();
-            const ids = ['overview', ...MAP_SECTIONS.filter(id => on.includes(id))];
             const nc = NON_COMMERCIAL.every(id => !on.includes(id));
-            metricBody.innerHTML = `<div class="eudr-metrics" role="group" aria-label="Metric">${ids.map(id => `<button type="button" data-view="${id}" aria-pressed="${id === view}">${esc(id === 'overview' ? 'Overview' : SHORT_LABELS[id])}</button>`).join('')}</div>
+            metricBody.innerHTML = `<div class="eudr-metrics" role="tablist" aria-label="Framework">${VIEWS.map(v => `<button type="button" role="tab" data-view="${v.id}" aria-selected="${v.id === view}" aria-pressed="${v.id === view}">${esc(v.label)}</button>`).join('')}</div>
               <p class="eudr-metric-note">${view === 'overview'
-                ? 'The overview compares every metric on each plot. Choose a metric to see its results, and the map colours the plots by it.'
-                : 'The map colours the plots by this metric. Click a plot on the map to see its results.'}</p>
+                ? 'Each tab explains one framework on the same plots. The overview says how they relate and compares their numbers.'
+                : 'This tab shows one framework. The map colours the plots by its number; click a plot to see its results.'}</p>
               <label class="eudr-nc"><input type="checkbox" ${nc ? 'checked' : ''}> Leave out the land rights check and Carbon, which use data licensed for non-commercial use only</label>`;
             metricBody.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
             metricBody.querySelector('.eudr-nc input').addEventListener('change', (e) => {
-                const menu = [...MAP_SECTIONS, ...EXTRA_SECTIONS].filter(id => !(e.target.checked && NON_COMMERCIAL.includes(id)));
+                const menu = MENU_SECTIONS.filter(id => !(e.target.checked && NON_COMMERCIAL.includes(id)));
                 ctx.report?.showSections?.(menu);
             });
         };
