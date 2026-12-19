@@ -7,8 +7,8 @@
 # through /api/llm to open-llm-proxy in this namespace with the namespace's
 # public-tier key (open-llm-proxy-namespace-keys, key "public"), which nginx
 # attaches; config.json names only the relative endpoint, and the models come
-# from the proxy's public tier. The repository is private, so the site's files come from the
-# nature-policy-content ConfigMap (scripts/generate-configmap.sh). The shared nginx
+# from the proxy's public tier. The init container clones this repository at
+# start: landing/ is served at the root and app/ at /screen/. The shared nginx
 # snippets are glen-template's nginx-v5, fetched by commit (glen-ops#340).
 apiVersion: v1
 kind: ConfigMap
@@ -70,18 +70,17 @@ spec:
         app: nature-policy
     spec:
       initContainers:
-      - name: copy-content
+      - name: git-clone
         image: alpine/git:2.52.0
         command:
         - sh
         - -ceu
         - |
-          cd /content
-          for k in *; do
-            dest="/html/$(echo "$k" | sed 's|--|/|g')"
-            mkdir -p "$(dirname "$dest")"
-            cp "$k" "$dest"
-          done
+          git clone -q --depth 1 https://github.com/SchmidtDSE/nature-policy.git /tmp/repo
+          rm -rf /tmp/repo/landing/render
+          cp -r /tmp/repo/landing/. /html/
+          mkdir -p /html/screen
+          cp -r /tmp/repo/app/. /html/screen/
           git init -q /tmp/glen
           git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git 3996bd55159e0bdd2aab15a5d650230ae4fd2f38  # nginx-v5
           git -C /tmp/glen checkout -q FETCH_HEAD
@@ -90,9 +89,6 @@ spec:
           requests: {cpu: "100m", memory: "128Mi"}
           limits: {cpu: "200m", memory: "256Mi"}
         volumeMounts:
-        - name: content
-          mountPath: /content
-          readOnly: true
         - name: html
           mountPath: /html
         - name: glen-nginx
@@ -156,9 +152,6 @@ spec:
           initialDelaySeconds: 5
           periodSeconds: 10
       volumes:
-      - name: content
-        configMap:
-          name: nature-policy-content
       - name: html
         emptyDir: {}
       - name: config-template

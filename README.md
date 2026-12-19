@@ -40,10 +40,8 @@ Carbon (CC BY-NC 4.0) and WDPA data are licensed for non-commercial use. LandMar
 
 ## Deployment
 
-The landing page is served at https://nature-policy.nrp-nautilus.io and the app at https://nature-policy.nrp-nautilus.io/screen/, from the `schmidtdse` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `duckdb-mcp` query server in the same namespace and attaches the `public` token from the `duckdb-mcp-tokens` Secret. It proxies `/api/llm` to `open-llm-proxy` in the same namespace with the namespace's public-tier key, so the chat offers the proxy's public models and visitors need no key of their own. The repository is private, so the site's files reach the pod in the `nature-policy-content` ConfigMap. After a change to `app/` or `landing/`:
+The landing page is served at https://nature-policy.nrp-nautilus.io and the app at https://nature-policy.nrp-nautilus.io/screen/, from the `schmidtdse` namespace on NRP Nautilus. The pod is nginx with GLEN's shared snippets. It proxies `/api/mcp` to the `duckdb-mcp` query server in the same namespace and attaches the `public` token from the `duckdb-mcp-tokens` Secret. It proxies `/api/llm` to `open-llm-proxy` in the same namespace with the namespace's public-tier key, so the chat offers the proxy's public models and visitors need no key of their own. The pod clones this repository when it starts, so a change merged to `main` goes live with a restart. After a change to `app/` or `landing/` is merged:
 
 ```sh
-bash scripts/generate-configmap.sh
-kubectl apply -f k8s/content-configmap.yaml
 kubectl rollout restart deployment/nature-policy -n schmidtdse
 ```

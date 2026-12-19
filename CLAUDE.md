@@ -25,10 +25,8 @@ Assemble the site as it is deployed, with `landing/` at the root and `app/` unde
 
 ## Deployment
 
-The live site is https://nature-policy.nrp-nautilus.io, with the app at https://nature-policy.nrp-nautilus.io/screen/, in the `schmidtdse` namespace on NRP. After a change to `app/` or `landing/`:
+The live site is https://nature-policy.nrp-nautilus.io, with the app at https://nature-policy.nrp-nautilus.io/screen/, in the `schmidtdse` namespace on NRP. The pod clones this repository from GitHub when it starts, so after a change to `app/` or `landing/` is merged to `main`:
 
 ```sh
-bash scripts/generate-configmap.sh
-kubectl apply -f k8s/content-configmap.yaml
 kubectl rollout restart deployment/nature-policy -n schmidtdse
 ```
