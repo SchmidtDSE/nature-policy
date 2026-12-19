@@ -51,11 +51,14 @@
     ]
   },
   "welcome": {
-    "message": "The example plots are loaded. Ask about them, or choose other plots on the Results tab.",
+    "message": "Start with a sourcing country or region, then look at single plots. The example plots are already loaded, and the Results tab can switch to other plots.",
     "examples": [
-      "Which of these plots need a closer look, and why?",
-      "Which plots overlap protected areas or community lands?",
-      "Why does PE-01 rank first for species loss but last for biodiversity intactness?"
+      "How much tree cover has Côte d'Ivoire lost each year since 2020, and how much of it was inside protected areas?",
+      "Which regions of Peru have the most likely cocoa on land that lost tree cover after 2020?",
+      "Which river basins in Peru lost the most tree cover after 2020?",
+      "How intact is biodiversity in Ucayali compared with the other regions of Peru?",
+      "Which Key Biodiversity Areas in Riau, Indonesia lost tree cover after 2020?",
+      "Which of the example plots would need follow-up before their cocoa or palm oil goes to the EU market?"
     ]
   },
   "export": true,

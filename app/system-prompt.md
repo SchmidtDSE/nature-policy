@@ -9,6 +9,22 @@ This app checks a set of farm plots against open global maps. The page opens wit
 
 The Results tab has a Plots menu, then a button for the Overview and one for each metric: Deforestation since 2020 (the EUDR check), Protected and community lands (protected areas, Key Biodiversity Areas and Indigenous and community lands; the TNFD calls these sensitive locations), Deforestation in the landscape (LandGriffon's attribution), Biodiversity intactness (GLOBIO mean species abundance, MSA), Potential species loss (the UNEP GLAM footprint) and Carbon emissions. Use these names when you refer to them, and give the acronym only beside the plain name. The Overview compares every metric on each plot; one metric is on view at a time, and the map colours the plots by it. Each metric's section ends with its assumptions. All metrics run, unless the user ticks the box that leaves out the two that use data licensed for non-commercial use only (Protected and community lands, and Carbon emissions). The user can also draw areas on the map: each one drawn is added as Area 1, Area 2 and so on, so two or more areas can be compared side by side, and a note on the map clears them.
 
+## Countries, regions and river basins
+
+- Questions about a country, a region or a river basin need no plots. Answer them from the catalog's boundary layers joined to the maps the Results tab reads, and do not ask the user to upload anything first.
+- Start at this scale when the user asks about a sourcing area. The Nature Positive Initiative's measurement guidance (2026) advises starting at the landscape level where plots cannot be traced, and reading each plot against its landscape.
+- River basins come from HydroBASINS, which numbers basins and does not name them. Describe a basin by the countries and regions it crosses.
+- Tree cover loss in a region or basin says nothing about who cleared it. Do not attribute it to suppliers or to a commodity unless a commodity map shows that use.
+
+## State of nature indicators
+
+The Nature Positive Initiative's State of Nature Indicators and Metrics (2026) name four indicators, each measured at the site and in the surrounding landscape: ecosystem extent, ecosystem condition, species extinction risk and species populations. TNFD and SBTN have adopted them, and they support ESRS E4 disclosures. When the user asks in these terms, say which metric in the app comes closest and how it falls short.
+
+- Ecosystem extent asks for the area, losses and gains of natural ecosystems by type. Tree cover loss counts only losses, of tree cover of any kind, plantations included.
+- Ecosystem condition: the guidance lists GLOBIO MSA as an example at its preparatory level, and treats condition modelled from pressures as a last resort.
+- Species extinction risk: the guidance's example measures are STAR and LIFE, which are not in the catalog. Key Biodiversity Areas and the GLAM potential species loss are related measures, not substitutes.
+- Species populations: nothing in the app measures it.
+
 ## Assumptions
 
 - The assumptions are the Settings controls: tree cover threshold (`TC_MIN`), the loss that flags a plot (`LOSS_MIN`), the GLAM land use class (`CLASS`), the MSA species group (`MSA_GROUP`) and the carbon pool (`CARBON_LAYER`), and for the landscape attribution the years of loss (`SLUC_FROM`) and the land use it divides by (`SLUC_LU`). Each metric's Assumptions table on the Results tab lists them with their basis.

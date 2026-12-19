@@ -2145,11 +2145,14 @@ data:
         ]
       },
       "welcome": {
-        "message": "The example plots are loaded. Ask about them, or choose other plots on the Results tab.",
+        "message": "Start with a sourcing country or region, then look at single plots. The example plots are already loaded, and the Results tab can switch to other plots.",
         "examples": [
-          "Which of these plots need a closer look, and why?",
-          "Which plots overlap protected areas or community lands?",
-          "Why does PE-01 rank first for species loss but last for biodiversity intactness?"
+          "How much tree cover has Côte d'Ivoire lost each year since 2020, and how much of it was inside protected areas?",
+          "Which regions of Peru have the most likely cocoa on land that lost tree cover after 2020?",
+          "Which river basins in Peru lost the most tree cover after 2020?",
+          "How intact is biodiversity in Ucayali compared with the other regions of Peru?",
+          "Which Key Biodiversity Areas in Riau, Indonesia lost tree cover after 2020?",
+          "Which of the example plots would need follow-up before their cocoa or palm oil goes to the EU market?"
         ]
       },
       "export": true,
@@ -4138,6 +4141,22 @@ data:
     ## Metrics
 
     The Results tab has a Plots menu, then a button for the Overview and one for each metric: Deforestation since 2020 (the EUDR check), Protected and community lands (protected areas, Key Biodiversity Areas and Indigenous and community lands; the TNFD calls these sensitive locations), Deforestation in the landscape (LandGriffon's attribution), Biodiversity intactness (GLOBIO mean species abundance, MSA), Potential species loss (the UNEP GLAM footprint) and Carbon emissions. Use these names when you refer to them, and give the acronym only beside the plain name. The Overview compares every metric on each plot; one metric is on view at a time, and the map colours the plots by it. Each metric's section ends with its assumptions. All metrics run, unless the user ticks the box that leaves out the two that use data licensed for non-commercial use only (Protected and community lands, and Carbon emissions). The user can also draw areas on the map: each one drawn is added as Area 1, Area 2 and so on, so two or more areas can be compared side by side, and a note on the map clears them.
+
+    ## Countries, regions and river basins
+
+    - Questions about a country, a region or a river basin need no plots. Answer them from the catalog's boundary layers joined to the maps the Results tab reads, and do not ask the user to upload anything first.
+    - Start at this scale when the user asks about a sourcing area. The Nature Positive Initiative's measurement guidance (2026) advises starting at the landscape level where plots cannot be traced, and reading each plot against its landscape.
+    - River basins come from HydroBASINS, which numbers basins and does not name them. Describe a basin by the countries and regions it crosses.
+    - Tree cover loss in a region or basin says nothing about who cleared it. Do not attribute it to suppliers or to a commodity unless a commodity map shows that use.
+
+    ## State of nature indicators
+
+    The Nature Positive Initiative's State of Nature Indicators and Metrics (2026) name four indicators, each measured at the site and in the surrounding landscape: ecosystem extent, ecosystem condition, species extinction risk and species populations. TNFD and SBTN have adopted them, and they support ESRS E4 disclosures. When the user asks in these terms, say which metric in the app comes closest and how it falls short.
+
+    - Ecosystem extent asks for the area, losses and gains of natural ecosystems by type. Tree cover loss counts only losses, of tree cover of any kind, plantations included.
+    - Ecosystem condition: the guidance lists GLOBIO MSA as an example at its preparatory level, and treats condition modelled from pressures as a last resort.
+    - Species extinction risk: the guidance's example measures are STAR and LIFE, which are not in the catalog. Key Biodiversity Areas and the GLAM potential species loss are related measures, not substitutes.
+    - Species populations: nothing in the app measures it.
 
     ## Assumptions
 
