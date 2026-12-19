@@ -24,19 +24,19 @@ Then open http://localhost:8000/screen/, and accept the notice. The 13 invented 
 | Metric | Data | Resolution |
 |---|---|---|
 | Deforestation since 2020 | Hansen Global Forest Change v1.13 | H3 resolution 8, about 74 ha |
-| Protected and community lands | WDPA, Key Biodiversity Areas, LandMark | H3 resolutions 8 to 10 |
+| Land rights check, with Deforestation since 2020 | WDPA, LandMark | H3 resolutions 9 and 10 |
 | Deforestation in the landscape | Hansen Global Forest Change v1.13 and Copernicus land cover 2019 | H3 resolution 6 to 9, over about 50 km |
 | Biodiversity intactness | GLOBIO 4 MSA 2015 | H3 resolution 8 |
 | Potential species loss | RESOLVE ecoregions 2017 and GLAM 1.0 factors from Zenodo record 10114493 | H3 resolution 8 |
 | Carbon emissions | Conservation International vulnerable, irrecoverable and manageable carbon 2018 | H3 resolution 8 |
 
-Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Results tab opens on an Overview that compares every metric on each plot, and shows one metric at a time when one is chosen; `?metric=msa` opens on one. The map colours the plots by the metric on view. Every metric runs, unless the reader leaves out the two that use data licensed for non-commercial use only. `app/guide.html` explains the metrics, frameworks and units. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
+Areas drawn on the map are kept as Area 1, Area 2 and so on, so several drawn areas can be compared like plots. The Results tab opens on an Overview that compares every metric on each plot, and shows one metric at a time when one is chosen; `?metric=msa` opens on one. The map colours the plots by the metric on view. Every metric runs, unless the reader leaves out the land rights check and Carbon, which use data licensed for non-commercial use only. Each metric's text sets out what it asks, what was observed, what was modelled, what was assumed, what it cannot tell you and where it goes in a disclosure, and the Overview says which kind of framework each is and where its number goes (#24). `app/guide.html` covers getting started, commercial use and limits. If the upload has an annual volume per plot, in a column such as `tonnes`, every section also reports results per tonne. Loss after 2020 and its carbon are spread over an amortisation period, 20 years by default as in the GHG Protocol, before dividing by volume.
 
 Each section's Method panel in the app shows its SQL with the current settings filled in. The forest layers stand in for the EU reference map (JRC Global Forest Cover 2020) until it is in the catalog (boettiger-lab/geo-workflows#1152).
 
 ## Data terms
 
-Carbon (CC BY-NC 4.0), WDPA and KBA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
+Carbon (CC BY-NC 4.0) and WDPA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
 
 ## Deployment
 

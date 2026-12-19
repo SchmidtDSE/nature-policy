@@ -434,7 +434,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>The app checks farm plots against open global maps of forest loss, protected and community lands, biodiversity and carbon. Each metric answers a different question about the same plots, and each shows its SQL and data under Method. The <a href=\"guide.html\">Guide</a> explains the metrics and their units.</p>"
+          "html": "<p>This app explains the frameworks that banks, investors and companies use to report on nature, on a set of farm plots. Each metric below shows what it asks, what a satellite actually saw, what a model added, what was assumed, what the number cannot tell you and where it goes in a disclosure.</p><p>The frameworks are not one kind of thing. A <strong>rule</strong>, the EU Deforestation Regulation, says what a company must prove about each plot. <strong>Reporting standards</strong>, the TNFD recommendations, ESRS E4 and E1, the UN System of Environmental-Economic Accounting (SEEA) and the GHG Protocol, say what to report and where. <strong>Metric models</strong>, GLOBIO mean species abundance, UN GLAM, carbon maps and landscape attribution, turn maps into one number. A rule gives a verdict to check and a model gives an estimate, so compare them with care.</p>"
         },
         {
           "type": "metric-picker"
@@ -448,7 +448,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>Each row is a plot and each column a metric. A cell has the colour the metric gives that plot on the map. Deforestation and Protected and community lands show their class. The other metrics show the plot’s rank among these plots, where 1 is the highest value: the most deforestation pressure, the most biodiversity lost, the largest species loss per hectare or the most carbon per hectare. A plot flagged in one column and ranked low in another is where the metrics disagree, because each one measures a different kind of risk. Click a column heading to see that metric.</p><p>The metrics follow the steps of an assessment. Deforestation screens the plots, Protected and community lands locates those in sensitive places, three footprints estimate the pressure on nature, and Carbon gives the emissions a company discloses.</p>"
+          "html": "<p>Each row is a plot and each column a metric, coloured as that metric colours the map. Deforestation shows its class, and the other metrics show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the metrics disagree, because each answers a different question. Click a column heading to open that metric.</p><p><strong>The TNFD sequence.</strong> The TNFD asks a company to work through four steps it calls LEAP. <em>Locate</em> finds where the company meets nature: the plots, and whether they fall in protected areas, Key Biodiversity Areas or Indigenous lands. The ecology of those places is in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app, and the land rights check in the Deforestation tab covers what the EUDR asks about them. <em>Evaluate</em> estimates the pressure on nature: the landscape, intactness and species footprints. <em>Assess</em> turns those into risks, of which losing access to the EU market under the EUDR is the most direct. <em>Prepare</em> reports them, under ESRS E4 for biodiversity and E1 for emissions.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Metric</th><th>Kind</th><th>Where the number goes</th></tr></thead><tbody><tr><td>Deforestation since 2020</td><td>Rule</td><td>The EUDR due diligence statement. In SEEA, the extent account of forest.</td></tr><tr><td>Deforestation in the landscape</td><td>Metric model</td><td>Statistical land use change in the GHG Protocol Land Sector and Removals Guidance, where plots cannot be traced.</td></tr><tr><td>Biodiversity intactness</td><td>Metric model</td><td>Corporate and financial biodiversity footprints, ESRS E4 and TNFD metrics on ecosystem condition, and the SEEA condition account.</td></tr><tr><td>Potential species loss</td><td>Metric model</td><td>Life cycle assessment and product footprints.</td></tr><tr><td>Carbon emissions</td><td>Metric model</td><td>Scope 3 land use change emissions under the GHG Protocol and ESRS E1, SBTi FLAG targets, and the SEEA carbon account.</td></tr></tbody></table><p>The SEEA cells are our reading of where each metric fits, not a mapping published by the frameworks. A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low: comparing cocoa with oil palm per tonne compares their yields as much as their land.</p>"
         },
         {
           "type": "metric-compare"
@@ -474,7 +474,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Measure.</strong> Whether the plot was under tree cover at the end of 2020, and how much tree cover it has lost since.</p><p><strong>Method.</strong> Hansen Global Forest Change maps tree cover in 2000 and the year each 30 m pixel lost it. The app reads these maps on hexagons of about 74 ha (H3 resolution 8) and weights each hexagon by the share of the plot in it.</p><p><strong>Framework.</strong> The EU Deforestation Regulation (EUDR) requires companies that sell cocoa, coffee, oil palm, soy, cattle, rubber or wood in the EU to show that each plot was not deforested after 31 December 2020.</p><p><strong>Decision.</strong> Which plots and suppliers need follow-up before their product goes to the EU market. A flag calls for a closer look and does not decide compliance.</p><p><strong>Caveats.</strong> Hansen counts shaded cocoa and other agroforestry as tree cover. The regulation does not count land under agricultural use as forest, agroforestry included, so the screen can read full-canopy cocoa as forest in 2020 and flag its renovation or the removal of shade trees as loss. The layers are read at H3 resolution 8, about 74 ha, and smallholder plots are often a few hectares, so a small plot reports the cells around it. The table gives each plot’s share of those cells. When that share is small, a loss threshold set as a share of cells says little about the plot itself.</p>"
+          "html": "<p><strong>Question.</strong> Was each plot forest at the end of 2020, and has it lost tree cover since? Cocoa, coffee, oil palm, soy, cattle, rubber or wood from land deforested after 31 December 2020 cannot be sold in the EU.</p><p><strong>Kind.</strong> A rule. The EU Deforestation Regulation (Regulation (EU) 2023/1115) asks for proof about each plot, not a score. Of the metrics here it is the closest to plain observation.</p><p><strong>Observed.</strong> Landsat satellite images, which Hansen Global Forest Change turns into the tree cover of each 30 m pixel in 2000 and the year it was lost.</p><p><strong>Modelled.</strong> Little. Tree cover at the end of 2020 is tree cover in 2000 less the loss up to 2020, and the maps are read on hexagons of about 74 ha, each weighted by the share of the plot in it.</p><p><strong>Assumed.</strong> The tree cover that counts as forest, and the loss that flags a plot, both in Settings. Hansen stands in for the EU’s own reference map, JRC Global Forest Cover 2020, which is not yet in the catalog. A plot below the tree cover threshold is reported as Little tree cover in 2020, not as forest on the cutoff date.</p><p><strong>What it cannot tell you.</strong> Tree cover is not forest in the regulation’s sense. Hansen counts shaded cocoa and other agroforestry as tree cover, while the regulation counts land under agricultural use as not forest, so the screen can read full-canopy cocoa as forest in 2020 and its renovation as loss. Loss also includes plantation harvest, fire and storms. A plot of a few hectares reports the 74 ha cells around it, and the table gives each plot’s share of its cells. A flag calls for a closer look and does not decide compliance.</p><p><strong>Where it goes.</strong> The due diligence statement a company files before placing the product on the EU market, which needs each plot’s location and an assessment of the risk that it was deforested after 2020. The regulation also requires that the product was made legally, which the land rights check below covers.</p>"
         },
         {
           "type": "number",
@@ -738,19 +738,19 @@
       "method": "Tree cover in 2020 is estimated as Hansen tree cover in 2000 times one minus the share of the plot's cells lost from 2001 to 2020. Loss after the cutoff is the share of the plot's cells lost from 2021 to 2025, weighted by how much of the plot lies in each cell, and the hectares assume loss is spread evenly over each cell. The Hansen layers are read at H3 resolution 8 (about 74 ha), so a plot of a few hectares reports loss in its surroundings as well as on the plot. The plot share of its cells is the plot's area over the area of the resolution-8 cells it touches. Tree cover loss is not the same as deforestation: it includes harvest and replanting in plantations, fire and storms. The EU's own reference map, JRC Global Forest Cover 2020, and recent alerts are not yet in the catalog. Loss per tonne is the plot's loss after the cutoff in square metres, divided by the amortisation period in Settings and by the plot's annual volume. The share of volume from plots with loss is the volume of flagged plots over the volume of all plots with a volume. Each supplier's plots are counted by their status in the tree cover loss screen, under the settings above. Area is the area of the uploaded polygons. Estimated loss is the sum over the supplier's plots of the screen's loss after the cutoff, so it carries the screen's limits: the forest layers are read at about 74 ha, and tree cover loss is not the same as deforestation. The supplier is read from a column named supplier, cooperative, producer or owner in the upload. Volume and loss per tonne count only plots with a volume in the upload."
     },
     {
-      "id": "context",
-      "label": "Protected and community lands",
+      "id": "rights",
+      "label": "Land rights and protected areas",
       "color": "#6a1b9a",
       "queries": {
         "plots": {
           "file": "sql/context_table.sql"
         },
-        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'sites')"
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'rights')"
       },
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Measure.</strong> Whether the plot overlaps a protected area, a Key Biodiversity Area, or Indigenous or community land.</p><p><strong>Method.</strong> The plot’s hexagons of about 1.5 ha are matched against the World Database on Protected Areas (WDPA), the Key Biodiversity Areas database and LandMark. The result is a flag for each kind of site.</p><p><strong>Framework.</strong> The Locate step of the Taskforce on Nature-related Financial Disclosures (TNFD), and the site checks that lenders and certifiers run.</p><p><strong>Decision.</strong> Where to look first for documents on land rights, consent and permits. An overlap is not a finding of illegality.</p>"
+          "html": "<p><strong>Question.</strong> Does a plot overlap a protected area, or land held by Indigenous peoples or local communities? The EUDR requires that a product was made under the laws of its country of production, including land use rights, environmental protection and free, prior and informed consent.</p><p><strong>Observed.</strong> Boundaries that governments and communities have mapped: protected areas in the World Database on Protected Areas (WDPA), and Indigenous and community lands in LandMark. Nothing is observed on the ground.</p><p><strong>What it cannot tell you.</strong> An overlap is a reason to ask for permits, land titles and records of consent, not a finding of illegality. Both maps are incomplete, so no overlap is not proof that no claim exists. For the species and ecosystems of these places, use the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p>"
         },
         {
           "type": "number",
@@ -762,57 +762,9 @@
         {
           "type": "number",
           "query": "plots",
-          "field": "plots_kba",
-          "label": "Plots in Key Biodiversity Areas",
-          "format": "int"
-        },
-        {
-          "type": "number",
-          "query": "plots",
           "field": "plots_lm",
           "label": "Plots on Indigenous or community lands",
           "format": "int"
-        },
-        {
-          "type": "plot-colour",
-          "query": "plots",
-          "title": "Plots by overlap",
-          "mode": "classes",
-          "field": "flags",
-          "classes": [
-            {
-              "min": 0,
-              "max": 0,
-              "label": "No overlap found",
-              "color": "#9e9e9e"
-            },
-            {
-              "min": 1,
-              "max": 1,
-              "label": "One kind of site",
-              "color": "#f57c00"
-            },
-            {
-              "min": 2,
-              "label": "Two or three kinds of site",
-              "color": "#b3261e"
-            }
-          ],
-          "popup": [
-            {
-              "field": "protected_area",
-              "label": "Protected area"
-            },
-            {
-              "field": "kba",
-              "label": "Key Biodiversity Area"
-            },
-            {
-              "field": "community_land",
-              "label": "Indigenous or community land"
-            }
-          ],
-          "section": "context"
         },
         {
           "type": "table",
@@ -825,10 +777,6 @@
             {
               "field": "protected_area",
               "label": "Protected area"
-            },
-            {
-              "field": "kba",
-              "label": "Key Biodiversity Area"
             },
             {
               "field": "community_land",
@@ -856,7 +804,7 @@
           ]
         }
       ],
-      "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, KBAs at resolution 8 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA and KBA data are licensed for non-commercial use; LandMark is CC BY-SA 4.0."
+      "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0."
     },
     {
       "id": "landscape",
@@ -871,7 +819,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Measure.</strong> The deforestation within about 50 km of the plot that land use on the plot carries, in hectares per year.</p><p><strong>Method.</strong> The tree cover lost in the landscape each year, divided by the land in use there, gives a factor, and the plot carries the factor times its area. A plot that cleared nothing still carries its neighbours’ clearing.</p><p><strong>Framework.</strong> LandGriffon, and the statistical land use change method of the Greenhouse Gas (GHG) Protocol’s Land Sector and Removals Guidance.</p><p><strong>Decision.</strong> Which sourcing landscapes carry the most deforestation pressure, whatever the record of the plots themselves.</p>"
+          "html": "<p><strong>Question.</strong> How much of the deforestation around a plot does farming on it carry, even if the plot itself was never cleared?</p><p><strong>Kind.</strong> A metric model: statistical land use change, as in the GHG Protocol Land Sector and Removals Guidance and in LandGriffon (Gassert et al. 2023). It is meant for buyers who know the landscape but not the farm.</p><p><strong>Observed.</strong> Hansen tree cover loss within about 50 km of the plot, and Copernicus land cover for 2019.</p><p><strong>Modelled.</strong> The tree cover lost in the landscape each year, divided by the land in use there, gives hectares deforested per hectare in use. The plot carries that factor times its area, as if every hectare in use shared the clearing equally.</p><p><strong>Assumed.</strong> The years of loss, the land use it divides by and the 50 km landscape, in Settings and in the assumptions below.</p><p><strong>What it cannot tell you.</strong> It describes the surroundings, not the plot: a plot with no loss of its own carries its neighbours’ clearing, and a plot that was cleared shares the blame with its neighbours. It counts all tree cover loss, plantation harvest included.</p><p><strong>Where it goes.</strong> Land use change emissions and deforestation targets for companies that cannot trace their supply to the plot, and the landscape level that the Nature Positive Initiative’s guidance advises starting from.</p>"
         },
         {
           "type": "number",
@@ -1010,7 +958,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Measure.</strong> How intact biodiversity is on the plot, as mean species abundance (MSA): the abundance of the original species relative to undisturbed land, from 0 to 1.</p><p><strong>Method.</strong> The GLOBIO 4 map of MSA in 2015. The loss is the plot’s area times one minus MSA, in hectares of intact nature lost. The map predates the EUDR cutoff, so a plot cleared after 2020 shows the abundance it had in 2015.</p><p><strong>Framework.</strong> Corporate and financial biodiversity footprints such as the Global Biodiversity Score.</p><p><strong>Decision.</strong> How sourcing regions compare in the state of their biodiversity, and where to set biodiversity targets.</p>"
+          "html": "<p><strong>Question.</strong> How much of the original nature on these plots is left, on a scale from 0 (none) to 1 (untouched)?</p><p><strong>Kind.</strong> A metric model: mean species abundance (MSA) from GLOBIO 4, the model of the PBL Netherlands Environmental Assessment Agency.</p><p><strong>Observed.</strong> Nothing on the plot itself. GLOBIO starts from global maps of land use, roads, nitrogen deposition, hunting pressure and climate change in 2015, several of them modelled in turn.</p><p><strong>Modelled.</strong> Each pressure lowers species abundance by an amount fitted to hundreds of field studies around the world, and the effects are multiplied. MSA is the abundance of the species of the undisturbed ecosystem, relative to that ecosystem. The loss is the plot’s area times one minus MSA, in hectares of intact nature lost (MSA·ha, where 100 MSA·ha is one MSA·km²).</p><p><strong>Assumed.</strong> The 2015 map and the species group in Settings.</p><p><strong>What it cannot tell you.</strong> It is a model’s estimate for a typical place under these pressures, not a survey of the plot, and it does not say which species are affected. The map is from 2015, so a plot cleared after 2020 shows the abundance it had before. The map is read on hexagons of about 74 ha.</p><p><strong>Where it goes.</strong> Corporate and financial biodiversity footprints such as the Global Biodiversity Score report MSA·km². The Nature Positive Initiative’s state of nature guidance lists MSA as an early-stage measure of ecosystem condition, and in SEEA it is a condition indicator.</p>"
         },
         {
           "type": "number",
@@ -1116,7 +1064,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Measure.</strong> The share of species that occupying the plot for one year could eventually drive to extinction, as the potentially disappeared fraction of species (PDF).</p><p><strong>Method.</strong> The UNEP Life Cycle Initiative’s GLAM method gives a factor for each ecoregion and type of land use, and the plot’s footprint is its area times that factor. Regional results count the ecoregion’s species and global results all species. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and land use; GLAM filled it from another class, intensity or region, so it is less certain.</p><p><strong>Framework.</strong> Life cycle assessment and product footprints.</p><p><strong>Decision.</strong> Product footprints and claims, and how the type and intensity of land use change them.</p>"
+          "html": "<p><strong>Question.</strong> What share of species could eventually disappear because these plots are farmed for a year?</p><p><strong>Kind.</strong> A metric model: the land use factors of the UN Environment Programme Life Cycle Initiative’s Global Guidance for Life Cycle Impact Assessment (GLAM 1.0, Scherer et al. 2023).</p><p><strong>Observed.</strong> Nothing on the plot itself. The factors come from field studies that count species in each kind of land use, scaled up by the number of species in each ecoregion.</p><p><strong>Modelled.</strong> GLAM gives each ecoregion and land use class a factor: the potentially disappeared fraction of species (PDF) for each square metre farmed for a year. The plot’s footprint is its area times one year times that factor. Regional results count the ecoregion’s own species, in millionths (µPDF·yr). Global results weight them by how rare and threatened they are, in billionths (nPDF·yr).</p><p><strong>Assumed.</strong> The land use class and its intensity, in Settings, which can change the result up to five times. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region.</p><p><strong>What it cannot tell you.</strong> It cannot tell good farming from bad within a class, or which species are on the plot. A potential loss is a long-run tendency, not a count of extinctions.</p><p><strong>Where it goes.</strong> Life cycle assessment and product footprints, where the per-tonne result is the number a product carries.</p>"
         },
         {
           "type": "number",
@@ -1249,7 +1197,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Measure.</strong> The carbon stored on the plot, and the CO₂ that tree cover loss after 2020 would release.</p><p><strong>Method.</strong> Conservation International’s maps of carbon in natural ecosystems, times the hectares lost found by the deforestation check. All of that carbon is assumed to be released.</p><p><strong>Framework.</strong> The GHG Protocol’s Land Sector and Removals Guidance, which counts land use change emissions in a company’s inventory, and the forest, land and agriculture (FLAG) targets of the Science Based Targets initiative.</p><p><strong>Decision.</strong> Land use change emissions in a company’s Scope 3 inventory, and progress toward FLAG targets.</p>"
+          "html": "<p><strong>Question.</strong> How much carbon is stored on the plots, and how much CO₂ would the tree cover lost after 2020 release, per tonne of product?</p><p><strong>Kind.</strong> A metric model feeding a reporting standard. Carbon looks like a satellite reading, but the number is modelled at every step.</p><p><strong>Observed.</strong> Satellite radar and lidar maps of plant biomass, and soil carbon maps built from soil samples, behind Conservation International’s carbon maps.</p><p><strong>Modelled.</strong> Conservation International turns these into tonnes of carbon per hectare in 2018 (Noon et al. 2022), and splits it into carbon that land use can affect (manageable), the part a typical conversion would release (vulnerable), and the part of that which could not recover by 2050 (irrecoverable). The emissions are that density times the hectares lost found by the deforestation check, times 44/12 to convert carbon to CO₂.</p><p><strong>Assumed.</strong> The carbon pool in Settings, the 2018 density for every year, that all of it is released when tree cover is lost, and 20 years of amortisation before dividing by annual volume.</p><p><strong>What it cannot tell you.</strong> It is not a carbon inventory of the plot. Where the maps have no value the plot shows no data, not zero, which is common outside natural ecosystems. The carbon maps are licensed for non-commercial use only.</p><p><strong>Where it goes.</strong> Land use change emissions in a company’s Scope 3 inventory under the GHG Protocol Land Sector and Removals Guidance and ESRS E1, progress toward Science Based Targets initiative FLAG targets, and the carbon account of SEEA.</p>"
         },
         {
           "type": "number",

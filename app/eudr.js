@@ -61,7 +61,7 @@ const NOTICE_KEY = 'eudr-notice-accepted';
 export const NOTICE_HTML = `
 <p><strong>This is an academic research tool.</strong> It is not a compliance certification, an audit or legal advice, and it does not determine whether any product, plot or company complies with the EU Deforestation Regulation or any other law or standard.</p>
 <p>Its results are calculations from global maps, each of which has known errors, and from the choices listed under Assumptions. Every calculation, dataset and assumption is shown so that you, or anyone else, can check it.</p>
-<p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon, protected area and Key Biodiversity Area data are licensed for non-commercial use.</p>
+<p>Some datasets have their own terms of use, listed under Data, and those terms apply to your use of the results. Carbon and protected area data are licensed for non-commercial use.</p>
 <p>Your file is stored in the lab's private storage on the National Research Platform, where the query server can read it. It is never put in public storage. The queries, which contain your plots' coordinates, run on the lab's query server and read only public data.</p>`;
 
 const FOOTER_TEXT = 'Academic research tool. Not a compliance certification or legal advice.';
@@ -159,6 +159,8 @@ const CSS = `
 .eudr-metrics button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 16px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
 .eudr-metrics button[aria-pressed="true"] { background: #1f3b2d; border-color: #1f3b2d; color: #fff; }
 .eudr-metric-note { margin: 0; font-size: 13px; color: #444; }
+.eudr-crosswalk { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }
+.eudr-crosswalk th, .eudr-crosswalk td { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; vertical-align: top; }
 .eudr-nc { display: flex; gap: 6px; align-items: baseline; font-size: 13px; color: #444; margin-top: 4px; }
 .eudr-compare thead th button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .eudr-compare { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
@@ -484,11 +486,15 @@ export default {
         // Every metric's queries still run, because the overview compares
         // them all; the others are only hidden. The metric on view colours the
         // map, and the overview colours it by the deforestation check.
-        const MAP_SECTIONS = ['eudr', 'context', 'landscape', 'msa', 'glam', 'carbon'];
+        const MAP_SECTIONS = ['eudr', 'landscape', 'msa', 'glam', 'carbon'];
+        // Sections that show with a metric rather than as one: the EUDR's
+        // land rights check shows with Deforestation.
+        const WITH_VIEW = { eudr: ['rights'] };
+        const EXTRA_SECTIONS = Object.values(WITH_VIEW).flat();
         // Names on the metric buttons and the comparison's column headings.
-        const SHORT_LABELS = { eudr: 'Deforestation', context: 'Protected and community lands', landscape: 'Landscape deforestation', msa: 'Biodiversity intactness', glam: 'Species loss', carbon: 'Carbon' };
+        const SHORT_LABELS = { eudr: 'Deforestation', landscape: 'Landscape deforestation', msa: 'Biodiversity intactness', glam: 'Species loss', carbon: 'Carbon' };
         // Sections whose data are licensed for non-commercial use only.
-        const NON_COMMERCIAL = ['context', 'carbon'];
+        const NON_COMMERCIAL = ['rights', 'carbon'];
         const shown = () => ctx.report?.shownSections?.() ?? MAP_SECTIONS;
         let view = MAP_SECTIONS.includes(ARRIVAL.get('metric')) ? ARRIVAL.get('metric') : 'overview';
         const painter = () => {
@@ -502,7 +508,8 @@ export default {
         const applyView = () => {
             const on = shown();
             if (view !== 'overview' && !on.includes(view)) view = 'overview';
-            const hide = [...MAP_SECTIONS.filter(id => id !== view), ...(view === 'overview' ? [] : ['compare'])];
+            const keep = [view, ...(WITH_VIEW[view] || [])];
+            const hide = [...MAP_SECTIONS, ...EXTRA_SECTIONS].filter(id => !keep.includes(id)).concat(view === 'overview' ? [] : ['compare']);
             viewStyle.textContent = hide.map(id => `.report-group[data-group="${id}"]`).join(', ') + ' { display: none !important; }';
             drawMetricPicker();
         };
@@ -524,10 +531,10 @@ export default {
               <p class="eudr-metric-note">${view === 'overview'
                 ? 'The overview compares every metric on each plot. Choose a metric to see its results, and the map colours the plots by it.'
                 : 'The map colours the plots by this metric. Click a plot on the map to see its results.'}</p>
-              <label class="eudr-nc"><input type="checkbox" ${nc ? 'checked' : ''}> Leave out the two metrics that use data licensed for non-commercial use only</label>`;
+              <label class="eudr-nc"><input type="checkbox" ${nc ? 'checked' : ''}> Leave out the land rights check and Carbon, which use data licensed for non-commercial use only</label>`;
             metricBody.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
             metricBody.querySelector('.eudr-nc input').addEventListener('change', (e) => {
-                const menu = MAP_SECTIONS.filter(id => !(e.target.checked && NON_COMMERCIAL.includes(id)));
+                const menu = [...MAP_SECTIONS, ...EXTRA_SECTIONS].filter(id => !(e.target.checked && NON_COMMERCIAL.includes(id)));
                 ctx.report?.showSections?.(menu);
             });
         };
