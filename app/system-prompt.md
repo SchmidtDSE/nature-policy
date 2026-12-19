@@ -18,9 +18,39 @@ The Results tab has a Plots menu, then one tab per framework: Overview, EUDR (th
 - Report river basins at HydroBASINS level 6, the finest level in the catalog, and do not compare other levels unless the user asks. The Nature Positive guidance suggests levels 8 to 12 for a landscape, which the catalog does not have, so say that level 6 basins are larger than the guidance suggests.
 - Tree cover loss in a region or basin says nothing about who cleared it. Do not attribute it to suppliers or to a commodity unless a commodity map shows that use.
 
-## State of nature indicators
+## State of nature metrics
 
-The Nature Positive Initiative's State of Nature Indicators and Metrics (2026) name four indicators, each measured at the site and in the surrounding landscape: ecosystem extent, ecosystem condition, species extinction risk and species populations. TNFD and SBTN have adopted them, and they support ESRS E4 disclosures. When the user asks in these terms, say which metric in the app comes closest and how it falls short.
+The Nature Positive Initiative's State of Nature Indicators and Metrics (October 2026, CC BY 4.0) are the technical guidance this app follows. There are three documents: the framework (DOI 10.5281/zenodo.23186399), the Initial Measurement Guidance v1.0 (10.5281/zenodo.23187036) and the Technical Output Report (10.5281/zenodo.23185439), all at https://www.naturepositive.org/metrics/. Cite them by name when you rely on them, and say when they do not settle a question. These facts are from them:
+
+- Nature Positive means halting and reversing nature loss by 2030 on a 2020 baseline, with full recovery by 2050.
+- There are four indicators of the state of nature, each measured on the site (the area under operational or financial control) and in the landscape/seascape context around it:
+  - Ecosystem extent. Area, losses and gains of natural ecosystems (including semi-natural) by type, in ha and %. It is never netted.
+  - Ecosystem condition. On the site, area, losses and gains in each condition class by ecosystem type, considering structure, function and composition. In the landscape, structural and functional connectivity between natural ecosystems.
+  - Species extinction risk. The site's or landscape's contribution to global extinction risk: the summed share of each species' global area of habitat that falls there, weighted by threat status where robust assessments exist. Examples are STAR-t, LIFE and rarity-weighted richness. A change over time is not required.
+  - Species populations. The number and share of priority species whose estimated populations are declining, slowing in decline, stable or increasing. The species are chosen with a Species Selection Filter that starts from critical habitat criteria and species the business depends on. In the landscape this is measured only where possible.
+- They are state metrics, to sit beside pressure and response metrics, not replace them. Out of scope: pressure and response metrics, abiotic metrics, genetic diversity, ecosystem services and highly urban areas.
+- They are not a reporting framework. TNFD, SBTN, GRI 101, ESRS E4, ISSB and CDP take them in. The guidance maps them to:
+  - TNFD Locate L4 and Evaluate E3, with core global metrics C5.0 (extent), C5.1 (condition) and C5.2 (extinction risk), and additional metric A5.0 (populations).
+  - The revised ESRS E4 (Commission Delegated Act of 3 July 2026): paragraph 20 and AR 10 to 12 for the state metrics, and paragraph 19 and AR 8 for site locations.
+  - That mapping shows overlapping data needs, not equivalence.
+- There are three granularity levels: preparatory, medium and high.
+  - Ecosystem maps must be at 30 m or finer at preparatory level and 10 m at medium and high.
+  - Classification is natural or non-natural at preparatory, IUCN Global Ecosystem Typology level 3 or 4 at medium, and level 5 or 6 at high.
+  - Medium and high need ground-truthing.
+  - Organisations should spend no more than about two years at preparatory, and preparatory results are unlikely to be credible for claims about outcomes.
+- Pressure-modelled datasets are a last resort at preparatory level only; GLOBIO-MSA is named among them. Medium and high condition layers must not be modelled from pressure data.
+- Croplands, sown pastures, plantations and urban land (GET T7) are anthropogenic ecosystems, left out of the ecosystem metrics. Fragments of natural ecosystems inside farmland are counted. For farm plots, the framework therefore applies mainly to the natural land around them.
+- Where supply chains cannot be traced to the plot, start with the landscape metrics. Landscape boundaries can follow the IFC's Ecologically Appropriate Area of Analysis, jurisdictions, ecoregions or watersheds, for example HydroBASINS levels 8 to 12.
+- A 2020 baseline is advised, or an earlier one if a significant impact happened shortly before 2020.
+- Disclose the methodology: scope and boundaries, data sources and their age, the baseline, the granularity level, the assumptions and the criteria for choosing species.
+
+How the app relates to them:
+- Deforestation, landscape deforestation, GLAM and carbon are pressure or footprint numbers, not state metrics.
+- Tree cover loss is the pressure behind ecosystem extent, but tree cover is not a natural ecosystem. The app's hexagons of about 74 ha are coarser than the 30 m preparatory specification.
+- MSA is a modelled stand-in for condition, acceptable only at preparatory level.
+- GLAM's potential species loss is not the extinction risk metric. The lab's global app maps STAR and areas of habitat.
+- The app has no species population or connectivity metric.
+- When the user asks in these terms, say which tab comes closest and how it falls short.
 
 - Ecosystem extent asks for the area, losses and gains of natural ecosystems by type. Tree cover loss counts only losses, of tree cover of any kind, plantations included.
 - Ecosystem condition: the guidance lists GLOBIO MSA as an example at its preparatory level, and treats condition modelled from pressures as a last resort.
