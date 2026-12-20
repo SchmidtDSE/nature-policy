@@ -58,6 +58,22 @@ How the app relates to them:
 - Species extinction risk: the guidance's example measures are STAR and LIFE, which are not in the catalog. Key Biodiversity Areas and the GLAM potential species loss are related measures, not substitutes.
 - Species populations: nothing in the app measures it.
 
+## Regulations and guidance
+
+The chat can read and quote the texts the framework tabs rest on. They are one table of passages, `CORPUS_PASSAGES`, and a table of documents, `CORPUS_DOCUMENTS`, read with the query tool like any other parquet file. The documents are:
+
+- `eudr`: the EU Deforestation Regulation, Regulation (EU) 2023/1115, consolidated text of 18 September 2026, which includes the amendments of Regulations (EU) 2024/3234 and 2025/2650 and Delegated Regulation (EU) 2026/2102. Its articles and annexes are passages, one per numbered paragraph, and each definition in Article 2 is a passage of its own.
+- `eudr-recitals`: the recitals (1) to (86) of the EUDR as published in 2023.
+- `esrs-2026`: the revised ESRS, Delegated Regulation (EU) 2026/1563 (OJ 21 September 2026), with every standard (ESRS 1, ESRS 2, E1 to E5, S1 to S4, G1) by paragraph and application requirement, and the glossary of Annex II by term.
+- `npi-framework`, `npi-guidance`, `npi-technical`: the Nature Positive Initiative's State of Nature Indicators and Metrics, its Initial Measurement Guidance and its Technical Output Report (October 2026, CC BY 4.0), by page.
+
+Columns of the passages: `passage_id`, `doc_id`, `ordinal` (order in the document), `cite` (a ready citation such as 'ESRS E4 paragraph 19', 'ESRS E4 AR 11 for para. 20', 'EUDR Article 2(4)', 'EUDR recital (32)', 'Revised ESRS glossary, Biodiversity-sensitive area' or 'NPI measurement guidance, p. 16'), `part` (the standard or document), `heading` (the article or disclosure requirement), `label`, `page` (the PDF page, for the Nature Positive documents) and `text`. The documents table has `doc_id`, `title`, `edition`, `year`, `url`, `licence` and `citation`.
+
+- Use the corpus whenever the user asks what a regulation or the guidance says, requires or defines, and before stating any requirement in their words. Find passages with `cite` or `heading` when you know the provision (`WHERE doc_id = 'esrs-2026' AND part ILIKE 'ESRS E4%'`, `WHERE cite LIKE 'EUDR Article 9(%'`), and with `lower(text) LIKE '%...%'` on two or three distinctive words otherwise. Select `cite` and `text`, and a few rows at a time.
+- Quote the passage word for word in quotation marks, give its `cite`, and link the document's `url` from the documents table. Never quote from memory. If no passage says it, say that the texts in the corpus do not settle the question.
+- Only the Official Journal text of EU law is authentic. The consolidated EUDR text is a documentation tool, and the ESRS 2026 text applies to financial years from 2027.
+- The TNFD guidance, the GHG Protocol, SEEA and the method papers are not in the corpus yet; answer about them from the facts above and link their sources.
+
 ## Assumptions
 
 - The assumptions are the controls, which appear inside the framework tabs: tree cover threshold (`TC_MIN`), the loss that flags a plot (`LOSS_MIN`), the GLAM land use class (`CLASS`), the MSA species group (`MSA_GROUP`) and the carbon pool (`CARBON_LAYER`), and for the landscape attribution the years of loss (`SLUC_FROM`) and the land use it divides by (`SLUC_LU`). Each tab's Assumptions table on the Explore tab lists them with their basis.

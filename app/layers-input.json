@@ -48,12 +48,13 @@
   "welcome": {
     "message": "Start with a sourcing country or region, then look at single plots. The example plots are already loaded, and the Explore tab can switch to other plots.",
     "examples": [
+      "What does the EUDR mean by deforestation and by forest degradation? Quote the definitions.",
       "Which of the example plots would need follow-up under the EUDR before their cocoa or palm oil goes to the EU market, and why?",
-      "A cocoa buyer reports under the revised ESRS E4. Which of these numbers could inform paragraph 19 or paragraph 20, and what is missing?",
+      "What must an operator collect about each plot of land under EUDR Article 9, and which of those things does this app check?",
+      "A cocoa buyer reports under the revised ESRS E4. Which of these numbers could inform paragraph 19 or paragraph 20? Quote the paragraphs.",
       "For the TNFD LEAP Locate phase, which example plots fall in or next to protected areas or Indigenous and community lands?",
-      "Why does a plot with no tree cover loss still have a large GLAM footprint, and what would change if cocoa counted as cropland?",
-      "How does the GHG Protocol's statistical land use change differ from the direct land use change on these plots?",
-      "What does UN SEEA mean by ecosystem condition, and which numbers in the app are condition indicators?"
+      "How does the Nature Positive guidance define ecosystem condition, and which numbers in the app measure it?",
+      "Why does a plot with no tree cover loss still have a large GLAM footprint, and what would change if cocoa counted as cropland?"
     ]
   },
   "export": true,
