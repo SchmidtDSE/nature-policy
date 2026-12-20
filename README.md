@@ -23,7 +23,7 @@ Then open http://localhost:8000/screen/, and accept the notice. The 13 invented 
 
 ## Methods
 
-| Tab | Kind | Data | Resolution |
+| Tab | Type | Data | Resolution |
 |---|---|---|---|
 | EUDR | Rule | Hansen Global Forest Change v1.13; WDPA and LandMark for the land rights check | H3 resolution 8, about 74 ha; 9 and 10 for land rights |
 | TNFD LEAP | Reporting process | The land rights check for Locate; ENCORE dependency and pressure ratings (May 2026, CC BY-SA 4.0) and the other tabs for Evaluate | As the tabs it draws on; ENCORE rates activities, not places |
