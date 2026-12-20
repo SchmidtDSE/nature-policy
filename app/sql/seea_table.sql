@@ -16,7 +16,7 @@ SELECT account, entry, value, unit, source FROM (
   SELECT 4, 'Extent change', 'Tree cover lost after {{CUTOFF}}',
          round(sum(loss_after_cutoff_ha), 1), 'ha', 'EUDR' FROM s
   UNION ALL
-  SELECT 5, 'Condition', 'Mean species abundance remaining, area weighted',
+  SELECT 5, 'Condition', 'Area-weighted mean species abundance remaining',
          round(1 - sum(f.msa_loss_ha) / nullif(sum(s.polygon_ha) FILTER (WHERE f.msa_loss_ha IS NOT NULL), 0), 2),
          'share of intact', 'GLOBIO MSA' FROM s JOIN f USING (plot)
 )

@@ -117,28 +117,28 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 <body>
 <header><nav class="nav" aria-label="Main">
  <b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l9.5 5.5v11L13 24 3.5 18.5v-11z" fill="var(--terra)"/><path d="M13 8l4.8 2.8v5.5L13 19l-4.8-2.7v-5.5z" fill="var(--bg)"/></svg>Nature accounting on GLEN</b>
- <a class="opt" href="#how">How it works</a>
+ <a class="opt" href="#how">Methods</a>
  <a class="opt" href="film.html">Tour</a>
- <details class="menu opt" id="menu"><summary>Who it is for</summary><div id="menuList"></div></details>
- <a class="btn on" href="screen/">Try the app</a>
+ <details class="menu opt" id="menu"><summary>Audiences</summary><div id="menuList"></div></details>
+ <a class="btn on" href="screen/">App</a>
 </nav></header>
 
 <main>
 <section class="band"><div class="wrap hero">
  <div>
-  <h1>One set of open maps for every nature report</h1>
+  <h1>Open maps for nature reporting</h1>
   <p class="lede">Rules and methods for reporting on nature, from the EU's deforestation law to biodiversity footprints, read the same few global maps. GLEN keeps those maps in one place and runs each method in the open, so anyone can see how a number was made and check it.</p>
   <div class="cta">
-   <a class="btn on" href="#how">See how it works</a>
-   <a class="btn" href="film.html">Take the map tour</a>
-   <a class="btn" href="#who">Find your use</a>
+   <a class="btn on" href="#how">Methods</a>
+   <a class="btn" href="film.html">Map tour</a>
+   <a class="btn" href="#who">Audiences</a>
   </div>
  </div>
  <div id="heroArt" aria-label="Map layers stacked like building blocks with farm plots on top"></div>
 </div></section>
 
 <section class="band" id="how" style="padding-top:0"><div class="wrap">
- <h2>The same building blocks in every method</h2>
+ <h2>Shared building blocks</h2>
  <p class="lede">Each method is described in its own long report, and each provider rebuilds it in private. Underneath, they combine the same maps in different ways. Scroll to see which maps each one uses, or <a href="film.html">take the tour</a> on the map itself.</p>
  <div class="scrolly">
   <div class="stage"><div id="stageArt"></div></div>
@@ -147,24 +147,24 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 </div></section>
 
 <section class="band dark"><div class="wrap">
- <h2>See how every result was made</h2>
+ <h2>Transparency</h2>
  <p class="lede">A result is only as good as the maps and choices behind it. The app shows both next to every result.</p>
  <div class="three">
-  <div><h3>Sources named</h3><p>Each result lists the maps it read and their versions.</p></div>
-  <div><h3>Choices you can change</h3><p>Thresholds, land use and time periods are settings. Change one and the results update.</p></div>
-  <div><h3>Steps you can rerun</h3><p>Each calculation is written out in full, so anyone can repeat it and get the same answer.</p></div>
+  <div><h3>Sources</h3><p>Each result lists the maps it read and their versions.</p></div>
+  <div><h3>Settings</h3><p>Thresholds, land use and time periods are settings. Change one and the results update.</p></div>
+  <div><h3>Reproducibility</h3><p>Each calculation is written out in full, so anyone can repeat it and get the same answer.</p></div>
  </div>
 </div></section>
 
 <section class="band" id="who"><div class="wrap">
- <h2>Choose your line of work</h2>
+ <h2>Audiences</h2>
  <div class="pick" role="tablist" aria-label="Line of work" id="aud"></div>
  <div class="aud" id="audPanel" aria-live="polite"></div>
 </div></section>
 
 <section class="band try"><div class="wrap">
  <div>
-  <h2>Try it with example farms</h2>
+  <h2>Example plots</h2>
   <p>The app opens with thirteen example farm plots loaded. You can also upload your own or draw areas on the map. Results for every method arrive in about twelve seconds.</p>
   <p style="font-size:16px;margin:0">This is an academic prototype. Its results are not a compliance certification, an audit or legal advice.</p>
  </div>
@@ -185,12 +185,12 @@ details.src ul{margin:4px 0 0;padding-left:18px;font-size:16px}
 {
 const {BLOCKS:L,METHODS:S,stack,light}=window.NatureBlocks;
 const AUD=[
- {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Check nature claims for yourself',p:'Firms report deforestation and biodiversity figures that usually come from private models. The app lets anyone recompute them from public maps.',
-  g:[['An independent check in minutes','No licence or specialist team is needed to test a claim.'],['Every assumption in plain view','Each choice behind a result is listed with its reason.'],['Clear about its limits','Gaps in the data are stated beside the results.']]},
- {k:'practice',o:'Nature reporting',s:'Methods and disclosures',h:'Run several methods on the same sites',p:'Compare deforestation, biodiversity and carbon results side by side, from one set of plots, and see how much each depends on the choices behind it.',
-  g:[['Methods side by side','One upload gives every result for every plot.'],['Change a choice and watch it move','Thresholds, land use and time periods are settings.'],['Methods you can read','Each calculation is written out, not buried in a report.']]},
- {k:'finance',o:'Finance and sourcing',s:'Lending, investing and buying',h:'Screen sourcing areas before you report',p:'Upload the farms or plots you source from and see which need a closer look, before a regulator or investor asks.',
-  g:[['Forest cleared since 2020','For each plot, ready for deforestation due diligence.'],['Overlap with protected and Indigenous lands','A flag and a share for each plot.'],['Results per tonne','Carbon and biodiversity per tonne of product, when the upload includes volumes.']]}
+ {k:'policy',o:'Policy and regulation',s:'Oversight and public interest',h:'Independent verification',p:'Firms report deforestation and biodiversity figures that usually come from private models. The app lets anyone recompute them from public maps.',
+  g:[['Rapid checks','No licence or specialist team is needed to test a claim.'],['Assumptions','Each choice behind a result is listed with its reason.'],['Limitations','Gaps in the data are stated beside the results.']]},
+ {k:'practice',o:'Nature reporting',s:'Methods and disclosures',h:'Method comparison',p:'Compare deforestation, biodiversity and carbon results side by side, from one set of plots, and see how much each depends on the choices behind it.',
+  g:[['Comparison','One upload gives every result for every plot.'],['Settings','Thresholds, land use and time periods are settings.'],['Method text','Each calculation is written out, not buried in a report.']]},
+ {k:'finance',o:'Finance and sourcing',s:'Lending, investing and buying',h:'Supply chain screening',p:'Upload the farms or plots you source from and see which need a closer look, before a regulator or investor asks.',
+  g:[['Forest cleared since 2020','Each plot is checked for tree cover loss after the EUDR cutoff.'],['Overlap with protected and Indigenous lands','Each plot gets a flag and the share of its area that overlaps.'],['Results per tonne','Carbon and biodiversity per tonne of product, when the upload includes volumes.']]}
 ];
 const DATA=['Forest and forest loss: Hansen Global Forest Change v1.13 (CC BY 4.0)','Protected areas: World Database on Protected Areas (non-commercial use)','Key places for species: Key Biodiversity Areas (non-commercial use)','Indigenous and community lands: LandMark (CC BY-SA 4.0)','How intact nature is: GLOBIO 4 mean species abundance 2015 (CC BY 4.0)','Ecoregions: RESOLVE Ecoregions 2017 (CC BY 4.0)','Footprint factors: GLAM 1.0, Scherer et al. 2023 (CC BY 4.0)','Carbon stored in land: Conservation International 2018 (CC BY-NC 4.0)'];
 
@@ -215,7 +215,7 @@ sel.innerHTML=AUD.map(a=>`<button type="button" role="tab" id="pick-${a.k}" data
 document.getElementById('menuList').innerHTML=AUD.map(a=>`<a href="#${a.k}">${a.o}</a>`).join('');
 const show=k=>{const a=AUD.find(x=>x.k===k)||AUD[0];
  sel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===a.k));
- panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">Try the app</a></div>
+ panel.innerHTML=`<div><h3>${a.h}</h3><p class="lede">${a.p}</p><a class="btn on" href="screen/">App</a></div>
  <div class="gets">${a.g.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div>`};
 sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}});
 const route=()=>{const k=location.hash.slice(1);if(AUD.some(a=>a.k===k)){show(k);menu.open=false;document.fonts.ready.then(()=>document.getElementById('who').scrollIntoView())}};

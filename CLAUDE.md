@@ -16,7 +16,7 @@ This is an academic prototype for screening plots of land against open global ma
 - Queries run on the lab's geo-query server in the `schmidtdse` namespace, through the app's own `/api/mcp` route, which attaches the server's token. The plots travel inside the SQL (`{{PLOTS}}`). The uploaded file is stored in geo-query's private bucket through the app's `/api/uploads` route (uploads plugin `storage: "server"`), and the app runs no SQL in the browser: do not add a geo-query-wasm worker server, which loads about 11 MB of WASM before the page is ready. Every read of an `h0=*` hex dataset needs `WHERE {{H0}}` (or `{{H0_50KM}}` for reads around the plots) after its `SEMI JOIN`, so that only the plots' partitions are opened.
 - Every assumption a result depends on is a setting, a row of `app/sql/assumptions.sql` and a sentence in its section's method text. Keep the three in step.
 - The app never says a plot or supplier is "compliant" or "deforestation-free". It is not a compliance certification.
-- Headings, titles and labels are plain noun phrases with no commas, colons or parentheticals. Text is in complete sentences.
+- Headings, titles and labels are plain noun phrases with no commas, colons or parentheticals. Text is in complete sentences. Follow the writing-voice skill: name a section by its conventional term (Limitations, not "What it cannot tell you"), and put units after "in" (Area in ha), never in parentheses. Each framework tab's paragraphs are headed Question, Type, Observations, Model, Assumptions, Limitations, Reporting uses and State of nature, as they apply.
 - No Claude co-author trailers or "Generated with" lines in commits. Tool use is disclosed in `DISCLOSURE.md`.
 
 ## Testing
