@@ -15,11 +15,6 @@
     "title": "Farm plots",
     "open": "report"
   },
-  "tabs": {
-    "layers": "Layers",
-    "report": "Results",
-    "chat": "Chat"
-  },
   "header": {
     "enabled": true,
     "mode": "solid",
@@ -51,7 +46,7 @@
     ]
   },
   "welcome": {
-    "message": "Start with a sourcing country or region, then look at single plots. The example plots are already loaded, and the Results tab can switch to other plots.",
+    "message": "Start with a sourcing country or region, then look at single plots. The example plots are already loaded, and the Explore tab can switch to other plots.",
     "examples": [
       "How much tree cover has Côte d'Ivoire lost each year since 2020, and how much of it was inside protected areas?",
       "Which regions of Peru have the most likely cocoa on land that lost tree cover after 2020?",
@@ -1528,6 +1523,20 @@
       ]
     },
     {
+      "collection_id": "cgls-lc100-2019",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/cgls-lc100-2019/collection.json",
+      "group": "Forest change",
+      "assets": [
+        {
+          "id": "cgls-lc100-2019-cog",
+          "display_name": "Land cover 2019",
+          "visible": false,
+          "legend_type": "categorical",
+          "legend_label": "Copernicus land cover 2019"
+        }
+      ]
+    },
+    {
       "collection_id": "fdap-2025b-cocoa-peru-2024",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-commodities/fdap-2025b/cocoa-peru-2024/stac-collection.json",
       "group": "Cocoa",
@@ -1566,7 +1575,37 @@
       "assets": [
         {
           "id": "globio-msa-2015-overall-cog",
-          "display_name": "Mean species abundance 2015",
+          "display_name": "Mean species abundance 2015 for all species",
+          "visible": false,
+          "colormap": "viridis",
+          "rescale": "0,1",
+          "legend_label": "Mean species abundance"
+        }
+      ]
+    },
+    {
+      "collection_id": "globio-msa-2015-plants",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-plants/stac-collection.json",
+      "group": "Biodiversity and carbon",
+      "assets": [
+        {
+          "id": "globio-msa-2015-plants-cog",
+          "display_name": "Mean species abundance 2015 for plants",
+          "visible": false,
+          "colormap": "viridis",
+          "rescale": "0,1",
+          "legend_label": "Mean species abundance"
+        }
+      ]
+    },
+    {
+      "collection_id": "globio-msa-2015-wbvert",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-globio/globio-msa-2015-wbvert/stac-collection.json",
+      "group": "Biodiversity and carbon",
+      "assets": [
+        {
+          "id": "globio-msa-2015-wbvert-cog",
+          "display_name": "Mean species abundance 2015 for warm-blooded vertebrates",
           "visible": false,
           "colormap": "viridis",
           "rescale": "0,1",
@@ -1586,6 +1625,22 @@
           "colormap": "ylorbr",
           "rescale": "0,300",
           "legend_label": "Vulnerable carbon (Mg C per ha)"
+        },
+        {
+          "id": "v2-irrecoverable-2018-cog",
+          "display_name": "Irrecoverable carbon 2018",
+          "visible": false,
+          "colormap": "ylorbr",
+          "rescale": "0,300",
+          "legend_label": "Irrecoverable carbon (Mg C per ha)"
+        },
+        {
+          "id": "v2-manageable-2018-cog",
+          "display_name": "Manageable carbon 2018",
+          "visible": false,
+          "colormap": "ylorbr",
+          "rescale": "0,300",
+          "legend_label": "Manageable carbon (Mg C per ha)"
         }
       ]
     },
@@ -1709,6 +1764,11 @@
           ]
         }
       ]
+    },
+    {
+      "collection_id": "knowledge-base-2026-05",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-encore/knowledge-base-2026-05/collection.json",
+      "group": "Tables"
     }
   ],
   "max_queries_in_flight": 16
