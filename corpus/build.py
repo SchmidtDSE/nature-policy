@@ -24,8 +24,10 @@ def fetch(doc):
 def clean(t):
     t = t.replace('\xa0', ' ')
     t = re.sub(r'[ \t\r\n]+', ' ', t)
-    t = re.sub(r' \(\)', '', t)  # footnote calls left empty by removing the notes
-    return re.sub(r' ([,.;:)])', r'\1', t).strip()
+    t = re.sub(r' ([,.;:)])', r'\1', t)
+    t = re.sub(r'\s*\(\s*\)', '', t)  # footnote calls left empty by removing the notes
+    t = re.sub(r'(\w) \(s\)', r'\1(s)', t)
+    return t.strip()
 
 HEADING = {'title-article-norm': 'article', 'oj-ti-art': 'article',
            'stitle-article-norm': 'subtitle', 'oj-sti-art': 'subtitle',
@@ -135,6 +137,11 @@ def page_passages(doc):
     rows = []
     for m in re.finditer(r'===PAGE (\d+)===\n(.*?)(?=\n===PAGE |\Z)', text, re.S):
         page, body = int(m.group(1)), m.group(2)
+        # Drop the running head and page number that open a page.
+        lines = body.split('\n')
+        while lines and (lines[0].strip().isdigit() or any(re.fullmatch(h, lines[0].strip()) for h in doc.get('running_heads', []))):
+            lines.pop(0)
+        body = '\n'.join(lines)
         body = re.sub(r'-\n(?=[a-z])', '', body)
         body = clean(body)
         if len(body) < 40:

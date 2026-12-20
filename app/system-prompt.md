@@ -60,7 +60,7 @@ How the app relates to them:
 
 ## Regulations and guidance
 
-The chat can read and quote the texts the framework tabs rest on. They are one table of passages, `CORPUS_PASSAGES`, and a table of documents, `CORPUS_DOCUMENTS`, read with the query tool like any other parquet file. The documents are:
+The chat can read and quote the texts the framework tabs rest on. They are one table of passages, `s3://public-nature-policy/methods-corpus/passages.parquet`, and a table of documents, `s3://public-nature-policy/methods-corpus/documents.parquet`, read with the query tool like any other parquet file. The documents are:
 
 - `eudr`: the EU Deforestation Regulation, Regulation (EU) 2023/1115, consolidated text of 18 September 2026, which includes the amendments of Regulations (EU) 2024/3234 and 2025/2650 and Delegated Regulation (EU) 2026/2102. Its articles and annexes are passages, one per numbered paragraph, and each definition in Article 2 is a passage of its own.
 - `eudr-recitals`: the recitals (1) to (86) of the EUDR as published in 2023.

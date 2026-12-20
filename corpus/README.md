@@ -30,3 +30,7 @@ python3 -I corpus/build.py /tmp/corpus-dl /tmp/corpus-out
 ```
 
 The script downloads the EU law texts from EUR-Lex as HTML into the first directory, reads the Nature Positive texts from `sources/nature-positive/`, and writes both tables to the second. It uses BeautifulSoup and pyarrow.
+
+## Published copy
+
+The tables are published for anonymous reading at `s3://public-nature-policy/methods-corpus/passages.parquet` and `s3://public-nature-policy/methods-corpus/documents.parquet`, and over HTTPS at https://s3-west.nrp-nautilus.io/public-nature-policy/methods-corpus/passages.parquet. The STAC collection is https://s3-west.nrp-nautilus.io/public-nature-policy/methods-corpus/collection.json, and its `version` field gives the build date. A rebuild replaces both files in place. The catalog entry is maintained in boettiger-lab/geo-workflows, which publishes the files.
