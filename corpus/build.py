@@ -25,6 +25,7 @@ def clean(t):
     t = t.replace('\xa0', ' ')
     t = re.sub('\xad\\s*', '', t)  # soft hyphens
     t = t.replace('\x08', ' ')  # tab leaders in the tables of contents
+    t = re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', ' ', t)  # other control characters from the PDF text
     t = re.sub(r'[ \t\r\n]+', ' ', t)
     t = re.sub(r' ([,.;:)])', r'\1', t)
     t = re.sub(r'\s*\(\s*\)', '', t)  # footnote calls left empty by removing the notes
