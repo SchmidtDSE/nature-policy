@@ -23,6 +23,8 @@ def fetch(doc):
 
 def clean(t):
     t = t.replace('\xa0', ' ')
+    t = re.sub('\xad\\s*', '', t)  # soft hyphens
+    t = t.replace('\x08', ' ')  # tab leaders in the tables of contents
     t = re.sub(r'[ \t\r\n]+', ' ', t)
     t = re.sub(r' ([,.;:)])', r'\1', t)
     t = re.sub(r'\s*\(\s*\)', '', t)  # footnote calls left empty by removing the notes
@@ -137,10 +139,16 @@ def page_passages(doc):
     rows = []
     for m in re.finditer(r'===PAGE (\d+)===\n(.*?)(?=\n===PAGE |\Z)', text, re.S):
         page, body = int(m.group(1)), m.group(2)
-        # Drop the running head and page number that open a page.
+        # Drop the running heads and page numbers at the top and foot of a page.
         lines = body.split('\n')
-        while lines and (lines[0].strip().isdigit() or any(re.fullmatch(h, lines[0].strip()) for h in doc.get('running_heads', []))):
+        def is_head(line):
+            line = line.strip()
+            folio = line.isdigit() and abs(int(line) - page) <= 2
+            return not line or folio or any(re.fullmatch(h, line) for h in doc.get('running_heads', []))
+        while lines and is_head(lines[0]):
             lines.pop(0)
+        while lines and is_head(lines[-1]):
+            lines.pop()
         body = '\n'.join(lines)
         body = re.sub(r'-\n(?=[a-z])', '', body)
         body = clean(body)
