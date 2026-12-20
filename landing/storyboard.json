@@ -22,8 +22,8 @@
    "id": "globe",
    "seconds": 9,
    "method": "blocks",
-   "title": "Shared building blocks",
-   "caption": "Nature reporting methods all read the same few global maps",
+   "title": "Shared maps",
+   "caption": "Nature reporting frameworks read the same global maps.",
    "camera": [
     {
      "center": [
@@ -71,7 +71,7 @@
    "seconds": 10,
    "method": "blocks",
    "title": "Example plots",
-   "caption": "Four example cocoa farms in Ucayali, Peru",
+   "caption": "Four example cocoa plots in Ucayali, Peru",
    "camera": [
     {
      "center": [
@@ -110,8 +110,8 @@
    "id": "grid",
    "seconds": 9,
    "method": "blocks",
-   "title": "Shared building blocks",
-   "caption": "Every map is cut into the same hexagons, so any method can read any of them",
+   "title": "Shared maps",
+   "caption": "Every map is indexed to the same hexagons, and any framework can read any of them.",
    "camera": [
     {
      "center": [
