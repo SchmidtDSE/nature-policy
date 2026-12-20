@@ -173,7 +173,48 @@ const CSS = `
 .eudr-popup-sub { margin-top: 6px; font-weight: 600; color: #555; }
 .eudr-popup table { margin-top: 4px; border-collapse: collapse; }
 .eudr-popup th { text-align: left; font-weight: 500; padding: 1px 8px 1px 0; color: #555; }
+.eudr-metrics { align-items: flex-end; gap: 0 10px; border-bottom: 0; }
+.eudr-tabgroup { display: flex; flex-direction: column; border-top: 3px solid var(--c, #ccc); margin-top: 4px; }
+.eudr-tabgroup > span { font-size: 11px; color: var(--c, #555); font-weight: 600; padding: 2px 4px 0; text-transform: uppercase; letter-spacing: .03em; }
+.eudr-tabgroup > div { display: flex; flex-wrap: wrap; }
+.eudr-type { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; background: var(--t, #f4f4f4); border-left: 5px solid var(--c, #888);
+  padding: 6px 10px; border-radius: 3px; font-size: 13px; }
+.eudr-type b { color: var(--c, #333); font-size: 14px; }
+.eudr-type .eudr-src { flex-basis: 100%; color: #444; }
+.eudr-approach { border: 1px solid #d6d6d6; border-left: 4px solid var(--c, #888); border-radius: 4px; padding: 8px 12px; background: #fcfcfc; font-size: 13.5px; }
+.eudr-approach h4 { margin: 0 0 4px; font-size: 14px; }
+.eudr-approach dl { margin: 4px 0; }
+.eudr-approach dt { font-weight: 600; margin-top: 6px; }
+.eudr-approach dd { margin: 1px 0 0 0; }
+.eudr-approach .eudr-app { color: var(--c, #333); }
+.eudr-approach .eudr-src { margin: 6px 0 0; color: #555; font-size: 12.5px; }
+.eudr-part { font-size: 13px; line-height: 1.45; }
+.eudr-part p { margin: 0 0 4px; font-size: inherit; }
+.eudr-part-head { margin: 10px 0 2px; font-size: 13px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: .03em; }
+.eudr-settings { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 2px; padding: 6px 8px; background: #f6f6f6; border-radius: 4px; }
+.eudr-setting { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 13px; }
+.eudr-setting > span { font-weight: 600; min-width: 9em; }
+.eudr-setting button { font: inherit; font-size: 12.5px; padding: 2px 8px; border: 1px solid #aaa; border-radius: 12px; background: #fff; cursor: pointer; }
+.eudr-setting button[aria-pressed="true"] { background: #1f3b2d; border-color: #1f3b2d; color: #fff; }
+.eudr-setting select { font: inherit; font-size: 12.5px; padding: 2px 4px; }
+.eudr-cats td:first-child { border-left: 5px solid var(--c, #ccc); padding-left: 6px; }
+.param-controls { display: none !important; }
 `;
+
+/**
+ * The kinds of framework, after the use cases of the Nature Positive
+ * Initiative's State of Nature Indicators and Metrics (framework p.9,
+ * technical report p.19) and its embedding vehicles (measurement guidance
+ * p.33). Accounting standards are this app's grouping, not theirs.
+ */
+const CATEGORIES = {
+    compliance: { label: 'Compliance', color: '#b3261e', tint: '#fbe9e7' },
+    voluntary: { label: 'Voluntary disclosure', color: '#1565c0', tint: '#e8f0fb' },
+    tool: { label: 'Measurement tools', color: '#2e7d32', tint: '#e9f4ea' },
+    accounting: { label: 'Accounting standards', color: '#6d4c41', tint: '#f3ece8' },
+};
+const catStyle = (id) => { const c = CATEGORIES[id]; return c ? `--c:${c.color};--t:${c.tint}` : ''; };
+const links = (list = []) => list.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('; ');
 
 /** Screen statuses, in legend order, by the start of their text. */
 const STATUSES = [
@@ -487,15 +528,16 @@ export default {
         // own sections and hides the rest, which still run, because the
         // overview compares them all. Until glen's one-at-a-time section menu
         // (SchmidtDSE/glen#651) ships, the tabs are drawn here.
+        // Grouped by kind (CATEGORIES), in the order the tab bar shows them.
         const VIEWS = [
             { id: 'overview', label: 'Overview', sections: ['compare'], paint: 'eudr' },
-            { id: 'eudr', label: 'EUDR', sections: ['eudr', 'rights'], paint: 'eudr' },
-            { id: 'leap', label: 'TNFD LEAP', sections: ['leap', 'rights'], paint: 'eudr' },
-            { id: 'esrs', label: 'ESRS E4', sections: ['esrs'], paint: 'eudr' },
-            { id: 'seea', label: 'UN SEEA', sections: ['seea'], paint: 'msa' },
-            { id: 'msa', label: 'GLOBIO MSA', sections: ['msa'], paint: 'msa' },
-            { id: 'glam', label: 'UN GLAM', sections: ['glam'], paint: 'glam' },
-            { id: 'ghg', label: 'GHG land sector', sections: ['ghg', 'carbon', 'landscape'], paint: 'carbon' },
+            { id: 'eudr', label: 'EUDR', cat: 'compliance', sections: ['eudr', 'rights'], paint: 'eudr' },
+            { id: 'esrs', label: 'ESRS E4', cat: 'compliance', sections: ['esrs'], paint: 'eudr' },
+            { id: 'leap', label: 'TNFD LEAP', cat: 'voluntary', sections: ['leap', 'rights'], paint: 'eudr' },
+            { id: 'msa', label: 'GLOBIO MSA', cat: 'tool', sections: ['msa'], paint: 'msa' },
+            { id: 'glam', label: 'UNEP GLAM', cat: 'tool', sections: ['glam'], paint: 'glam' },
+            { id: 'seea', label: 'UN SEEA', cat: 'accounting', sections: ['seea'], paint: 'msa' },
+            { id: 'ghg', label: 'GHG Protocol', cat: 'accounting', sections: ['ghg', 'carbon', 'landscape'], paint: 'carbon' },
         ];
         const VIEW_SECTIONS = [...new Set(VIEWS.flatMap(v => v.sections))];
         const MENU_SECTIONS = VIEW_SECTIONS.filter(id => id !== 'compare');
@@ -504,7 +546,7 @@ export default {
         // The tab each colouring section opens from the comparison.
         const VIEW_OF = { eudr: 'eudr', msa: 'msa', glam: 'glam', carbon: 'ghg', landscape: 'ghg' };
         // The comparison's column headings.
-        const SHORT_LABELS = { eudr: 'EUDR', msa: 'GLOBIO MSA', glam: 'UN GLAM', carbon: 'Carbon', landscape: 'Landscape' };
+        const SHORT_LABELS = { eudr: 'EUDR', msa: 'GLOBIO MSA', glam: 'UNEP GLAM', carbon: 'Direct LUC', landscape: 'Statistical LUC' };
         // Sections whose data are licensed for non-commercial use only.
         const NON_COMMERCIAL = ['rights', 'carbon'];
         const shown = () => ctx.report?.shownSections?.() ?? MENU_SECTIONS;
@@ -538,7 +580,9 @@ export default {
             if (!metricBody) return;
             const on = shown();
             const nc = NON_COMMERCIAL.every(id => !on.includes(id));
-            metricBody.innerHTML = `<div class="eudr-metrics" role="tablist" aria-label="Framework">${VIEWS.map(v => `<button type="button" role="tab" data-view="${v.id}" aria-selected="${v.id === view}" aria-pressed="${v.id === view}">${esc(v.label)}</button>`).join('')}</div>
+            const tab = (v) => `<button type="button" role="tab" data-view="${v.id}" aria-selected="${v.id === view}" aria-pressed="${v.id === view}">${esc(v.label)}</button>`;
+            const groups = [{ cat: null, views: VIEWS.filter(v => !v.cat) }, ...Object.keys(CATEGORIES).map(cat => ({ cat, views: VIEWS.filter(v => v.cat === cat) }))];
+            metricBody.innerHTML = `<div class="eudr-metrics" role="tablist" aria-label="Framework">${groups.filter(g => g.views.length).map(g => `<div class="eudr-tabgroup" style="${catStyle(g.cat)}"><span>${g.cat ? esc(CATEGORIES[g.cat].label) : '&nbsp;'}</span><div>${g.views.map(tab).join('')}</div></div>`).join('')}</div>
               <p class="eudr-metric-note">${view === 'overview'
                 ? 'Each tab explains one framework on the same plots. The overview says how they relate and compares their numbers.'
                 : 'This tab shows one framework. The map colours the plots by its number; click a plot to see its results.'}</p>
@@ -549,6 +593,50 @@ export default {
                 ctx.report?.showSections?.(menu);
             });
         };
+        // A framework tab's parts: the coloured line naming its kind, the box
+        // with the framework's own steps, and the app's application of it,
+        // each part with the settings that belong to it.
+        ctx.cardType('fw-type', {
+            render(body, card) {
+                const c = CATEGORIES[card.category];
+                body.innerHTML = `<div class="eudr-type" style="${catStyle(card.category)}"><b>${esc(c?.label || '')}</b><span>${card.kind || ''}</span>${card.sources?.length ? `<span class="eudr-src">Sources: ${links(card.sources)}</span>` : ''}</div>`;
+            },
+        });
+        ctx.cardType('fw-approach', {
+            render(body, card) {
+                body.innerHTML = `<div class="eudr-approach" style="${catStyle(card.category)}"><h4>${esc(card.name || '')}</h4>${card.intro ? `<p>${card.intro}</p>` : ''}<dl>${(card.steps || []).map(st => `<dt>${st.name}</dt><dd>${st.html}${st.app ? ` <span class="eudr-app">In this app: ${st.app}</span>` : ''}</dd>`).join('')}</dl>${card.footnote ? `<p class="eudr-src">${card.footnote}</p>` : ''}</div>`;
+            },
+        });
+        const bus = ctx.params;
+        const settingsRows = new Set();
+        const drawSetting = (el, id) => {
+            const p = bus?.get?.(id);
+            if (!p) { el.remove(); return; }
+            const val = bus.values[id];
+            const opts = p.options || [];
+            const optLabel = (o) => (o && typeof o === 'object' ? (o.label ?? o.value) : o);
+            const optVal = (o) => (o && typeof o === 'object' ? o.value : o);
+            el.innerHTML = `<span>${esc(p.label || id)}</span>` + (opts.length > 5
+                ? `<select aria-label="${esc(p.label || id)}">${opts.map(o => `<option value="${esc(String(optVal(o)))}" ${String(optVal(o)) === String(val) ? 'selected' : ''}>${esc(String(optLabel(o)))}</option>`).join('')}</select>`
+                : opts.map(o => `<button type="button" data-v="${esc(String(optVal(o)))}" aria-pressed="${String(optVal(o)) === String(val)}">${esc(String(optLabel(o)))}</button>`).join(''));
+            const pick = (v) => { const o = opts.find(x => String(optVal(x)) === v); if (o !== undefined) bus.set(id, optVal(o)); };
+            el.querySelectorAll('button[data-v]').forEach(b => b.addEventListener('click', () => pick(b.dataset.v)));
+            el.querySelector('select')?.addEventListener('change', (e) => pick(e.target.value));
+        };
+        bus?.subscribe?.(() => { for (const r of [...settingsRows]) { if (!r.el.isConnected) settingsRows.delete(r); else drawSetting(r.el, r.id); } });
+        ctx.cardType('fw-part', {
+            render(body, card) {
+                body.innerHTML = `<div class="eudr-part">${card.heading ? `<div class="eudr-part-head">${esc(card.heading)}</div>` : ''}<p>${card.label ? `<strong>${esc(card.label)}.</strong> ` : ''}${card.html || ''}</p>${card.controls?.length ? '<div class="eudr-settings"></div>' : ''}</div>`;
+                const box = body.querySelector('.eudr-settings');
+                for (const id of card.controls || []) {
+                    const el = doc.createElement('div');
+                    el.className = 'eudr-setting';
+                    box.appendChild(el);
+                    settingsRows.add({ el, id });
+                    drawSetting(el, id);
+                }
+            },
+        });
         ctx.cardType('metric-picker', {
             render(body) { metricBody = body; applyView(); },
         });

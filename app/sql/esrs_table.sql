@@ -17,6 +17,6 @@ SELECT disclosure, datapoint, value, unit, source FROM (
          round(sum(msa_loss_ha), 1), 'ha', 'GLOBIO MSA' FROM f
   UNION ALL
   SELECT 5, 'Not in the mapping', 'Potential species loss in the region',
-         round(sum(glam_regional_updf), 2), 'µPDF·yr', 'UN GLAM' FROM f
+         round(sum(glam_regional_updf), 2), 'µPDF·yr', 'UNEP GLAM' FROM f
 )
 ORDER BY k

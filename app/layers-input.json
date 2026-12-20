@@ -442,7 +442,15 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>This app explains the frameworks that banks, investors and companies use to report on nature, one framework per tab, using the same farm plots in every tab. Each tab says what its framework asks, which data it draws on, how it turns them into its numbers for these plots, what it assumes, what it cannot tell you and where the result goes next. The data layers themselves, tree cover loss, species ranges and protected areas, are explored in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p>The frameworks are not one kind of thing. A <strong>rule</strong>, the EU Deforestation Regulation, says what a company must prove about each plot. <strong>Reporting standards</strong>, the TNFD recommendations, ESRS E4, the UN System of Environmental-Economic Accounting (SEEA) and the GHG Protocol, say what to report and where. <strong>Metric models</strong>, GLOBIO mean species abundance and UN GLAM, turn maps into one number. A rule gives a verdict to check and a model gives an estimate, so compare them with care.</p><p><strong>State of nature.</strong> The Nature Positive Initiative’s <a href=\"https://www.naturepositive.org/metrics/\" target=\"_blank\" rel=\"noopener\">State of Nature Indicators and Metrics</a> (2026) are the technical guidance this app follows. They name four indicators of the state of nature: ecosystem extent, ecosystem condition, species extinction risk and species populations, each measured on the site and in the landscape around it. They are not a reporting framework of their own; TNFD, SBTN, GRI and ESRS E4 take them in. Most numbers in this app measure pressure on nature, such as deforestation and footprints, not its state, and the guidance means state metrics to sit beside those, not to replace them. Farm plots are croplands and plantations, which the guidance treats as human-made ecosystems and leaves out of its ecosystem metrics, so for these plots it applies mainly to the natural land around them. Its lowest level of detail, called preparatory, asks for maps at 30 m or finer; this app reads hexagons of about 74 ha, so its numbers are a first screen below even that level.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Framework</th><th>Type</th><th>Result for the plots</th><th>State of nature</th></tr></thead><tbody><tr><td>EUDR</td><td>Rule</td><td>A check on each plot: tree cover loss after 2020, and land rights.</td><td>Pressure: conversion of forest. Points to ecosystem extent.</td></tr><tr><td>TNFD LEAP</td><td>Reporting process</td><td>The order of work, Locate, Evaluate, Assess and Prepare, which draws on every other tab, with ENCORE ratings of what each commodity depends on and the pressures it drives.</td><td>Takes in all four indicators, in Locate and Evaluate.</td></tr><tr><td>ESRS E4</td><td>Reporting standard</td><td>The biodiversity datapoints a company under EU law discloses.</td><td>The revised standard asks for them in paragraph 20.</td></tr><tr><td>UN SEEA</td><td>Accounting standard</td><td>Extent and condition accounts, whose terms the other standards borrow.</td><td>The source of the extent and condition terms.</td></tr><tr><td>GLOBIO MSA</td><td>Metric model</td><td>Intact land lost on the plots, in hectares.</td><td>Ecosystem condition, as a modelled stand-in of last resort.</td></tr><tr><td>UN GLAM</td><td>Metric model</td><td>Potential species loss from the land use, in PDF·yr.</td><td>Pressure: an impact factor, not extinction risk.</td></tr><tr><td>GHG land sector</td><td>Reporting standard with models</td><td>Emissions from land use change, for Scope 3 and ESRS E1.</td><td>Outside it: climate, not living nature.</td></tr></tbody></table><p>The table below has a row for each plot and a column for each number a tab computes, coloured as that tab colours the map. EUDR shows its class, and the other columns show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the frameworks disagree, because each answers a different question. Click a column heading to open its tab.</p><p>A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low: comparing cocoa with oil palm per tonne compares their yields as much as their land.</p>"
+          "html": "<p>This app explains the frameworks and tools that banks, investors and companies use to assess and report on nature, one per tab, on the same farm plots. Its terms follow the Nature Positive Initiative’s <a href=\"https://www.naturepositive.org/metrics/\" target=\"_blank\" rel=\"noopener\">State of Nature Indicators and Metrics</a> (2026). These are the shared technical guidance on measuring the state of nature that TNFD, SBTN, GRI and the EU reporting standards are taking up. The data layers themselves are explored in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p>Each framework tab has the same layout. A coloured line gives its kind and links its authoritative sources. A definition and the question it answers come next. A box sets out the framework’s own steps in its own terms. Below the box, the application to the plots gives the observations the app reads, the model it applies, the settings for each, its limitations and its relation to the state of nature metrics.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p><strong>Kinds of framework.</strong> The Nature Positive guidance names four uses of nature metrics (framework p.9; technical report p.19) and expects its metrics to be embedded in disclosure standards and in “measurement tools and services” (measurement guidance p.33). The tabs are grouped by these kinds, and each group has a colour.</p><table class=\"eudr-crosswalk eudr-cats\"><thead><tr><th>Kind</th><th>Meaning</th><th>Examples in the guidance</th><th>Tabs</th></tr></thead><tbody><tr style=\"--c:#b3261e\"><td>Compliance</td><td>Metrics that a law or a mandatory standard requires.</td><td>CSRD, EUDR</td><td>EUDR, ESRS E4</td></tr><tr style=\"--c:#1565c0\"><td>Voluntary disclosure</td><td>Metrics that an organisation chooses to disclose under a voluntary framework.</td><td>TNFD, GRI</td><td>TNFD LEAP</td></tr><tr style=\"--c:#2e7d32\"><td>Measurement tools</td><td>Models, methods and databases that produce metrics for the other uses.</td><td>Measurement tools and services</td><td>GLOBIO MSA, UNEP GLAM, and ENCORE in the TNFD LEAP tab</td></tr><tr style=\"--c:#6d4c41\"><td>Accounting standards</td><td>Standards for compiling accounts. This group is the app’s own and is not one of the guidance’s uses.</td><td>The guidance takes its ecosystem terms from UN SEEA and leaves greenhouse gases out of scope.</td><td>UN SEEA, GHG Protocol</td></tr><tr><td>Strategy, target setting and tracking</td><td>Metrics for setting and tracking targets.</td><td>SBTN, corporate strategies</td><td>None yet</td></tr><tr><td>Aligning financial flows</td><td>Metrics for directing finance.</td><td>Multilateral development banks, financial institutions</td><td>None yet</td></tr></tbody></table><details><summary>Terms used in the app</summary><p><strong>Terms.</strong> These definitions are quoted or condensed from the glossary of the Nature Positive technical report (Appendix D), which takes several of them from UN SEEA and TNFD.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Term</th><th>Definition</th><th>Page</th></tr></thead><tbody><tr><td>Framework</td><td>A structured approach or system of concepts, principles and methodologies that guides decision-making, assessment or analysis.</td><td>technical report p.148</td></tr><tr><td>Indicator</td><td>A quantitative or qualitative factor contributing to understanding the state of nature, such as ecosystem extent. It can be measured through one or several metrics.</td><td>technical report p.149</td></tr><tr><td>Metric</td><td>A system or standard of measurement used to indicate the current state or condition of a site, ecosystem or landscape.</td><td>technical report p.149</td></tr><tr><td>Proxy metric</td><td>A calculation or metric that represents the value of a particular element of the state of nature.</td><td>technical report p.150</td></tr><tr><td>Pressure metrics</td><td>Measures of human activities that directly or indirectly change the state of the environment and ecosystems.</td><td>technical report p.149</td></tr><tr><td>State of nature</td><td>The state in the pressure–state–response model used by TNFD and SBTN. Responses reduce pressures, and the state of nature changes as pressures are managed. State metrics complement pressure and response metrics and do not replace them.</td><td>technical report p.18</td></tr><tr><td>Footprint</td><td>The environmental impact of an activity, process or organisation, often measured in terms of resource use or impacts on biodiversity.</td><td>technical report p.148</td></tr><tr><td>Site</td><td>An area of direct operations or influence, such as a farm or plantation. A production unit of origin is a mapped farm, field or plantation, and a sourcing area is a region whose farms are not known.</td><td>technical report p.149–150</td></tr><tr><td>Landscape</td><td>A defined area with common ecological and socioeconomic characteristics, delineated by watersheds, ecosystems, jurisdictions or sourcing areas.</td><td>technical report p.149</td></tr><tr><td>Natural ecosystems</td><td>Ecosystems where human impact on composition, structure and function is low compared to natural factors, including semi-natural ecosystems. Anthropogenic ecosystems, such as croplands and plantations, are created and maintained by people.</td><td>technical report p.147, 149</td></tr><tr><td>Ecosystem extent</td><td>The size of an ecosystem asset, from UN SEEA. An ecosystem asset is a contiguous space of one ecosystem type.</td><td>technical report p.148</td></tr><tr><td>Ecosystem condition</td><td>The quality of an ecosystem, measured in terms of its abiotic and biotic characteristics, from UN SEEA.</td><td>technical report p.148</td></tr><tr><td>Reference condition</td><td>The condition against which past, present and future condition is compared, where every condition indicator equals one, from UN SEEA.</td><td>technical report p.150</td></tr><tr><td>Granularity level</td><td>The level of detail of the data. The guidance has three levels: preparatory, medium and high.</td><td>technical report p.148</td></tr></tbody></table></details><p><strong>State of nature.</strong> The guidance names four indicators of the state of nature: ecosystem extent, ecosystem condition, species extinction risk and species populations. Each is measured on the site and in the landscape around it. Most numbers in this app are pressure metrics or footprints, which the guidance means its state metrics to sit beside. Farm plots are croplands and plantations, which the guidance treats as anthropogenic ecosystems and leaves out of its ecosystem metrics, so for these plots it applies mainly to the natural land around them. Its preparatory level asks for maps at 30 m or finer, and this app reads hexagons of about 74 ha, so its numbers are a first screen below even that level.</p>"
+        },
+        {
+          "type": "text",
+          "html": "<p><strong>Comparison.</strong> Each tab against the kinds above and the pressure–state–response model.</p><table class=\"eudr-crosswalk eudr-cats\"><thead><tr><th>Tab</th><th>Kind</th><th>Result for the plots</th><th>Pressure, state or response</th></tr></thead><tbody><tr style=\"--c:#b3261e\"><td>EUDR</td><td>Compliance</td><td>A check on each plot for tree cover loss after 2020 and for overlap with protected and community lands.</td><td>Pressure: conversion of forest.</td></tr><tr style=\"--c:#b3261e\"><td>ESRS E4</td><td>Compliance</td><td>The datapoints a company under EU law would draw from the other tabs.</td><td>Asks for pressure and state metrics.</td></tr><tr style=\"--c:#1565c0\"><td>TNFD LEAP</td><td>Voluntary disclosure</td><td>The steps of a nature assessment, with ENCORE ratings of dependencies and pressures.</td><td>Takes in all three.</td></tr><tr style=\"--c:#2e7d32\"><td>GLOBIO MSA</td><td>Measurement tool</td><td>Intact land lost on the plots, in hectares.</td><td>A modelled proxy for ecosystem condition, built from pressures.</td></tr><tr style=\"--c:#2e7d32\"><td>UNEP GLAM</td><td>Measurement tool</td><td>Potential species loss from a year of land use, in PDF·yr.</td><td>Pressure: a footprint.</td></tr><tr style=\"--c:#6d4c41\"><td>UN SEEA</td><td>Accounting standard</td><td>Extent and condition entries for the plots.</td><td>State: the source of the extent and condition terms.</td></tr><tr style=\"--c:#6d4c41\"><td>GHG Protocol</td><td>Accounting standard</td><td>Emissions from land use change.</td><td>Pressure on climate, outside the guidance’s scope.</td></tr></tbody></table><p>The table below has a row for each plot and a column for each number a tab computes, coloured as that tab colours the map. EUDR shows its class, and the other columns show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the frameworks disagree, because each answers a different question. Click a column heading to open its tab.</p><p>A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low. Comparing cocoa with oil palm per tonne therefore compares their yields as much as their land.</p>"
         },
         {
           "type": "metric-compare"
@@ -467,8 +475,85 @@
       },
       "cards": [
         {
+          "type": "fw-type",
+          "category": "compliance",
+          "kind": "EU regulation of the European Parliament and Council",
+          "sources": [
+            {
+              "label": "Regulation (EU) 2023/1115 on EUR-Lex",
+              "url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj"
+            },
+            {
+              "label": "European Commission page on the regulation",
+              "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> Was each plot forest at the end of 2020, and has it lost tree cover since? Cocoa, coffee, oil palm, soy, cattle, rubber or wood from land deforested after 31 December 2020 cannot be sold in the EU.</p><p><strong>Type.</strong> A rule. The EU Deforestation Regulation (Regulation (EU) 2023/1115) asks for proof about each plot, not a score. Of the metrics here it is the closest to plain observation.</p><p><strong>Observations.</strong> Landsat satellite images, which Hansen Global Forest Change turns into the tree cover of each 30 m pixel in 2000 and the year it was lost.</p><p><strong>Model.</strong> Little. Tree cover at the end of 2020 is tree cover in 2000 less the loss up to 2020, and the maps are read on hexagons of about 74 ha, each weighted by the share of the plot in it.</p><p><strong>Assumptions.</strong> The tree cover that counts as forest, and the loss that flags a plot, both in Settings. Hansen stands in for the EU’s own reference map, JRC Global Forest Cover 2020, which is not yet in the catalog. A plot below the tree cover threshold is reported as Little tree cover in 2020, not as forest on the cutoff date.</p><p><strong>Limitations.</strong> Tree cover is not forest in the regulation’s sense. Hansen counts shaded cocoa and other agroforestry as tree cover, while the regulation counts land under agricultural use as not forest, so the screen can read full-canopy cocoa as forest in 2020 and its renovation as loss. Loss also includes plantation harvest, fire and storms. A plot of a few hectares reports the 74 ha cells around it, and the table gives each plot’s share of its cells. A flag calls for a closer look and does not decide compliance.</p><p><strong>State of nature.</strong> Deforestation is a pressure: the conversion of a natural ecosystem. The Nature Positive Initiative’s ecosystem extent metric measures its result as losses and gains of natural ecosystems by type, never netted, from a 2020 baseline, the same year as the EUDR cutoff. Its preparatory level asks for maps of natural and non-natural land at 30 m or finer. This check reads tree cover, which is not the same as a natural ecosystem, on cells of about 74 ha. The plots themselves, as cropland or plantation, are human-made ecosystems that the metric leaves out, so it applies to the natural land around them.</p><p><strong>Reporting uses.</strong> The due diligence statement a company files before placing the product on the EU market, which needs each plot’s location and an assessment of the risk that it was deforested after 2020. The regulation also requires that the product was made legally, which the land rights check below covers.</p>"
+          "html": "<p><strong>Definition.</strong> The EU Deforestation Regulation prohibits placing cattle, cocoa, coffee, oil palm, rubber, soya and wood, and products made from them, on the EU market, or exporting them, unless they are deforestation-free, were produced legally and are covered by a due diligence statement (Article 3). The Nature Positive guidance gives it as an example of the compliance use case (framework p.9).</p><p><strong>Question.</strong> Was each plot forest at the end of 2020, and has it lost tree cover since?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "compliance",
+          "name": "Due diligence under the regulation",
+          "steps": [
+            {
+              "name": "Definitions, Article 2",
+              "html": "Forest is land of more than 0.5 ha with trees higher than 5 m and canopy cover of more than 10%, excluding land under agricultural use. Deforestation is the conversion of forest to agricultural use. A product is deforestation-free when it was produced on land not deforested after 31 December 2020.",
+              "app": "the tree cover threshold below stands in for the canopy cover test."
+            },
+            {
+              "name": "Information, Article 9",
+              "html": "The operator collects the geolocation of every plot of land where the commodity was produced, with the date or time range of production.",
+              "app": "the plots are the geolocations."
+            },
+            {
+              "name": "Risk assessment, Article 10",
+              "html": "The operator assesses the risk that the product does not comply, against criteria that include the country’s risk benchmark under Article 29, the presence of forests and of Indigenous peoples, and the complexity of the supply chain.",
+              "app": "the tree cover loss screen and the land rights check are inputs to this step."
+            },
+            {
+              "name": "Risk mitigation, Article 11",
+              "html": "Unless the risk is negligible, the operator takes further measures, such as independent surveys or audits, before placing the product on the market."
+            },
+            {
+              "name": "Due diligence statement, Article 4",
+              "html": "The operator files a statement through the EU information system that due diligence found no risk or only negligible risk."
+            }
+          ],
+          "footnote": "The article summaries are this app’s reading of the regulation and are not legal advice."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "Hansen Global Forest Change v1.13 maps the tree cover of each 30 m Landsat pixel in 2000 and the year in which it was lost. The app reads these maps on H3 hexagons of about 74 ha and weights each hexagon by the share of the plot in it.",
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "Tree cover at the end of 2020 is tree cover in 2000 less the loss up to 2020. A plot below the tree cover threshold is reported as having little tree cover in 2020. A plot above it is flagged when the share of its cells lost after 2020 reaches the loss threshold. Hansen stands in for the EU’s reference map, JRC Global Forest Cover 2020, which is not yet in the catalog. Per-tonne results spread the loss over the amortisation period and divide it by the plot’s annual volume.",
+          "controls": [
+            "tc",
+            "loss",
+            "amort"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "Tree cover is not forest in the regulation’s sense. Hansen counts shaded cocoa and other agroforestry as tree cover, while the regulation excludes land under agricultural use from forest, so the screen can read full-canopy cocoa as forest in 2020 and its renovation as loss. Loss also includes plantation harvest, fire and storms. A plot of a few hectares reports the 74 ha cells around it, and the table gives each plot’s share of its cells. A flag calls for a closer look and does not decide compliance."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "Deforestation is a pressure: the conversion of a natural ecosystem. The Nature Positive ecosystem extent metric measures its result as losses and gains of natural ecosystems by type, never netted, from a 2020 baseline, the same year as the EUDR cutoff. Its preparatory level asks for maps of natural and non-natural land at 30 m or finer. This check reads tree cover on cells of about 74 ha, and tree cover is not the same as a natural ecosystem. The plots themselves are cropland or plantation, which the metric leaves out, so it applies to the natural land around them."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "The due diligence statement that an operator files before placing the product on the EU market."
         },
         {
           "type": "number",
@@ -733,13 +818,71 @@
     },
     {
       "id": "leap",
-      "label": "TNFD LEAP",
-      "color": "#00695c",
+      "label": "TNFD LEAP approach",
+      "color": "#1565c0",
       "method": "LEAP is the sequence of the TNFD recommendations. This tab shows the data each step would draw on for these plots. It is not an assessment of any company. The dependency and pressure ratings are from the ENCORE knowledge base, May 2026 edition (Global Canopy, UNEP FI and UNEP-WCMC, doi:10.34892/dz3x-y059), licensed CC BY-SA 4.0 and read from the lab’s copy on NRP. Each plot’s commodity column picks an ENCORE activity: growing of perennial crops for cocoa, coffee, oil palm and rubber; growing of cereals, leguminous crops and oil seeds for soy; raising of cattle and buffaloes for cattle; and logging for wood. Ratings run from very low to very high; ratings that ENCORE marks not applicable are left out, and those it has no data for are shown as such. Ratings are categories and are never added or averaged.",
       "cards": [
         {
+          "type": "fw-type",
+          "category": "voluntary",
+          "kind": "Assessment approach of a voluntary disclosure framework",
+          "sources": [
+            {
+              "label": "TNFD recommendations",
+              "url": "https://tnfd.global/"
+            },
+            {
+              "label": "TNFD assessment guidance, the LEAP approach",
+              "url": "https://tnfd.global/assessment-guidance/"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> Where does a company meet nature through these plots, what does it depend on and affect there, which risks follow, and what should it disclose?</p><p><strong>Type.</strong> A reporting process. The Taskforce on Nature-related Financial Disclosures (TNFD) sets out four steps it calls LEAP and a set of metrics to disclose. LEAP makes no number of its own: it says which numbers to gather, in what order, and why.</p><p><strong>Locate.</strong> Where the business meets nature, and whether those places are sensitive. Here that is the plots, and whether they fall in protected areas or on Indigenous and community lands, in the check below. The species and Key Biodiversity Areas of those places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p><strong>Evaluate.</strong> What the business depends on from nature, such as water and pollination, and the pressures it puts on nature. The tables below give the <a href=\"https://encorenature.org\" target=\"_blank\" rel=\"noopener\">ENCORE</a> knowledge base’s ratings for each commodity of the plots: how much growing it depends on each ecosystem service, and how much it drives each pressure on nature. The size of the pressures on these plots is in the EUDR, GLOBIO MSA and UN GLAM tabs.</p><p><strong>Assess.</strong> Which dependencies and pressures become risks or opportunities for the business. For these commodities the most direct risk is losing access to the EU market under the EUDR.</p><p><strong>Prepare.</strong> What to disclose and where. The TNFD core metrics include land use change and the area of land under management. A company under EU law reports the same numbers under ESRS E4, in its own tab.</p><p><strong>Limitations.</strong> LEAP is a company’s own assessment, and which risks matter depends on its business. This tab shows the data steps, not their outcome. ENCORE rates kinds of business activity, not places: every plot of a commodity gets the same ratings wherever it is, and a rating says how material a dependency or pressure usually is, not how large it is on these plots. ENCORE does not separate perennial crops, so cocoa, coffee, oil palm and rubber share the ratings of growing perennial crops. Plots with no commodity, or one other than these and soy, cattle and wood, have no ENCORE rows.</p><p><strong>State of nature.</strong> The Nature Positive Initiative’s four indicators feed Locate (step L4) and Evaluate (step E3). Its guidance maps them to the TNFD core global disclosure metrics C5.0 ecosystem extent, C5.1 ecosystem condition and C5.2 species extinction risk, with species populations as additional metric A5.0, and maps locations and land use to C1.0 and C1.1. Its species selection starts from species the business depends on, as a LEAP dependency assessment finds them, and species of critical habitat. For supply chains that cannot be traced to the plot, it advises starting with the landscape around the sourcing area.</p>"
+          "html": "<p><strong>Definition.</strong> The recommendations of the Taskforce on Nature-related Financial Disclosures (TNFD), published in September 2023, are a voluntary framework for disclosing nature-related dependencies, impacts, risks and opportunities. LEAP is the TNFD’s guidance on how an organisation assesses them, in four phases of four components each. The Nature Positive guidance gives TNFD as an example of the voluntary disclosure use case (framework p.9).</p><p><strong>Question.</strong> Where does a company meet nature through these plots, what does it depend on and affect there, which risks follow, and what should it disclose?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "voluntary",
+          "name": "LEAP phases",
+          "steps": [
+            {
+              "name": "Locate the interface with nature",
+              "html": "L1 Span of the business model and value chain. L2 Dependency and impact screening. L3 Interface with nature. L4 Interface with sensitive locations.",
+              "app": "the ENCORE ratings below screen the commodities (L2), the plots and their ecoregions are the interface (L3), and the land rights check below finds sensitive locations (L4). Key Biodiversity Areas are in the global app."
+            },
+            {
+              "name": "Evaluate dependencies and impacts",
+              "html": "E1 Identification of environmental assets, ecosystem services and impact drivers. E2 Identification of dependencies and impacts. E3 Dependency and impact measurement. E4 Impact materiality assessment.",
+              "app": "ENCORE names the services and pressures (E1, E2), and the EUDR, GLOBIO MSA and UNEP GLAM tabs measure pressures on the plots (E3). The Nature Positive guidance places its state of nature metrics in E3."
+            },
+            {
+              "name": "Assess risks and opportunities",
+              "html": "A1 Risk and opportunity identification. A2 Adjustment of existing risk mitigation and management. A3 Risk and opportunity measurement and prioritisation. A4 Risk and opportunity materiality assessment."
+            },
+            {
+              "name": "Prepare to respond and report",
+              "html": "P1 Strategy and resource allocation plans. P2 Target setting and performance management. P3 Reporting. P4 Presentation.",
+              "app": "the TNFD core metrics include land use change and, through the Nature Positive mapping, C5.0 ecosystem extent, C5.1 ecosystem condition, C5.2 species extinction risk and A5.0 species populations."
+            }
+          ],
+          "footnote": "Component names follow the TNFD LEAP guidance, version 1.1 (2023). The Assess and Prepare phases depend on the company’s business, and this app does not carry them out."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "The ENCORE knowledge base (May 2026 edition) rates how much each economic activity depends on 25 ecosystem services and drives 13 pressures on nature, from very low to very high. Each plot’s commodity picks an ENCORE activity. <a href=\"https://encorenature.org/en/data-and-methodology/methodology\" target=\"_blank\" rel=\"noopener\">ENCORE’s methodology</a> explains how the ratings are made.",
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "LEAP is a company’s own assessment, and which risks matter depends on its business. This tab shows the data for its first steps and not their outcome. ENCORE rates kinds of business activity and not places, so every plot of a commodity gets the same ratings wherever it is, and a rating says how material a dependency or pressure usually is, not how large it is on these plots. ENCORE does not separate perennial crops, so cocoa, coffee, oil palm and rubber share one set of ratings. Plots with no commodity, or with a commodity other than these and soy, cattle and wood, have no ENCORE rows."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "The Nature Positive guidance maps its four indicators to the TNFD core global disclosure metrics C5.0 ecosystem extent, C5.1 ecosystem condition and C5.2 species extinction risk, with species populations as additional metric A5.0, and maps locations and land use to C1.0 and C1.1. Its species selection starts from species the business depends on, as a LEAP dependency assessment finds them, and species of critical habitat. For supply chains that cannot be traced to the plot, it advises starting with the landscape around the sourcing area."
         },
         {
           "type": "table",
@@ -824,7 +967,7 @@
     {
       "id": "rights",
       "label": "Land rights and protected areas",
-      "color": "#6a1b9a",
+      "color": "#b3261e",
       "queries": {
         "plots": {
           "file": "sql/context_table.sql"
@@ -834,7 +977,40 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Question.</strong> Does a plot overlap a protected area, or land held by Indigenous peoples or local communities? The EUDR requires that a product was made under the laws of its country of production, including land use rights, environmental protection and free, prior and informed consent.</p><p><strong>Observations.</strong> Boundaries that governments and communities have mapped: protected areas in the World Database on Protected Areas (WDPA), and Indigenous and community lands in LandMark. Nothing is observed on the ground.</p><p><strong>Limitations.</strong> An overlap is a reason to ask for permits, land titles and records of consent, not a finding of illegality. Both maps are incomplete, so no overlap is not proof that no claim exists. For the species and ecosystems of these places, use the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p>"
+          "html": "<p><strong>Question.</strong> Does a plot overlap a protected area, or land held by Indigenous peoples or local communities?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "compliance",
+          "name": "Legality under the regulation",
+          "steps": [
+            {
+              "name": "Article 3(b)",
+              "html": "Products must have been produced in accordance with the relevant legislation of the country of production."
+            },
+            {
+              "name": "Article 2(40)",
+              "html": "Relevant legislation covers land use rights, environmental protection, forest rules, third parties’ rights, labour and human rights, and free, prior and informed consent, among others.",
+              "app": "an overlap points to the documents that this step needs."
+            }
+          ],
+          "footnote": "TNFD’s Locate step L4, interface with sensitive locations, asks the same question of the plots."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "Boundaries that governments and communities have mapped: protected areas in the World Database on Protected Areas (WDPA), and Indigenous and community lands in LandMark. Nothing is observed on the ground.",
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "A plot overlaps a layer when any of its H3 resolution-10 cells, of about 1.5 ha, falls in a cell of that layer."
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "An overlap is a reason to ask for permits, land titles and records of consent. It is not a finding of illegality. Both maps are incomplete, so a plot with no overlap may still lie on protected or customary land. The species and ecosystems of these places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app."
         },
         {
           "type": "number",
@@ -893,7 +1069,7 @@
     {
       "id": "esrs",
       "label": "ESRS E4 biodiversity and ecosystems",
-      "color": "#283593",
+      "color": "#b3261e",
       "queries": {
         "datapoints": {
           "file": "sql/esrs_table.sql"
@@ -902,8 +1078,72 @@
       "method": "Each datapoint is taken from the tab that computes it, which states its assumptions. The paragraphs are those of the Nature Positive Initiative’s mapping to the revised ESRS E4 (Delegated Act of 3 July 2026), which shows overlapping data needs only.",
       "cards": [
         {
+          "type": "fw-type",
+          "category": "compliance",
+          "kind": "Mandatory disclosure standard under the Corporate Sustainability Reporting Directive",
+          "sources": [
+            {
+              "label": "Commission adoption of the revised ESRS, 3 July 2026",
+              "url": "https://finance.ec.europa.eu/news/commission-adopts-revised-sustainability-reporting-standards-2026-07-03_en"
+            },
+            {
+              "label": "Delegated Regulation (EU) 2023/2772, the first set of ESRS",
+              "url": "https://eur-lex.europa.eu/eli/reg_del/2023/2772/oj"
+            },
+            {
+              "label": "EFRAG sustainability reporting",
+              "url": "https://www.efrag.org/en/sustainability-reporting"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> What must a company under EU law report about biodiversity and ecosystems?</p><p><strong>Type.</strong> A reporting standard. ESRS E4 is the European Sustainability Reporting Standard on biodiversity and ecosystems, under the Corporate Sustainability Reporting Directive, revised by a Commission Delegated Act of 3 July 2026. A company reports it when its materiality assessment finds biodiversity material.</p><p><strong>Requirements.</strong> The Nature Positive Initiative’s guidance maps its state of nature metrics to the revised standard: the locations of sites to paragraph 19 and AR 8, and land use, ecosystem extent and condition, extinction risk and species populations to paragraph 20 and AR 10 to 12. That mapping shows where data needs overlap; it does not claim the two are the same. This app has not checked the revised standard’s own wording.</p><p><strong>Datapoints.</strong> The table gives each number and the tab it comes from. Tree cover lost is land use change, the pressure behind ecosystem extent. Mean species abundance and GLAM are not in the mapping, so a company could report them only as its own metrics. Sites in or near sensitive areas come from the land rights check in the EUDR and TNFD LEAP tabs.</p><p><strong>Limitations.</strong> The standard says what to report, not whether the number is good or bad, and the app has no state of nature metric of its own for these plots. Emissions from land use change are reported under ESRS E1, in the GHG land sector tab.</p>"
+          "html": "<p><strong>Definition.</strong> ESRS E4 is the European Sustainability Reporting Standard on biodiversity and ecosystems. Companies within the scope of the Corporate Sustainability Reporting Directive report it in their sustainability statements when their double materiality assessment finds biodiversity material. The Commission adopted a revised and shorter set of standards on 3 July 2026, which applies to financial years from 2027. The Nature Positive guidance gives the CSRD as an example of the compliance use case (framework p.9).</p><p><strong>Question.</strong> What would a company under EU law report about biodiversity and ecosystems for these plots?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "compliance",
+          "name": "Disclosure requirements",
+          "steps": [
+            {
+              "name": "E4-1",
+              "html": "Transition plan and consideration of biodiversity and ecosystems in strategy and business model."
+            },
+            {
+              "name": "E4-2",
+              "html": "Policies related to biodiversity and ecosystems."
+            },
+            {
+              "name": "E4-3",
+              "html": "Actions and resources related to biodiversity and ecosystems."
+            },
+            {
+              "name": "E4-4",
+              "html": "Targets related to biodiversity and ecosystems."
+            },
+            {
+              "name": "E4-5",
+              "html": "Impact metrics related to biodiversity and ecosystems change, including sites in or near sensitive areas, land use change and the state of species and ecosystems.",
+              "app": "the datapoints table below."
+            },
+            {
+              "name": "E4-6",
+              "html": "Anticipated financial effects from biodiversity and ecosystem-related risks and opportunities."
+            }
+          ],
+          "intro": "These are the six disclosure requirements of the first set of standards (Delegated Regulation (EU) 2023/2772). A company first reports under ESRS 2 how it governs, assesses and manages its material impacts, risks and opportunities.",
+          "footnote": "The revised standard of 2026 shortens and renumbers these requirements. The Nature Positive guidance maps its state of nature metrics to paragraph 19 and AR 8 of the revised standard for site locations, and to paragraph 20 and AR 10 to 12 for land use, extent, condition, extinction risk and populations (measurement guidance, Appendix B). That mapping shows where data needs overlap. This app has not yet checked the revised text itself."
+        },
+        {
+          "type": "fw-part",
+          "label": "Datapoints",
+          "html": "The table gives each number and the tab it comes from. Tree cover lost is land use change, the pressure behind ecosystem extent. Mean species abundance and GLAM are not in the Nature Positive mapping, so a company could report them only as metrics of its own. Sites in or near sensitive areas come from the land rights check in the EUDR and TNFD LEAP tabs.",
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "The standard says what to report and does not judge the numbers. The app has no state of nature metric of its own for these plots. Emissions from land use change are reported under ESRS E1, as in the GHG Protocol tab."
         },
         {
           "type": "table",
@@ -935,18 +1175,87 @@
     },
     {
       "id": "seea",
-      "label": "UN SEEA ecosystem accounts",
-      "color": "#5d4037",
+      "label": "UN SEEA Ecosystem Accounting",
+      "color": "#6d4c41",
       "queries": {
         "accounts": {
           "file": "sql/seea_table.sql"
         }
       },
-      "method": "The entries are our reading of the SEEA accounts applied to a set of plots. A compiled account covers a whole area by ecosystem type.",
+      "method": "The entries read the plots in the terms of SEEA EA (2024 edition): the plots as an ecosystem accounting area, tree canopy cover as a structural condition variable and mean species abundance as a compositional condition indicator. A compiled account covers a whole area by ecosystem type.",
       "cards": [
         {
+          "type": "fw-type",
+          "category": "accounting",
+          "kind": "International statistical standard adopted by the UN Statistical Commission",
+          "sources": [
+            {
+              "label": "SEEA Ecosystem Accounting, 2024 edition",
+              "url": "https://seea.un.org/sites/default/files/documents/EA/seea_ea_f124_web_12dec24.pdf"
+            },
+            {
+              "label": "SEEA ecosystem accounting methodology",
+              "url": "https://seea.un.org/en/methodology/ecosystem-accounting"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> How much of each ecosystem is there, in what condition, and how is that changing?</p><p><strong>Type.</strong> An accounting standard. The UN System of Environmental-Economic Accounting Ecosystem Accounting, adopted in 2021, is written for national statistics. It keeps an extent account of the area of each ecosystem type, a condition account of indicators of its state, and accounts of the services it provides. TNFD and ESRS borrow its terms.</p><p><strong>Observations.</strong> Tree canopy area and its loss, from Hansen Global Forest Change, as in the EUDR tab.</p><p><strong>Model.</strong> Mean species abundance from GLOBIO, used as a condition indicator.</p><p><strong>Limitations.</strong> Tree canopy is not an ecosystem type in the SEEA’s typology, and a real extent account classifies every hectare of an area, not a set of plots. The services accounts need data on water, pollination and other services that this app does not have.</p><p><strong>State of nature.</strong> The Nature Positive Initiative’s metrics take their terms from SEEA: ecosystem extent, ecosystem condition, ecosystem asset and reference condition. Its extent metric is an extent account of natural ecosystems broken down by the IUCN Global Ecosystem Typology, and its condition classes are set against a reference condition, as in SEEA. It leaves the services accounts out of its scope.</p>"
+          "html": "<p><strong>Definition.</strong> The System of Environmental-Economic Accounting – Ecosystem Accounting (SEEA EA) is the statistical framework for organising data on ecosystems and the services they provide, and for linking them to the national economic accounts. The UN Statistical Commission adopted it in March 2021. Chapters 1 to 7, on the accounting framework and the physical accounts, are an international statistical standard. Chapters 8 to 11, on valuation, are internationally recognised statistical principles and recommendations. The Nature Positive guidance takes its definitions of ecosystem asset, extent, condition and reference condition from SEEA EA (technical report p.147–150).</p><p><strong>Question.</strong> How much of each ecosystem type is there, in what condition, and how is that changing?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "accounting",
+          "name": "Ecosystem accounts",
+          "steps": [
+            {
+              "name": "Basis, chapter 3",
+              "html": "An ecosystem accounting area is divided into ecosystem assets, contiguous spaces of one ecosystem type, which together cover it without overlap. The IUCN Global Ecosystem Typology is the reference classification, and croplands and plantations are ecosystem types within it.",
+              "app": "the plots are treated together as an accounting area, without a map of ecosystem types."
+            },
+            {
+              "name": "Extent account, chapter 4",
+              "html": "The area of each ecosystem type at the opening and close of the period, with additions and reductions, and a change matrix of conversions between types.",
+              "app": "not compiled. Tree cover is not an ecosystem type."
+            },
+            {
+              "name": "Condition account, chapter 5",
+              "html": "Condition variables for each ecosystem type, grouped by the SEEA Ecosystem Condition Typology into physical, chemical, compositional, structural, functional and landscape characteristics. Each variable is rescaled from 0 to 1 against reference levels into a condition indicator, where 1 is the reference condition.",
+              "app": "mean tree canopy cover as a structural variable and mean species abundance as a compositional indicator."
+            },
+            {
+              "name": "Ecosystem services flow accounts, chapters 6 to 9",
+              "html": "The supply and use of ecosystem services, first in physical units and then in money.",
+              "app": "not compiled."
+            },
+            {
+              "name": "Monetary ecosystem asset account, chapter 10",
+              "html": "The value of ecosystem assets as the present value of their expected services, with changes from degradation, enhancement and conversion.",
+              "app": "not compiled."
+            }
+          ],
+          "footnote": "Chapter and section numbers refer to the 2024 edition of SEEA EA. Thematic accounts for biodiversity and carbon (chapter 13) are extensions of the framework."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "Tree canopy cover in 2000 and 2020 and its loss, from Hansen Global Forest Change, and GLOBIO mean species abundance in 2015, read on hexagons of about 74 ha.",
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "The table treats the plots together as an ecosystem accounting area. It records their land area, their mean tree canopy cover as a structural condition variable, and their area-weighted mean species abundance as a compositional condition indicator against an undisturbed reference."
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "A farm plot is not an ecosystem asset, because an asset is a contiguous area of one ecosystem type and a plot may span several or be part of a larger one. An extent account would record the clearing of forest for cropland as a reduction of forest and an addition of cropland, and the app has no map of ecosystem types to do so. Canopy cover cannot tell natural forest from plantation (§5.119). SEEA prefers measured condition variables to estimates modelled from pressures, such as GLOBIO (§5.105), and allows an anthropogenic reference condition for cropland (§5.72), whereas the undisturbed reference scores cropland near zero by construction. The services and monetary accounts need data that the app does not have."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "The Nature Positive metrics take their terms from SEEA: ecosystem asset, extent, condition and reference condition. Their extent metric is an extent account of natural ecosystems broken down by the IUCN Global Ecosystem Typology, and their condition classes are set against a reference condition, as in SEEA. They leave ecosystem services out of scope."
         },
         {
           "type": "table",
@@ -954,7 +1263,7 @@
           "columns": [
             {
               "field": "account",
-              "label": "Account"
+              "label": "SEEA term"
             },
             {
               "field": "entry",
@@ -988,8 +1297,77 @@
       },
       "cards": [
         {
+          "type": "fw-type",
+          "category": "tool",
+          "kind": "Global biodiversity model of the PBL Netherlands Environmental Assessment Agency",
+          "sources": [
+            {
+              "label": "GLOBIO model",
+              "url": "https://www.globio.info"
+            },
+            {
+              "label": "Schipper et al. 2020, Global Change Biology",
+              "url": "https://doi.org/10.1111/gcb.14848"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> How much of the original nature on these plots is left, on a scale from 0 (none) to 1 (untouched)?</p><p><strong>Type.</strong> A metric model: mean species abundance (MSA) from GLOBIO 4, the model of the PBL Netherlands Environmental Assessment Agency.</p><p><strong>Observations.</strong> Nothing on the plot itself. GLOBIO starts from global maps of land use, roads, nitrogen deposition, hunting pressure and climate change in 2015, several of them modelled in turn.</p><p><strong>Model.</strong> Each pressure lowers species abundance by an amount fitted to hundreds of field studies around the world, and the effects are multiplied. MSA is the abundance of the species of the undisturbed ecosystem, relative to that ecosystem. The loss is the plot’s area times one minus MSA, in hectares of intact nature lost (MSA·ha, where 100 MSA·ha is one MSA·km²).</p><p><strong>Assumptions.</strong> The 2015 map and the species group in Settings.</p><p><strong>Limitations.</strong> It is a model’s estimate for a typical place under these pressures, not a survey of the plot, and it does not say which species are affected. The map is from 2015, so a plot cleared after 2020 shows the abundance it had before. The map is read on hexagons of about 74 ha.</p><p><strong>State of nature.</strong> The Nature Positive Initiative’s measurement guidance lists GLOBIO-MSA among condition datasets “with modelled components” at its lowest, preparatory level, and says that “datasets modelled on pressure data should only be used as a last resort”, with field verification where they are used. At its medium and high levels, condition layers must not be modelled from pressure data. MSA is therefore an interim stand-in for ecosystem condition, not a measurement of it.</p><p><strong>Reporting uses.</strong> Corporate and financial biodiversity footprints such as the Global Biodiversity Score report MSA·km². In SEEA it can serve as a condition indicator.</p>"
+          "html": "<p><strong>Definition.</strong> GLOBIO is a global model of the impact of human pressures on biodiversity. Its output, mean species abundance (MSA), is the mean abundance of the species of an undisturbed ecosystem relative to their abundance there, from 0 to 1. The Nature Positive guidance lists GLOBIO-MSA among the modelled datasets for ecosystem condition at its preparatory level (measurement guidance p.22).</p><p><strong>Question.</strong> How much of the original nature on these plots is left, on a scale from 0 for none to 1 for untouched?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "tool",
+          "name": "GLOBIO model chain",
+          "steps": [
+            {
+              "name": "Pressures",
+              "html": "Global maps of land use, road disturbance, fragmentation, hunting, atmospheric nitrogen deposition and climate change, for 2015."
+            },
+            {
+              "name": "Pressure–impact relationships",
+              "html": "Relationships fitted to meta-analyses of field studies give the MSA that remains at each level of each pressure."
+            },
+            {
+              "name": "Combination",
+              "html": "The MSA values of the pressures in each cell are multiplied."
+            },
+            {
+              "name": "Species groups",
+              "html": "GLOBIO 4 reports MSA for plants and for warm-blooded vertebrates, and overall.",
+              "app": "the species group setting below picks one of these maps."
+            }
+          ],
+          "footnote": "The chain follows Schipper et al. (2020), which describes GLOBIO 4."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "The app reads GLOBIO’s 2015 MSA map for the chosen species group on hexagons of about 74 ha. Nothing is observed on the plot itself. The inputs are global maps of pressures, several of which are modelled in turn.",
+          "controls": [
+            "msa"
+          ],
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "MSA loss is the plot’s area times one minus MSA, in hectares of intact land lost (MSA·ha, where 100 MSA·ha is one MSA·km²). Loss per tonne divides one year of occupation by the plot’s annual volume."
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "MSA is a model’s estimate for a typical place under these pressures. It is not a survey of the plot, and it does not say which species are affected. The map is from 2015, so a plot cleared after 2020 shows the abundance it had before. The map is read on hexagons of about 74 ha."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "The Nature Positive measurement guidance lists GLOBIO-MSA among condition datasets “with modelled components” at its preparatory level, and says that “datasets modelled on pressure data should only be used as a last resort”, with field verification where they are used (p.22). At its medium and high levels, condition layers must not be modelled from pressure data. MSA is therefore an interim proxy for ecosystem condition."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "Corporate and financial biodiversity footprints, such as the Global Biodiversity Score, report MSA·km². In SEEA, the UN’s biophysical modelling guidelines list MSA as a compositional condition indicator."
         },
         {
           "type": "number",
@@ -1084,8 +1462,8 @@
     },
     {
       "id": "glam",
-      "label": "UN GLAM potential species loss",
-      "color": "#00796b",
+      "label": "UNEP GLAM land use factors",
+      "color": "#2e7d32",
       "queries": {
         "plots": {
           "file": "sql/footprint_table.sql"
@@ -1094,8 +1472,84 @@
       },
       "cards": [
         {
+          "type": "fw-type",
+          "category": "tool",
+          "kind": "Life cycle impact assessment method of the UN Environment Programme’s Life Cycle Initiative",
+          "sources": [
+            {
+              "label": "GLAM project",
+              "url": "https://www.lifecycleinitiative.org/activities/life-cycle-assessment-data-and-methods/global-guidance-for-life-cycle-impact-assessment-indicators-and-methods-glam/"
+            },
+            {
+              "label": "Scherer et al. 2023, Environmental Science and Technology",
+              "url": "https://doi.org/10.1021/acs.est.3c04191"
+            },
+            {
+              "label": "Factor tables on Zenodo",
+              "url": "https://zenodo.org/records/10114493"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> What share of species could eventually disappear because these plots are farmed for a year?</p><p><strong>Type.</strong> A metric model: the land use factors of the UN Environment Programme Life Cycle Initiative’s Global Guidance for Life Cycle Impact Assessment (GLAM 1.0, Scherer et al. 2023).</p><p><strong>Observations.</strong> Nothing on the plot itself. The factors come from field studies that count species in each kind of land use, scaled up by the number of species in each ecoregion.</p><p><strong>Model.</strong> GLAM gives each ecoregion and land use class a factor: the potentially disappeared fraction of species (PDF) for each square metre farmed for a year. The plot’s footprint is its area times one year times that factor. Regional results count the ecoregion’s own species, in millionths (µPDF·yr). Global results weight them by how rare and threatened they are, in billionths (nPDF·yr).</p><p><strong>Assumptions.</strong> The land use class and its intensity, in Settings, which can change the result up to five times. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region.</p><p><strong>Limitations.</strong> It cannot tell good farming from bad within a class, or which species are on the plot. A potential loss is a long-run tendency, not a count of extinctions.</p><p><strong>State of nature.</strong> GLAM measures pressure: the potential loss of species that a land use causes, as life cycle assessment counts it. It is not the Nature Positive Initiative’s species extinction risk metric, which sums the share of each species’ global area of habitat that falls on the site, weighted by how threatened it is, with measures such as STAR-t and LIFE. The lab’s <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app maps STAR and areas of habitat.</p><p><strong>Reporting uses.</strong> Life cycle assessment and product footprints, where the per-tonne result is the number a product carries.</p>"
+          "html": "<p><strong>Definition.</strong> The Global Guidance for Life Cycle Impact Assessment Indicators and Methods (GLAM) recommends characterisation factors for life cycle assessment. Its land use factors for ecosystem quality (GLAM 1.0, Scherer et al. 2023) give the potentially disappeared fraction of species (PDF) caused by a square metre of land use for a year. The Nature Positive guidance does not discuss GLAM. In its terms, a GLAM result is a footprint and a pressure metric (technical report p.148–149).</p><p><strong>Question.</strong> What share of species could eventually disappear because these plots are farmed for a year?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "tool",
+          "name": "Life cycle impact assessment",
+          "steps": [
+            {
+              "name": "Inventory",
+              "html": "The area of each land use, in square metres, the time it is occupied, in years, and its land use class (cropland, pasture, plantation or managed forest) and intensity (minimal, light or intense).",
+              "app": "the plots, one year, and the class chosen below."
+            },
+            {
+              "name": "Characterisation factors",
+              "html": "GLAM gives each ecoregion, land use class and intensity a factor. The factors combine field data on the species richness of plants and vertebrates in each land use relative to undisturbed habitat, each ecoregion’s species–habitat relationship with its connectivity, and an allocation of the ecoregion’s loss among its land uses.",
+              "app": "the plot’s ecoregion picks the factor."
+            },
+            {
+              "name": "Impact",
+              "html": "The inventory times the factor, in PDF·yr. Regional factors count the ecoregion’s own species, and global factors weight them by their probability of global extinction.",
+              "app": "both are shown."
+            },
+            {
+              "name": "Factor variants",
+              "html": "Average factors share the ecoregion’s loss among all its land use, and marginal factors give the effect of one more square metre. GLAM also gives factors for land transformation.",
+              "app": "average occupation factors only."
+            }
+          ],
+          "footnote": "The steps follow Scherer et al. (2023) and the GLAM 1.0 factor release on Zenodo."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "The plot’s ecoregion comes from the 2017 RESOLVE ecoregion map, read on hexagons of about 74 ha. A plot that spans ecoregions takes each in proportion. The land use class comes from the plot’s commodity, or from the setting below, and no map supplies it.",
+          "controls": [
+            "class"
+          ],
+          "heading": "Application to the plots"
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "The footprint is the plot’s area times one year times the average occupation factor for its ecoregion and class. Regional results are in millionths (µPDF·yr) and global results in billionths (nPDF·yr). GLAM keys its factors to the 2001 WWF ecoregions, so the app joins them to the 2017 map by name, and a renamed ecoregion has no factor. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region."
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "By commodity, cocoa and coffee take plantation with light intensity. GLAM’s own land use map treats agroforestry as plantation with minimal intensity, while the UNEP inventory template treats permanent crops as cropland, and in the Ucayali ecoregions the plantation factors are three to five times the cropland factors. The app has not yet settled this choice. GLAM cannot tell good farming from bad within a class or say which species are on the plot, and a potential loss is a long-run tendency, not a count of extinctions."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "GLAM measures pressure: the potential loss of species that a land use causes, as life cycle assessment counts it. It is not the Nature Positive species extinction risk metric, which sums the share of each species’ global area of habitat that falls on the site, weighted by how threatened the species is, with measures such as STAR-t and LIFE. The lab’s <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app maps STAR and areas of habitat."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "Life cycle assessment and product footprints, where the per-tonne result is the number a product carries."
         },
         {
           "type": "number",
@@ -1217,20 +1671,65 @@
     },
     {
       "id": "ghg",
-      "label": "GHG Protocol land sector",
-      "color": "#37474f",
+      "label": "GHG Protocol land sector guidance",
+      "color": "#6d4c41",
       "method": "The two methods below follow the GHG Protocol Land Sector and Removals Guidance. Each states its own assumptions.",
       "cards": [
         {
+          "type": "fw-type",
+          "category": "accounting",
+          "kind": "Corporate greenhouse gas accounting standard of the GHG Protocol",
+          "sources": [
+            {
+              "label": "GHG Protocol Land Sector and Removals Guidance",
+              "url": "https://ghgprotocol.org/land-sector-and-removals-guidance"
+            }
+          ]
+        },
+        {
           "type": "text",
-          "html": "<p><strong>Question.</strong> How much carbon dioxide does the land use behind these products emit?</p><p><strong>Type.</strong> A reporting standard with metric models. The GHG Protocol Land Sector and Removals Guidance says how a company counts emissions from land use change in its Scope 3, SBTi FLAG sets targets on them, and ESRS E1 asks for them.</p><p><strong>Methods.</strong> When the plot is known, direct land use change counts the carbon on land cleared there, as in Carbon on the plots below. When it is not, statistical land use change shares the deforestation of the surrounding landscape among its farmland, as in Deforestation in the landscape below.</p><p><strong>Relevance.</strong> Climate is not nature, but the same deforestation counts in both, and carbon numbers look more observed than they are: the carbon on a plot comes from a biomass model, not a measurement.</p><p><strong>State of nature.</strong> Carbon is outside the Nature Positive Initiative’s state of nature metrics, which cover living nature only. The deforestation behind these emissions is the same conversion that its ecosystem extent metric counts.</p>"
+          "html": "<p><strong>Definition.</strong> The GHG Protocol, a partnership of the World Resources Institute and the World Business Council for Sustainable Development, sets the standards that most companies use to count greenhouse gas emissions. Its Land Sector and Removals Guidance covers emissions and removals from land: land use change, land management and carbon removals. Its results feed Scope 3 inventories, Science Based Targets initiative FLAG targets and ESRS E1. Climate is outside the Nature Positive guidance’s scope, and the app includes this tab because the same deforestation counts in both.</p><p><strong>Question.</strong> How much carbon dioxide does the land use change behind these products emit?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "accounting",
+          "name": "Land use change accounting",
+          "steps": [
+            {
+              "name": "Direct land use change",
+              "html": "When the land is known, emissions are the change in carbon stocks on that land from its conversion.",
+              "app": "Direct land use change below."
+            },
+            {
+              "name": "Statistical land use change",
+              "html": "When only the sourcing region is known, the region’s land use change is shared among the land in use there.",
+              "app": "Statistical land use change below."
+            },
+            {
+              "name": "Assessment period",
+              "html": "Land use change within the last 20 years is counted and spread evenly over that period.",
+              "app": "the amortisation setting."
+            },
+            {
+              "name": "Land management and removals",
+              "html": "Emissions from farming practices and carbon removals by land are counted separately.",
+              "app": "not covered."
+            }
+          ],
+          "footnote": "The summary is this app’s reading of the guidance."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "Carbon is outside the Nature Positive state of nature metrics, which cover living nature only. The deforestation behind these emissions is the same conversion that their ecosystem extent metric counts.",
+          "heading": "Application to the plots"
         }
       ]
     },
     {
       "id": "carbon",
-      "label": "Carbon on the plots",
-      "color": "#795548",
+      "label": "Direct land use change",
+      "color": "#6d4c41",
       "queries": {
         "plots": {
           "file": "sql/carbon_table.sql"
@@ -1240,7 +1739,33 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Question.</strong> How much carbon is stored on the plots, and how much CO₂ would the tree cover lost after 2020 release, per tonne of product?</p><p><strong>Type.</strong> A metric model feeding a reporting standard. Carbon looks like a satellite reading, but the number is modelled at every step.</p><p><strong>Observations.</strong> Satellite radar and lidar maps of plant biomass, and soil carbon maps built from soil samples, behind Conservation International’s carbon maps.</p><p><strong>Model.</strong> Conservation International turns these into tonnes of carbon per hectare in 2018 (Noon et al. 2022), and splits it into carbon that land use can affect (manageable), the part a typical conversion would release (vulnerable), and the part of that which could not recover by 2050 (irrecoverable). The emissions are that density times the hectares lost found by the deforestation check, times 44/12 to convert carbon to CO₂.</p><p><strong>Assumptions.</strong> The carbon pool in Settings, the 2018 density for every year, that all of it is released when tree cover is lost, and 20 years of amortisation before dividing by annual volume.</p><p><strong>Limitations.</strong> It is not a carbon inventory of the plot. Where the maps have no value the plot shows no data, not zero, which is common outside natural ecosystems. The carbon maps are licensed for non-commercial use only.</p><p><strong>Reporting uses.</strong> Land use change emissions in a company’s Scope 3 inventory under the GHG Protocol Land Sector and Removals Guidance and ESRS E1, progress toward Science Based Targets initiative FLAG targets, and the carbon account of SEEA.</p>"
+          "html": "<p><strong>Question.</strong> How much carbon is stored on the plots, and how much CO₂ would the tree cover lost after 2020 release, per tonne of product?</p>"
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "Conservation International’s carbon maps for 2018 (Noon et al. 2022) give tonnes of carbon per hectare. They are built from satellite radar and lidar maps of plant biomass and from soil carbon maps based on soil samples. The pool setting below picks manageable carbon, which land use can affect, vulnerable carbon, the part a typical conversion would release, or irrecoverable carbon, the part of that which could not recover by 2050.",
+          "controls": [
+            "carbon"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "Emissions are the carbon density times the hectares lost after 2020 that the EUDR tab finds, times 44/12 to convert carbon to CO₂. All the carbon is taken to be released when tree cover is lost, and the 2018 density is used for every year. Per-tonne results spread the emissions over the amortisation period and divide them by the plot’s annual volume.",
+          "controls": [
+            "amort"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "This is not a carbon inventory of the plot, and the carbon maps are modelled at every step. Where the maps have no value the plot shows no data rather than zero, which is common outside natural ecosystems. The carbon maps are licensed for non-commercial use only."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "Land use change emissions in a company’s Scope 3 inventory and under ESRS E1, progress toward Science Based Targets initiative FLAG targets, and the carbon account of SEEA."
         },
         {
           "type": "number",
@@ -1361,8 +1886,8 @@
     },
     {
       "id": "landscape",
-      "label": "Deforestation in the landscape",
-      "color": "#e65100",
+      "label": "Statistical land use change",
+      "color": "#6d4c41",
       "queries": {
         "plots": {
           "file": "sql/sluc_table.sql"
@@ -1372,7 +1897,33 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Question.</strong> How much of the deforestation around a plot does farming on it carry, even if the plot itself was never cleared?</p><p><strong>Type.</strong> A metric model: statistical land use change, as in the GHG Protocol Land Sector and Removals Guidance and in LandGriffon (Gassert et al. 2023). It is meant for buyers who know the landscape but not the farm.</p><p><strong>Observations.</strong> Hansen tree cover loss within about 50 km of the plot, and Copernicus land cover for 2019.</p><p><strong>Model.</strong> The tree cover lost in the landscape each year, divided by the land in use there, gives hectares deforested per hectare in use. The plot carries that factor times its area, as if every hectare in use shared the clearing equally.</p><p><strong>Assumptions.</strong> The years of loss, the land use it divides by and the 50 km landscape, in Settings and in the assumptions below.</p><p><strong>Limitations.</strong> It describes the surroundings, not the plot: a plot with no loss of its own carries its neighbours’ clearing, and a plot that was cleared shares the blame with its neighbours. It counts all tree cover loss, plantation harvest included.</p><p><strong>Reporting uses.</strong> Land use change emissions and deforestation targets for companies that cannot trace their supply to the plot, and the landscape level that the Nature Positive Initiative’s guidance advises starting from.</p>"
+          "html": "<p><strong>Question.</strong> How much of the deforestation around a plot does farming on it carry, even if the plot itself was never cleared?</p>"
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "html": "Hansen tree cover loss within about 50 km of the plot, and Copernicus land cover for 2019 to measure the land in use there. The land use setting picks which land cover classes count as in use.",
+          "controls": [
+            "sluc_lu"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "The tree cover lost in the landscape each year, divided by the land in use there, gives hectares deforested per hectare in use. The plot carries that factor times its area, as if every hectare in use shared the clearing equally. This rebuilds the indicator of LandGriffon (Gassert et al. 2023). The years setting picks the window of loss.",
+          "controls": [
+            "sluc_window"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "The factor describes the surroundings and not the plot. A plot with no loss of its own carries its neighbours’ clearing, and a plot that was cleared shares the blame with its neighbours. It counts all tree cover loss, plantation harvest included."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "Land use change emissions and deforestation targets for companies that cannot trace their supply to the plot, and the landscape level from which the Nature Positive guidance advises starting."
         },
         {
           "type": "number",
