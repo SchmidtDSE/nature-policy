@@ -31,7 +31,8 @@ The Nature Positive Initiative's State of Nature Indicators and Metrics (October
 - They are state metrics, to sit beside pressure and response metrics, not replace them. Out of scope: pressure and response metrics, abiotic metrics, genetic diversity, ecosystem services and highly urban areas.
 - They are not a reporting framework. TNFD, SBTN, GRI 101, ESRS E4, ISSB and CDP take them in. The guidance maps them to:
   - TNFD Locate L4 and Evaluate E3, with core global metrics C5.0 (extent), C5.1 (condition) and C5.2 (extinction risk), and additional metric A5.0 (populations).
-  - The revised ESRS E4 (Commission Delegated Act of 3 July 2026): paragraph 20 and AR 10 to 12 for the state metrics, and paragraph 19 and AR 8 for site locations.
+  - The revised ESRS E4 (Delegated Regulation (EU) 2026/1563, adopted 3 July 2026, OJ 21 September 2026, applying to financial years from 2027): paragraph 20 and AR 10 to 12 for the state metrics, and paragraph 19 and AR 8 for site locations.
+  - Revised ESRS E4 has five disclosure requirements: E4-1 transition plan (only if one exists and is public), E4-2 policies, E4-3 actions and resources, E4-4 targets, E4-5 metrics. E4-5 paragraph 19 asks, for material impacts in own operations, for the locations, a list of biodiversity-sensitive areas by name and type, and the activities concerned. Paragraph 20 asks for metrics of material impacts; AR 10 lists drivers, state of species, condition and extent of ecosystems and ecosystem services; AR 11 prefers location-level or remote sensing data on the state of nature and allows estimates from impact drivers; AR 12 asks for a baseline and monitoring frequency. The 2023 requirement E4-6 on anticipated financial effects is gone.
   - That mapping shows overlapping data needs, not equivalence.
 - There are three granularity levels: preparatory, medium and high.
   - Ecosystem maps must be at 30 m or finer at preparatory level and 10 m at medium and high.

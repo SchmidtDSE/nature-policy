@@ -48,12 +48,12 @@
   "welcome": {
     "message": "Start with a sourcing country or region, then look at single plots. The example plots are already loaded, and the Explore tab can switch to other plots.",
     "examples": [
-      "How much tree cover has Côte d'Ivoire lost each year since 2020, and how much of it was inside protected areas?",
-      "Which regions of Peru have the most likely cocoa on land that lost tree cover after 2020?",
-      "Which river basins in Peru lost the most tree cover after 2020, and which regions do they cross?",
-      "How intact is biodiversity in Ucayali compared with the other regions of Peru?",
-      "Which Key Biodiversity Areas in Riau, Indonesia lost tree cover after 2020?",
-      "Which of the example plots would need follow-up before their cocoa or palm oil goes to the EU market?"
+      "Which of the example plots would need follow-up under the EUDR before their cocoa or palm oil goes to the EU market, and why?",
+      "A cocoa buyer reports under the revised ESRS E4. Which of these numbers could inform paragraph 19 or paragraph 20, and what is missing?",
+      "For the TNFD LEAP Locate phase, which example plots fall in or next to protected areas or Indigenous and community lands?",
+      "Why does a plot with no tree cover loss still have a large GLAM footprint, and what would change if cocoa counted as cropland?",
+      "How does the GHG Protocol's statistical land use change differ from the direct land use change on these plots?",
+      "What does UN SEEA mean by ecosystem condition, and which numbers in the app are condition indicators?"
     ]
   },
   "export": true,
@@ -1075,7 +1075,7 @@
           "file": "sql/esrs_table.sql"
         }
       },
-      "method": "Each datapoint is taken from the tab that computes it, which states its assumptions. The paragraphs are those of the Nature Positive Initiative’s mapping to the revised ESRS E4 (Delegated Act of 3 July 2026), which shows overlapping data needs only.",
+      "method": "Each datapoint is taken from the tab that computes it, which states its assumptions. The paragraphs are those of the revised ESRS E4 in Delegated Regulation (EU) 2026/1563, read from the Commission’s text (C(2026) 5010).",
       "cards": [
         {
           "type": "fw-type",
@@ -1083,22 +1083,22 @@
           "kind": "Mandatory disclosure standard under the Corporate Sustainability Reporting Directive",
           "sources": [
             {
-              "label": "Commission adoption of the revised ESRS, 3 July 2026",
-              "url": "https://finance.ec.europa.eu/news/commission-adopts-revised-sustainability-reporting-standards-2026-07-03_en"
+              "label": "Delegated Regulation (EU) 2026/1563, the revised ESRS",
+              "url": "https://eur-lex.europa.eu/eli/reg_del/2026/1563/oj"
             },
             {
               "label": "Delegated Regulation (EU) 2023/2772, the first set of ESRS",
               "url": "https://eur-lex.europa.eu/eli/reg_del/2023/2772/oj"
             },
             {
-              "label": "EFRAG sustainability reporting",
-              "url": "https://www.efrag.org/en/sustainability-reporting"
+              "label": "EFRAG ESRS E4 in the Knowledge Hub",
+              "url": "https://knowledgehub.efrag.org/eng/interactive/simplified-esrs/esrs-e4/2026-09-21-official-journal"
             }
           ]
         },
         {
           "type": "text",
-          "html": "<p><strong>Definition.</strong> ESRS E4 is the European Sustainability Reporting Standard on biodiversity and ecosystems. Companies within the scope of the Corporate Sustainability Reporting Directive report it in their sustainability statements when their double materiality assessment finds biodiversity material. The Commission adopted a revised and shorter set of standards on 3 July 2026, which applies to financial years from 2027. The Nature Positive guidance gives the CSRD as an example of the compliance use case (framework p.9).</p><p><strong>Question.</strong> What would a company under EU law report about biodiversity and ecosystems for these plots?</p>"
+          "html": "<p><strong>Definition.</strong> ESRS E4 is the European Sustainability Reporting Standard on biodiversity and ecosystems. Companies within the scope of the Corporate Sustainability Reporting Directive report it in their sustainability statements when their double materiality assessment finds biodiversity material. The Commission adopted a revised and shorter set of standards on 3 July 2026 as Delegated Regulation (EU) 2026/1563, published in the Official Journal on 21 September 2026. It applies to financial years beginning on or after 1 January 2027, and a company may choose it for 2026. This tab follows the revised standard. The Nature Positive guidance gives the CSRD as an example of the compliance use case (framework p.9).</p><p><strong>Question.</strong> What would a company under EU law report about biodiversity and ecosystems for these plots?</p>"
         },
         {
           "type": "fw-approach",
@@ -1106,44 +1106,41 @@
           "name": "Disclosure requirements",
           "steps": [
             {
-              "name": "E4-1",
-              "html": "Transition plan and consideration of biodiversity and ecosystems in strategy and business model."
+              "name": "E4-1 Transition plan",
+              "html": "A company that has a biodiversity and ecosystems transition plan and has made its key features public discloses those features (paragraphs 10 and 11). A company without such a plan reports nothing here."
             },
             {
-              "name": "E4-2",
-              "html": "Policies related to biodiversity and ecosystems."
+              "name": "E4-2 Policies",
+              "html": "Policies under GDR-P, with their content on the traceability of products and raw materials that have material impacts in the value chain, and on sites in its own operations in or near a biodiversity-sensitive area (paragraph 13). Policies say whether they address sustainable land or agricultural practices and deforestation (AR 3).",
+              "app": "the EUDR tab traces each plot to a supplier and a commodity."
             },
             {
-              "name": "E4-3",
-              "html": "Actions and resources related to biodiversity and ecosystems."
+              "name": "E4-3 Actions and resources",
+              "html": "Actions under GDR-A, including any biodiversity offsets and the standards they follow (paragraphs 14 and 15). Actions consider the free, prior and informed consent of Indigenous peoples (AR 6)."
             },
             {
-              "name": "E4-4",
-              "html": "Targets related to biodiversity and ecosystems."
+              "name": "E4-4 Targets",
+              "html": "Targets under GDR-T, and how offsets were used in setting them (paragraphs 16 and 17). Targets typically address pressures, such as avoiding the conversion of forest, or the state of nature, and can be set at site, landscape, company or upstream value chain level (AR 7)."
             },
             {
-              "name": "E4-5",
-              "html": "Impact metrics related to biodiversity and ecosystems change, including sites in or near sensitive areas, land use change and the state of species and ecosystems.",
-              "app": "the datapoints table below."
-            },
-            {
-              "name": "E4-6",
-              "html": "Anticipated financial effects from biodiversity and ecosystem-related risks and opportunities."
+              "name": "E4-5 Metrics",
+              "html": "For material impacts, risks and opportunities, the locations in its own operations they relate to, a list of the biodiversity-sensitive areas (name and type) related to material negative impacts, and the activities related to those impacts (paragraph 19). Then metrics of its material impacts (paragraph 20) on drivers of change, the state of species, the condition and extent of ecosystems, and ecosystem services, as each sub-topic is material (AR 10). Location-level or remote sensing data on the state of nature are the best means, and impacts may also be estimated from data on impact drivers (AR 11).",
+              "app": "the datapoints table below, and the land rights table in the EUDR tab for protected areas."
             }
           ],
-          "intro": "These are the six disclosure requirements of the first set of standards (Delegated Regulation (EU) 2023/2772). A company first reports under ESRS 2 how it governs, assesses and manages its material impacts, risks and opportunities.",
-          "footnote": "The revised standard of 2026 shortens and renumbers these requirements. The Nature Positive guidance maps its state of nature metrics to paragraph 19 and AR 8 of the revised standard for site locations, and to paragraph 20 and AR 10 to 12 for land use, extent, condition, extinction risk and populations (measurement guidance, Appendix B). That mapping shows where data needs overlap. This app has not yet checked the revised text itself."
+          "intro": "These are the five disclosure requirements of the revised ESRS E4 (Delegated Regulation (EU) 2026/1563, Annex I). The standard covers four sub-topics: drivers of biodiversity and ecosystem change, the state of species, the condition and extent of ecosystems, and ecosystem services (paragraph 6). A company first reports under ESRS 2 how it assesses its material impacts, risks and opportunities, and reports policies, actions and targets under the general requirements GDR-P, GDR-A and GDR-T.",
+          "footnote": "The revised standard drops the separate requirement on anticipated financial effects (E4-6 of 2023) and the area of sites in or near sensitive areas. A biodiversity-sensitive area is a protected area, including Natura 2000, World Heritage and Ramsar sites, or a Key Biodiversity Area, an Ecologically or Biologically Significant Marine Area, an IUCN Red List ecosystem or the habitat of a Red List threatened species (Annex II). The Nature Positive guidance maps its state of nature metrics to paragraph 19 with AR 8 and to paragraph 20 with AR 10 to 12 (measurement guidance, Appendix B)."
         },
         {
           "type": "fw-part",
           "label": "Datapoints",
-          "html": "The table gives each number and the tab it comes from. Tree cover lost is land use change, the pressure behind ecosystem extent. Mean species abundance and GLAM are not in the Nature Positive mapping, so a company could report them only as metrics of its own. Sites in or near sensitive areas come from the land rights check in the EUDR and TNFD LEAP tabs.",
+          "html": "The table gives each number, the paragraph of the revised standard it could inform and the tab it comes from. Paragraph 19 covers locations in a company’s own operations, so it applies to a grower reporting its own farms. A buyer reporting on supplier farms reports them as value chain impacts under paragraph 20. Tree cover lost is land use change, a driver of change under AR 10(a). Mean species abundance and GLAM are estimates from impact drivers, which AR 11 allows, and are not among the Nature Positive state of nature metrics. The land rights table in the EUDR tab names the protected areas the plots overlap for paragraph 19(b). The app does not check Key Biodiversity Areas or Red List habitats, which the definition of a biodiversity-sensitive area also includes.",
           "heading": "Application to the plots"
         },
         {
           "type": "fw-part",
           "label": "Limitations",
-          "html": "The standard says what to report and does not judge the numbers. The app has no state of nature metric of its own for these plots. Emissions from land use change are reported under ESRS E1, as in the GHG Protocol tab."
+          "html": "The standard says what to report and does not judge the numbers. The app has no measured state of nature metric for these plots, and AR 11 names location-level or remote sensing data on the state of nature as the best means. AR 12 asks for a baseline year and a monitoring frequency, which the app does not set. Emissions from land use change are reported under ESRS E1, as in the GHG Protocol tab."
         },
         {
           "type": "table",
