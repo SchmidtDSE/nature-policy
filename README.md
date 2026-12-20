@@ -26,7 +26,7 @@ Then open http://localhost:8000/screen/, and accept the notice. The 13 invented 
 | Tab | Kind | Data | Resolution |
 |---|---|---|---|
 | EUDR | Rule | Hansen Global Forest Change v1.13; WDPA and LandMark for the land rights check | H3 resolution 8, about 74 ha; 9 and 10 for land rights |
-| TNFD LEAP | Reporting process | The land rights check for Locate; the other tabs for Evaluate; ENCORE once it is in the catalog (SchmidtDSE/geo-workflows#1190) | As the tabs it draws on |
+| TNFD LEAP | Reporting process | The land rights check for Locate; ENCORE dependency and pressure ratings (May 2026, CC BY-SA 4.0) and the other tabs for Evaluate | As the tabs it draws on; ENCORE rates activities, not places |
 | ESRS E4 | Reporting standard | Datapoints from the EUDR, GLOBIO MSA and UN GLAM tabs | As those tabs |
 | UN SEEA | Accounting standard | Extent from Hansen tree cover, condition from GLOBIO MSA | H3 resolution 8 |
 | GLOBIO MSA | Metric model | GLOBIO 4 MSA 2015 | H3 resolution 8 |
@@ -39,7 +39,7 @@ Each section's Method panel in the app shows its SQL with the current settings f
 
 ## Data terms
 
-Carbon (CC BY-NC 4.0) and WDPA data are licensed for non-commercial use. LandMark is CC BY-SA 4.0. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
+Carbon (CC BY-NC 4.0) and WDPA data are licensed for non-commercial use. LandMark and the ENCORE knowledge base are CC BY-SA 4.0. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
 
 ## Deployment
 

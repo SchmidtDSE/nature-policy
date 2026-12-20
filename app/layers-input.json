@@ -90,6 +90,9 @@
     },
     "ASSUMPTIONS": {
       "file": "sql/assumptions.sql"
+    },
+    "ENCORE": {
+      "file": "sql/encore_table.sql"
     }
   },
   "subject": {
@@ -444,7 +447,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>This app explains the frameworks that banks, investors and companies use to report on nature, one framework per tab, using the same farm plots in every tab. Each tab says what its framework asks, which data it draws on, how it turns them into its numbers for these plots, what it assumes, what it cannot tell you and where the result goes next. The data layers themselves, tree cover loss, species ranges and protected areas, are explored in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p>The frameworks are not one kind of thing. A <strong>rule</strong>, the EU Deforestation Regulation, says what a company must prove about each plot. <strong>Reporting standards</strong>, the TNFD recommendations, ESRS E4, the UN System of Environmental-Economic Accounting (SEEA) and the GHG Protocol, say what to report and where. <strong>Metric models</strong>, GLOBIO mean species abundance and UN GLAM, turn maps into one number. A rule gives a verdict to check and a model gives an estimate, so compare them with care.</p><p><strong>The state of nature.</strong> The Nature Positive Initiative’s <a href=\"https://www.naturepositive.org/metrics/\" target=\"_blank\" rel=\"noopener\">State of Nature Indicators and Metrics</a> (2026) are the technical guidance this app follows. They name four indicators of the state of nature: ecosystem extent, ecosystem condition, species extinction risk and species populations, each measured on the site and in the landscape around it. They are not a reporting framework of their own; TNFD, SBTN, GRI and ESRS E4 take them in. Most numbers in this app measure pressure on nature, such as deforestation and footprints, not its state, and the guidance means state metrics to sit beside those, not to replace them. Farm plots are croplands and plantations, which the guidance treats as human-made ecosystems and leaves out of its ecosystem metrics, so for these plots it applies mainly to the natural land around them. Its lowest level of detail, called preparatory, asks for maps at 30 m or finer; this app reads hexagons of about 74 ha, so its numbers are a first screen below even that level.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Framework</th><th>Kind</th><th>What it gives for these plots</th><th>State of nature</th></tr></thead><tbody><tr><td>EUDR</td><td>Rule</td><td>A check on each plot: tree cover loss after 2020, and land rights.</td><td>Pressure: conversion of forest. Points to ecosystem extent.</td></tr><tr><td>TNFD LEAP</td><td>Reporting process</td><td>The order of work, Locate, Evaluate, Assess and Prepare, which draws on every other tab.</td><td>Takes in all four indicators, in Locate and Evaluate.</td></tr><tr><td>ESRS E4</td><td>Reporting standard</td><td>The biodiversity datapoints a company under EU law discloses.</td><td>The revised standard asks for them in paragraph 20.</td></tr><tr><td>UN SEEA</td><td>Accounting standard</td><td>Extent and condition accounts, whose terms the other standards borrow.</td><td>The source of the extent and condition terms.</td></tr><tr><td>GLOBIO MSA</td><td>Metric model</td><td>Intact land lost on the plots, in hectares.</td><td>Ecosystem condition, as a modelled stand-in of last resort.</td></tr><tr><td>UN GLAM</td><td>Metric model</td><td>Potential species loss from the land use, in PDF·yr.</td><td>Pressure: an impact factor, not extinction risk.</td></tr><tr><td>GHG land sector</td><td>Reporting standard with models</td><td>Emissions from land use change, for Scope 3 and ESRS E1.</td><td>Outside it: climate, not living nature.</td></tr></tbody></table><p>The table below has a row for each plot and a column for each number a tab computes, coloured as that tab colours the map. EUDR shows its class, and the other columns show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the frameworks disagree, because each answers a different question. Click a column heading to open its tab.</p><p>A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low: comparing cocoa with oil palm per tonne compares their yields as much as their land.</p>"
+          "html": "<p>This app explains the frameworks that banks, investors and companies use to report on nature, one framework per tab, using the same farm plots in every tab. Each tab says what its framework asks, which data it draws on, how it turns them into its numbers for these plots, what it assumes, what it cannot tell you and where the result goes next. The data layers themselves, tree cover loss, species ranges and protected areas, are explored in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p>The frameworks are not one kind of thing. A <strong>rule</strong>, the EU Deforestation Regulation, says what a company must prove about each plot. <strong>Reporting standards</strong>, the TNFD recommendations, ESRS E4, the UN System of Environmental-Economic Accounting (SEEA) and the GHG Protocol, say what to report and where. <strong>Metric models</strong>, GLOBIO mean species abundance and UN GLAM, turn maps into one number. A rule gives a verdict to check and a model gives an estimate, so compare them with care.</p><p><strong>The state of nature.</strong> The Nature Positive Initiative’s <a href=\"https://www.naturepositive.org/metrics/\" target=\"_blank\" rel=\"noopener\">State of Nature Indicators and Metrics</a> (2026) are the technical guidance this app follows. They name four indicators of the state of nature: ecosystem extent, ecosystem condition, species extinction risk and species populations, each measured on the site and in the landscape around it. They are not a reporting framework of their own; TNFD, SBTN, GRI and ESRS E4 take them in. Most numbers in this app measure pressure on nature, such as deforestation and footprints, not its state, and the guidance means state metrics to sit beside those, not to replace them. Farm plots are croplands and plantations, which the guidance treats as human-made ecosystems and leaves out of its ecosystem metrics, so for these plots it applies mainly to the natural land around them. Its lowest level of detail, called preparatory, asks for maps at 30 m or finer; this app reads hexagons of about 74 ha, so its numbers are a first screen below even that level.</p><table class=\"eudr-crosswalk\"><thead><tr><th>Framework</th><th>Kind</th><th>What it gives for these plots</th><th>State of nature</th></tr></thead><tbody><tr><td>EUDR</td><td>Rule</td><td>A check on each plot: tree cover loss after 2020, and land rights.</td><td>Pressure: conversion of forest. Points to ecosystem extent.</td></tr><tr><td>TNFD LEAP</td><td>Reporting process</td><td>The order of work, Locate, Evaluate, Assess and Prepare, which draws on every other tab, with ENCORE ratings of what each commodity depends on and the pressures it drives.</td><td>Takes in all four indicators, in Locate and Evaluate.</td></tr><tr><td>ESRS E4</td><td>Reporting standard</td><td>The biodiversity datapoints a company under EU law discloses.</td><td>The revised standard asks for them in paragraph 20.</td></tr><tr><td>UN SEEA</td><td>Accounting standard</td><td>Extent and condition accounts, whose terms the other standards borrow.</td><td>The source of the extent and condition terms.</td></tr><tr><td>GLOBIO MSA</td><td>Metric model</td><td>Intact land lost on the plots, in hectares.</td><td>Ecosystem condition, as a modelled stand-in of last resort.</td></tr><tr><td>UN GLAM</td><td>Metric model</td><td>Potential species loss from the land use, in PDF·yr.</td><td>Pressure: an impact factor, not extinction risk.</td></tr><tr><td>GHG land sector</td><td>Reporting standard with models</td><td>Emissions from land use change, for Scope 3 and ESRS E1.</td><td>Outside it: climate, not living nature.</td></tr></tbody></table><p>The table below has a row for each plot and a column for each number a tab computes, coloured as that tab colours the map. EUDR shows its class, and the other columns show the plot’s rank among these plots, where 1 is the highest value. A plot flagged in one column and ranked low in another is where the frameworks disagree, because each answers a different question. Click a column heading to open its tab.</p><p>A per-tonne result divides a plot’s result by its annual volume, so it is larger where yields are low: comparing cocoa with oil palm per tonne compares their yields as much as their land.</p>"
         },
         {
           "type": "metric-compare"
@@ -737,13 +740,91 @@
       "id": "leap",
       "label": "TNFD LEAP",
       "color": "#00695c",
-      "method": "LEAP is the sequence of the TNFD recommendations. This tab shows the data each step would draw on for these plots. It is not an assessment of any company.",
+      "method": "LEAP is the sequence of the TNFD recommendations. This tab shows the data each step would draw on for these plots. It is not an assessment of any company. The dependency and pressure ratings are from the ENCORE knowledge base, May 2026 edition (Global Canopy, UNEP FI and UNEP-WCMC, doi:10.34892/dz3x-y059), licensed CC BY-SA 4.0 and read from the lab’s copy on NRP. Each plot’s commodity column picks an ENCORE activity: growing of perennial crops for cocoa, coffee, oil palm and rubber; growing of cereals, leguminous crops and oil seeds for soy; raising of cattle and buffaloes for cattle; and logging for wood. Ratings run from very low to very high; ratings that ENCORE marks not applicable are left out, and those it has no data for are shown as such. Ratings are categories and are never added or averaged.",
       "cards": [
         {
           "type": "text",
-          "html": "<p><strong>Question.</strong> Where does a company meet nature through these plots, what does it depend on and affect there, which risks follow, and what should it disclose?</p><p><strong>Kind.</strong> A reporting process. The Taskforce on Nature-related Financial Disclosures (TNFD) sets out four steps it calls LEAP and a set of metrics to disclose. LEAP makes no number of its own: it says which numbers to gather, in what order, and why.</p><p><strong>Locate.</strong> Where the business meets nature, and whether those places are sensitive. Here that is the plots, and whether they fall in protected areas or on Indigenous and community lands, in the check below. The species and Key Biodiversity Areas of those places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p><strong>Evaluate.</strong> What the business depends on from nature, such as water and pollination, and the pressures it puts on nature. Dependencies come from the ENCORE knowledge base, which is not yet in this app. The pressures are the land use change and footprints in the EUDR, GLOBIO MSA and UN GLAM tabs.</p><p><strong>Assess.</strong> Which dependencies and pressures become risks or opportunities for the business. For these commodities the most direct risk is losing access to the EU market under the EUDR.</p><p><strong>Prepare.</strong> What to disclose and where. The TNFD core metrics include land use change and the area of land under management. A company under EU law reports the same numbers under ESRS E4, in its own tab.</p><p><strong>What it cannot tell you.</strong> LEAP is a company’s own assessment, and which risks matter depends on its business. This tab shows the data steps, not their outcome.</p><p><strong>State of nature.</strong> The Nature Positive Initiative’s four indicators feed Locate (step L4) and Evaluate (step E3). Its guidance maps them to the TNFD core global disclosure metrics C5.0 ecosystem extent, C5.1 ecosystem condition and C5.2 species extinction risk, with species populations as additional metric A5.0, and maps locations and land use to C1.0 and C1.1. Its species selection starts from species the business depends on, as a LEAP dependency assessment finds them, and species of critical habitat. For supply chains that cannot be traced to the plot, it advises starting with the landscape around the sourcing area.</p>"
+          "html": "<p><strong>Question.</strong> Where does a company meet nature through these plots, what does it depend on and affect there, which risks follow, and what should it disclose?</p><p><strong>Kind.</strong> A reporting process. The Taskforce on Nature-related Financial Disclosures (TNFD) sets out four steps it calls LEAP and a set of metrics to disclose. LEAP makes no number of its own: it says which numbers to gather, in what order, and why.</p><p><strong>Locate.</strong> Where the business meets nature, and whether those places are sensitive. Here that is the plots, and whether they fall in protected areas or on Indigenous and community lands, in the check below. The species and Key Biodiversity Areas of those places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app.</p><p><strong>Evaluate.</strong> What the business depends on from nature, such as water and pollination, and the pressures it puts on nature. The tables below give the <a href=\"https://encorenature.org\" target=\"_blank\" rel=\"noopener\">ENCORE</a> knowledge base’s ratings for each commodity of the plots: how much growing it depends on each ecosystem service, and how much it drives each pressure on nature. The size of the pressures on these plots is in the EUDR, GLOBIO MSA and UN GLAM tabs.</p><p><strong>Assess.</strong> Which dependencies and pressures become risks or opportunities for the business. For these commodities the most direct risk is losing access to the EU market under the EUDR.</p><p><strong>Prepare.</strong> What to disclose and where. The TNFD core metrics include land use change and the area of land under management. A company under EU law reports the same numbers under ESRS E4, in its own tab.</p><p><strong>What it cannot tell you.</strong> LEAP is a company’s own assessment, and which risks matter depends on its business. This tab shows the data steps, not their outcome. ENCORE rates kinds of business activity, not places: every plot of a commodity gets the same ratings wherever it is, and a rating says how material a dependency or pressure usually is, not how large it is on these plots. ENCORE does not separate perennial crops, so cocoa, coffee, oil palm and rubber share the ratings of growing perennial crops. Plots with no commodity, or one other than these and soy, cattle and wood, have no ENCORE rows.</p><p><strong>State of nature.</strong> The Nature Positive Initiative’s four indicators feed Locate (step L4) and Evaluate (step E3). Its guidance maps them to the TNFD core global disclosure metrics C5.0 ecosystem extent, C5.1 ecosystem condition and C5.2 species extinction risk, with species populations as additional metric A5.0, and maps locations and land use to C1.0 and C1.1. Its species selection starts from species the business depends on, as a LEAP dependency assessment finds them, and species of critical habitat. For supply chains that cannot be traced to the plot, it advises starting with the landscape around the sourcing area.</p>"
+        },
+        {
+          "type": "table",
+          "query": "dependencies",
+          "title": "Dependencies on ecosystem services",
+          "columns": [
+            {
+              "field": "commodity",
+              "label": "Commodity"
+            },
+            {
+              "field": "activity",
+              "label": "ENCORE activity"
+            },
+            {
+              "field": "item",
+              "label": "Ecosystem service"
+            },
+            {
+              "field": "rating",
+              "label": "Rating"
+            },
+            {
+              "field": "plots",
+              "label": "Plots"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "pressures",
+          "title": "Pressures on nature",
+          "columns": [
+            {
+              "field": "commodity",
+              "label": "Commodity"
+            },
+            {
+              "field": "activity",
+              "label": "ENCORE activity"
+            },
+            {
+              "field": "item",
+              "label": "Pressure"
+            },
+            {
+              "field": "rating",
+              "label": "Rating"
+            },
+            {
+              "field": "plots",
+              "label": "Plots"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
+            }
+          ]
         }
-      ]
+      ],
+      "queries": {
+        "dependencies": "SELECT commodity, activity, item, rating, plots FROM ({{ENCORE}}) WHERE kind = 'Dependency' ORDER BY commodity, rank, item",
+        "pressures": "SELECT commodity, activity, item, rating, plots FROM ({{ENCORE}}) WHERE kind = 'Pressure' ORDER BY commodity, rank, item",
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'leap')"
+      }
     },
     {
       "id": "rights",
