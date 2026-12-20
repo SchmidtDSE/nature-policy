@@ -26,15 +26,15 @@
   // Each state key, with its legend name and colour. index.html names the same
   // maps in its cards, with the same colours.
   const KEYS = {
-    plots:  { name: 'Your farms or sites', color: '#c2664a' },
+    plots:  { name: 'Farm plots', color: '#c2664a' },
     cover:  { name: 'Forest in 2000', color: '#5f8a34' },
     loss:   { name: 'Forest cleared since 2020', color: '#e84822', note: 'cleared before 2021 in pale tan' },
     wdpa:   { name: 'Protected areas', color: '#5b7be0' },
-    kba:    { name: 'Key places for species', color: '#9a7fe0' },
+    kba:    { name: 'Key Biodiversity Areas', color: '#9a7fe0' },
     land:   { name: 'Indigenous and community lands', color: '#d08a45' },
-    msa:    { name: 'How intact nature is', color: '#9fc46a', note: 'darker green is more intact' },
+    msa:    { name: 'Mean species abundance', color: '#9fc46a', note: 'darker green is more intact' },
     eco:    { name: 'Ecoregions', color: '#3f9f98' },
-    carbon: { name: 'Carbon stored in land', color: '#9a6230', note: 'darker is more carbon' },
+    carbon: { name: 'Carbon density', color: '#9a6230', note: 'darker is more carbon' },
     grid:   { name: 'The shared hexagon grid', color: '#ffffff' },
   };
   // The colours match the blocks of blocks.js, so the film's map and its stack agree.
