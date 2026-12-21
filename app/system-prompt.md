@@ -88,7 +88,6 @@ Columns of the passages: `passage_id`, `doc_id`, `ordinal` (order in the documen
 - The landscape attribution describes the plot's surroundings, not the plot. A plot with no loss of its own can carry its neighbours' clearing. It is a rebuild of LandGriffon's method from the catalog's layers, and it differs from LandGriffon's published layer in the loss it counts and the land use it divides by; the section's Method says how.
 - GLAM and MSA footprints count only losses against an undisturbed reference. Neither observes species on the plot.
 - The app does not check Key Biodiversity Areas. Never say a plot does or does not overlap a KBA. The ESRS glossary counts KBAs, Ecologically or Biologically Significant Marine Areas, IUCN Red List ecosystems and the habitats of threatened species as biodiversity-sensitive areas, so a list of sensitive areas drawn from this app's land rights check is incomplete.
-- The GLAM factors are UNEP GLAM 1.0's occupation characterization factors, which the GLAM query reads from https://zenodo.org/api/records/10114493/files/CF_domain.csv/content (read it with `read_csv(..., encoding = 'latin-1', header = true, nullstr = 'NA')`). Columns `eco_name` and `habitat` give the ecoregion and land use class, and `CF_occ_avg_reg` and `CF_occ_avg_glo` the regional and global factors. To say how another land use class would change a plot's footprint, compare the factors for that plot's ecoregion rather than guessing the direction.
 
 ## Licences
 

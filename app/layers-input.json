@@ -80,7 +80,7 @@
     "FOOTPRINT": {
       "file": "sql/footprint_plots.sql"
     },
-    "GLAM_CF": "read_csv('https://zenodo.org/api/records/10114493/files/CF_domain.csv/content', encoding = 'latin-1', header = true, nullstr = 'NA')",
+    "GLAM_CF": "read_parquet('s3://public-nature-policy/glam-1.0/CF_domain.parquet')",
     "SLUC": {
       "file": "sql/sluc_plots.sql"
     },
@@ -1665,7 +1665,7 @@
           ]
         }
       ],
-      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain.csv, from its Zenodo record. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
+      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain, from the lab's copy of that record in parquet. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
     },
     {
       "id": "ghg",
@@ -2317,6 +2317,11 @@
     {
       "collection_id": "encore/knowledge-base-2026-05",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-encore/knowledge-base-2026-05/collection.json",
+      "group": "Tables"
+    },
+    {
+      "collection_id": "nature-policy/glam-1.0",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-nature-policy/glam-1.0/collection.json",
       "group": "Tables"
     }
   ],
