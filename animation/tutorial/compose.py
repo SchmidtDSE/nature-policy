@@ -157,7 +157,7 @@ for c in json.loads(Path(a.captions).read_text()):
                f"{{\\pos({c.get('x', MAP_CENTRE_X)},96)}}{fade}{c['text']}")
 for f in fast_out:
     t0, t1 = f["from"], f["to"]
-    ass.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Badge,,0,0,0,,{{\\pos(1336,84)}}{{\\fad(200,200)}}"
+    ass.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Badge,,0,0,0,,{{\\an3\\pos(1336,1010)}}{{\\fad(200,200)}}"
                f"▶▶ {f['speed']:.0f}× · the agent took {fmt_took(f['took'])}")
 (tmp / "captions.ass").write_text("\n".join(ass) + "\n")
 
