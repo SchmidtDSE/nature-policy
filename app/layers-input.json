@@ -570,7 +570,7 @@
         {
           "type": "fw-part",
           "label": "Model",
-          "html": "Tree cover at the end of 2020 is tree cover in 2000 less the loss up to 2020. A plot below the tree cover threshold is reported as having little tree cover in 2020. A plot above it is flagged when the share of its cells lost after 2020 reaches the loss threshold. Hansen stands in for the EU’s reference map, JRC Global Forest Cover 2020, which is not yet in the catalog. Per-tonne results spread the loss over the amortisation period and divide it by the plot’s annual volume.",
+          "html": "Tree cover at the end of 2020 is tree cover in 2000 less the loss up to 2020. A plot is flagged when the share of its cells lost after 2020 reaches the loss threshold, whatever its tree cover in 2020, because that estimate is an average over cells of about 74 ha. A plot that is not flagged and is below the tree cover threshold is reported as having little tree cover in 2020. Hansen stands in for the EU’s reference map, JRC Global Forest Cover 2020, which is not yet in the catalog. Per-tonne results spread the loss over the amortisation period and divide it by the plot’s annual volume.",
           "controls": [
             "tc",
             "loss",
@@ -674,6 +674,12 @@
             }
           ],
           "section": "eudr"
+        },
+        {
+          "type": "eudr-walk",
+          "query": "plots",
+          "title": "Plot by plot",
+          "subtitle": "The screen’s steps for one plot, under the settings above. Pick a plot to follow it through."
         },
         {
           "type": "table",
@@ -1099,6 +1105,10 @@
               "label": "Basis"
             }
           ]
+        },
+        {
+          "type": "eudr-rows",
+          "query": "plots"
         }
       ],
       "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0."
