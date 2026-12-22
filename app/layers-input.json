@@ -57,7 +57,7 @@
       "Why does a plot with no tree cover loss still have a large GLAM footprint, and what would change if cocoa counted as cropland?",
       "In the Ucayali moist forests of Peru, compare cocoa cells in the Forest Data Partnership cocoa map with protected areas on mean species abundance, human modification and canopy height. Which of these layers can tell the two apart?",
       "What share of cocoa cells in the Ucayali moist forests do the Copernicus land cover and the Lumbierres habitat map class as forest, against protected areas? What does that mean for Area of Habitat and STAR on cocoa farms?",
-      "How many cocoa cells in the Ucayali moist forests have any GBIF bird record, and how many bird species were recorded on cocoa and in protected areas there? Could occurrence records score a single farm?"
+      "How many cocoa cells in the Ucayali moist forests have any GBIF bird record? Compare the bird species recorded on cocoa with those recorded in protected areas at the same number of records. Could occurrence records score a single farm?"
     ]
   },
   "export": true,
@@ -2330,22 +2330,26 @@
     {
       "collection_id": "land-cover/canopy-height-2020",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/canopy-height-2020/collection.json",
-      "group": "Comparison layers"
+      "group": "Comparison layers",
+      "assets": []
     },
     {
       "collection_id": "human-modification/ghm",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-human-modification/ghm/collection.json",
-      "group": "Comparison layers"
+      "group": "Comparison layers",
+      "assets": []
     },
     {
       "collection_id": "iucn/lumbierres-habitat-2021",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/lumbierres-habitat-2021/collection.json",
-      "group": "Comparison layers"
+      "group": "Comparison layers",
+      "assets": []
     },
     {
       "collection_id": "gbif",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-gbif/collection.json",
-      "group": "Comparison layers"
+      "group": "Comparison layers",
+      "assets": []
     }
   ],
   "max_queries_in_flight": 16
