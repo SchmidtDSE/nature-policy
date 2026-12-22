@@ -92,6 +92,9 @@
     },
     "ENCORE": {
       "file": "sql/encore_table.sql"
+    },
+    "SENSITIVE": {
+      "file": "sql/sensitive_plots.sql"
     }
   },
   "subject": {
@@ -419,6 +422,36 @@
                 "label": "20 years",
                 "tokens": {
                   "AMORT_LABEL": "20 years, as in the GHG Protocol"
+                }
+              }
+            ]
+          },
+          {
+            "id": "near",
+            "label": "Distance counted as near",
+            "token": "NEAR_K",
+            "control": "segmented",
+            "default": "6",
+            "options": [
+              {
+                "value": "1",
+                "label": "1 km",
+                "tokens": {
+                  "NEAR_LABEL": "1 km"
+                }
+              },
+              {
+                "value": "6",
+                "label": "5 km",
+                "tokens": {
+                  "NEAR_LABEL": "5 km"
+                }
+              },
+              {
+                "value": "12",
+                "label": "10 km",
+                "tokens": {
+                  "NEAR_LABEL": "10 km"
                 }
               }
             ]
@@ -1077,9 +1110,10 @@
       "queries": {
         "datapoints": {
           "file": "sql/esrs_table.sql"
-        }
+        },
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'esrs')"
       },
-      "method": "Each datapoint is taken from the tab that computes it, which states its assumptions. The paragraphs are those of the revised ESRS E4 in Delegated Regulation (EU) 2026/1563, read from the Commission’s text (C(2026) 5010).",
+      "method": "Each datapoint is taken from the tab that computes it, which states its assumptions. The paragraphs are those of the revised ESRS E4 in Delegated Regulation (EU) 2026/1563, read from the Commission’s text (C(2026) 5010). A plot is in a biodiversity-sensitive area when its cells fall in the area’s cells in WDPA or in the Key Biodiversity Areas, and near one within the distance set below, about 5 km by default, which the standard does not define. WDPA and the Key Biodiversity Areas are licensed for non-commercial use only.",
       "cards": [
         {
           "type": "fw-type",
@@ -1129,22 +1163,25 @@
             {
               "name": "E4-5 Metrics",
               "html": "For material impacts, risks and opportunities, the locations in its own operations they relate to, a list of the biodiversity-sensitive areas (name and type) related to material negative impacts, and the activities related to those impacts (paragraph 19). Then metrics of its material impacts (paragraph 20) on drivers of change, the state of species, the condition and extent of ecosystems, and ecosystem services, as each sub-topic is material (AR 10). Location-level or remote sensing data on the state of nature are the best means, and impacts may also be estimated from data on impact drivers (AR 11).",
-              "app": "the datapoints table below, and the land rights table in the EUDR tab for protected areas."
+              "app": "the datapoints table below, with the plots in or near biodiversity-sensitive areas and a list of those areas."
             }
           ],
           "intro": "These are the five disclosure requirements of the revised ESRS E4 (Delegated Regulation (EU) 2026/1563, Annex I). The standard covers four sub-topics: drivers of biodiversity and ecosystem change, the state of species, the condition and extent of ecosystems, and ecosystem services (paragraph 6). A company first reports under ESRS 2 how it assesses its material impacts, risks and opportunities, and reports policies, actions and targets under the general requirements GDR-P, GDR-A and GDR-T.",
-          "footnote": "The revised standard drops the separate requirement on anticipated financial effects (E4-6 of 2023) and the area of sites in or near sensitive areas. A biodiversity-sensitive area is a protected area, including Natura 2000, World Heritage and Ramsar sites, or a Key Biodiversity Area, an Ecologically or Biologically Significant Marine Area, an IUCN Red List ecosystem or the habitat of a Red List threatened species (Annex II). The Nature Positive guidance maps its state of nature metrics to paragraph 19 with AR 8 and to paragraph 20 with AR 10 to 12 (measurement guidance, Appendix B)."
+          "footnote": "The revised standard drops the separate requirement on anticipated financial effects (E4-6 of 2023) and the number and area of sites in or near sensitive areas that the 2023 standard asked for. A biodiversity-sensitive area is a protected area, including Natura 2000, World Heritage and Ramsar sites, or a Key Biodiversity Area, an Ecologically or Biologically Significant Marine Area, an IUCN Red List ecosystem or the habitat of a Red List threatened species (Annex II). The Nature Positive guidance maps its state of nature metrics to paragraph 19 with AR 8 and to paragraph 20 with AR 10 to 12 (measurement guidance, Appendix B)."
         },
         {
           "type": "fw-part",
           "label": "Datapoints",
-          "html": "The table gives each number, the paragraph of the revised standard it could inform and the tab it comes from. Paragraph 19 covers locations in a company’s own operations, so it applies to a grower reporting its own farms. A buyer reporting on supplier farms reports them as value chain impacts under paragraph 20. Tree cover lost is land use change, a driver of change under AR 10(a). Mean species abundance and GLAM are estimates from impact drivers, which AR 11 allows, and are not among the Nature Positive state of nature metrics. The land rights table in the EUDR tab names the protected areas the plots overlap for paragraph 19(b). The app does not check Key Biodiversity Areas or Red List habitats, which the definition of a biodiversity-sensitive area also includes.",
-          "heading": "Application to the plots"
+          "html": "The table gives each number, the paragraph of the revised standard it could inform and the tab it comes from. Paragraph 19 covers locations in a company’s own operations, so it applies to a grower reporting its own farms. A buyer reporting on supplier farms reports them as value chain impacts under paragraph 20. Tree cover lost is land use change, a driver of change under AR 10(a). Mean species abundance and GLAM are estimates from impact drivers, which AR 11 allows, and are not among the Nature Positive state of nature metrics. For paragraph 19 the app finds the plots in or near biodiversity-sensitive areas and lists the areas with their names and types. It checks protected areas in WDPA, which include Ramsar sites and natural World Heritage sites, and Key Biodiversity Areas. A plot is in an area when any of its cells falls in a cell of the area: a WDPA cell of about 10 ha, or a Key Biodiversity Area cell of about 74 ha, which is the resolution of that layer. A plot is near an area within the distance below, counted in rings of cells of about 74 ha. The standard does not say how near is near.",
+          "heading": "Application to the plots",
+          "controls": [
+            "near"
+          ]
         },
         {
           "type": "fw-part",
           "label": "Limitations",
-          "html": "The standard says what to report and does not judge the numbers. The app has no measured state of nature metric for these plots, and AR 11 names location-level or remote sensing data on the state of nature as the best means. AR 12 asks for a baseline year and a monitoring frequency, which the app does not set. Emissions from land use change are reported under ESRS E1, as in the GHG Protocol tab."
+          "html": "The standard says what to report and does not judge the numbers. The app has no measured state of nature metric for these plots, and AR 11 names location-level or remote sensing data on the state of nature as the best means. AR 12 asks for a baseline year and a monitoring frequency, which the app does not set. Emissions from land use change are reported under ESRS E1, as in the GHG Protocol tab. The list of biodiversity-sensitive areas leaves out Ecologically or Biologically Significant Marine Areas, IUCN Red List ecosystems and the habitats of threatened species, which are not in the catalog. Paragraph 19 asks only for areas related to material negative impacts, which a company decides in its materiality assessment and the app does not. WDPA and the Key Biodiversity Areas are licensed for non-commercial use only."
         },
         {
           "type": "table",
@@ -1169,6 +1206,25 @@
             {
               "field": "source",
               "label": "From the tab"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
             }
           ]
         }
