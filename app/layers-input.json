@@ -2350,6 +2350,30 @@
       "collection_url": "https://s3-west.nrp-nautilus.io/public-gbif/collection.json",
       "group": "Comparison layers",
       "assets": []
+    },
+    {
+      "collection_id": "iucn",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/collection.json",
+      "group": "Comparison layers",
+      "assets": []
+    },
+    {
+      "collection_id": "iucn/iucn-ranges-2025",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/iucn-ranges-2025/collection.json",
+      "group": "Comparison layers",
+      "assets": []
+    },
+    {
+      "collection_id": "iucn/taxonomy",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/taxonomy/collection.json",
+      "group": "Comparison layers",
+      "assets": []
+    },
+    {
+      "collection_id": "dem/copernicus-glo90",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-dem/copernicus-glo90/collection.json",
+      "group": "Comparison layers",
+      "assets": []
     }
   ],
   "max_queries_in_flight": 16

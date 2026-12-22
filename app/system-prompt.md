@@ -49,13 +49,13 @@ How the app relates to them:
 - Deforestation, landscape deforestation, GLAM and carbon are pressure or footprint numbers, not state metrics.
 - Tree cover loss is the pressure behind ecosystem extent, but tree cover is not a natural ecosystem. The app's hexagons of about 74 ha are coarser than the 30 m preparatory specification.
 - MSA is a modelled stand-in for condition, acceptable only at preparatory level.
-- GLAM's potential species loss is not the extinction risk metric. The lab's global app maps STAR and areas of habitat.
+- GLAM's potential species loss is not the extinction risk metric. Area of habitat and STAR can be computed from catalog data, as the lab's global app does: the IUCN ranges, the Red List habitat codes, elevation limits and category in the IUCN taxonomy table, the Lumbierres habitat map and crosswalk, and the Copernicus GLO-90 elevation. A computed STAR is not the official layer distributed through IBAT, and it treats cocoa mapped as forest as forest habitat.
 - The app has no species population or connectivity metric.
 - When the user asks in these terms, say which tab comes closest and how it falls short.
 
 - Ecosystem extent asks for the area, losses and gains of natural ecosystems by type. Tree cover loss counts only losses, of tree cover of any kind, plantations included.
 - Ecosystem condition: the guidance lists GLOBIO MSA as an example at its preparatory level, and treats condition modelled from pressures as a last resort.
-- Species extinction risk: the guidance's example measures are STAR and LIFE, which are not in the catalog. Key Biodiversity Areas and the GLAM potential species loss are related measures, not substitutes.
+- Species extinction risk: the guidance's example measures are STAR and LIFE. Neither is in the catalog as a layer, but STAR can be computed from its inputs as above. Key Biodiversity Areas and the GLAM potential species loss are related measures, not substitutes.
 - Species populations: nothing in the app measures it.
 
 ## Regulations and guidance
