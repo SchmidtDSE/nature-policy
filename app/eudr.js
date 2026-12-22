@@ -27,6 +27,9 @@
  *    the reader chose, else the first metric on show in the Metrics menu.
  *    Clicking a plot shows that section's fields. {{METRICS}} lists the
  *    metrics on show, for the assumptions table.
+ * 4. The plot-by-plot walk. The card type `eudr-walk` takes the EUDR screen's
+ *    rows and goes through its steps for one plot at a time, with the land
+ *    rights check's rows, which a hidden `eudr-rows` card hands over.
  */
 
 const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0';
@@ -199,6 +202,14 @@ const CSS = `
 .eudr-setting select { font: inherit; font-size: 12.5px; padding: 2px 4px; }
 .eudr-cats td:first-child { border-left: 5px solid var(--c, #ccc); padding-left: 6px; }
 .param-controls { display: none !important; }
+.report-card--eudr-rows { display: none !important; }
+.eudr-walk { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: walk; font-size: 13px; line-height: 1.45; }
+.eudr-walk li { counter-increment: walk; position: relative; padding: 0 0 8px 30px; border-left: 2px solid #e0e0e0; margin-left: 10px; }
+.eudr-walk li:last-child { border-left-color: transparent; }
+.eudr-walk li::before { content: counter(walk); position: absolute; left: -11px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #b3261e; color: #fff; font-size: 12px; font-weight: 600; text-align: center; line-height: 20px; }
+.eudr-walk-head { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.eudr-walk-head span { color: #666; font-size: 12px; }
+.eudr-walk p { margin: 2px 0 0; }
 `;
 
 /**
@@ -230,6 +241,71 @@ const RAMP = ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'];
 const statusOf = (text) => STATUSES.find(st => String(text || '').startsWith(st.prefix)) || null;
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isNum = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+
+/**
+ * The steps of the EUDR screen for one plot, as the screen applies them
+ * (eudr_plots.sql): the plot and its cells, tree cover at the end of 2020,
+ * loss after the cutoff, the land rights check, and the status that follows.
+ * r is the plot's row of the screen, rr its row of the land rights check
+ * (missing when that check is off), and settings the values of the settings.
+ */
+const CUTOFF = 2020;
+function walkSteps(r, rr, rightsOn, settings) {
+    const n = (v, d = 1) => (isNum(v) ? Number(v).toLocaleString(undefined, { maximumFractionDigits: d }) : 'no value');
+    const tcMin = Number(settings.tc ?? 10);
+    const lossMin = Number(settings.loss ?? 0.01);
+    const lossLabel = lossMin < 0.001 ? 'any loss' : `loss on ${n(lossMin * 100)}% of the plot’s cells`;
+    const share = Number(r.loss_after_cutoff_share) || 0;
+    const tc2020 = Number(r.tree_cover_2020_pct);
+    const flagged = share >= lossMin;
+    const open = !flagged && tc2020 < tcMin;
+    const st = statusOf(r.status);
+    const what = [r.commodity && `of ${esc(String(r.commodity).toLowerCase())}`, r.supplier && `from ${esc(r.supplier)}`].filter(Boolean).join(' ');
+    const cellShare = Number(r.plot_cell_share_pct);
+    const agro = /cocoa|cacao|coffee/i.test(r.commodity || '');
+    const steps = [
+        {
+            name: 'Geolocation',
+            law: 'Article 9',
+            html: `${esc(r.plot)} is a plot of ${n(r.polygon_ha)} ha${what ? ` ${what}` : ''}. The screen reads it on H3 cells of about 74 ha, and the plot is ${n(cellShare)}% of the cells it touches${cellShare < 50 ? ', so the numbers below describe its surroundings more than the plot itself' : ''}.`,
+        },
+        {
+            name: `Forest at the end of ${CUTOFF}`,
+            law: 'Article 2(4)',
+            html: `Hansen tree cover in 2000 was ${n(r.tree_cover_2000_pct, 0)}% across the plot’s cells. Less the loss from 2001 to ${CUTOFF}, tree cover at the end of ${CUTOFF} is estimated at ${n(tc2020, 0)}%. The tree cover threshold is ${n(tcMin, 0)}%, so the plot ${tc2020 >= tcMin ? 'counts as having tree cover' : 'has little tree cover'} in ${CUTOFF}.${agro ? ` Hansen counts shaded ${esc(String(r.commodity).toLowerCase())} as tree cover, while the regulation does not count land under agricultural use as forest, so this step can read agroforestry as forest.` : ''}`,
+        },
+        {
+            name: `Tree cover loss after ${CUTOFF}`,
+            law: 'Article 2(3)',
+            html: `${share > 0
+                ? `Hansen records loss after ${CUTOFF} on ${n(share * 100)}% of the area of the plot’s cells, about ${n(r.loss_after_cutoff_ha)} ha of the plot, most recently in ${esc(r.last_year)}.`
+                : `Hansen records no loss on the plot’s cells from ${CUTOFF + 1} to 2025.`} The screen flags a plot with ${lossLabel}, so this plot ${flagged ? 'is flagged' : 'is not flagged'}.${flagged && tc2020 < tcMin ? ` It is flagged although its tree cover in ${CUTOFF} is below the threshold, because the screen tests loss before tree cover: the ${CUTOFF} estimate is an average over cells of about 74 ha, and the patch that was lost may have been forest.` : ''}`,
+        },
+        {
+            name: 'Land rights and protected areas',
+            law: 'Article 3(b)',
+            html: !rightsOn
+                ? 'The land rights check is off, because it uses data licensed for non-commercial use only.'
+                : !rr
+                    ? 'The land rights check has not finished for this plot.'
+                    : [rr.protected_area && `The plot overlaps a protected area in WDPA: ${esc(rr.protected_area)}.`,
+                        rr.community_land && `The plot overlaps Indigenous or community land in LandMark: ${esc(rr.community_land)}.`,
+                        !rr.protected_area && !rr.community_land && 'The plot overlaps no protected area in WDPA and no Indigenous or community land in LandMark. Both maps are incomplete, so this does not show that none exists.',
+                        (rr.protected_area || rr.community_land) && 'An overlap calls for permits, land titles and records of consent. It is not a finding of illegality.']
+                        .filter(Boolean).join(' '),
+        },
+        {
+            name: 'Result',
+            law: 'Articles 10 and 11',
+            html: `<b style="color:${st?.color || 'inherit'}">${esc(r.status)}.</b> ${flagged
+                ? 'The operator’s risk assessment would look at this plot more closely, with recent imagery, the supplier’s records or a field visit, before any due diligence statement.'
+                : open
+                    ? `Too little tree cover was found for the plot to count as forest in ${CUTOFF} under this threshold. A lower threshold, or the EU’s reference map, can give a different answer.`
+                    : `Nothing was found at this resolution, which does not show that the plot is deforestation-free: the screen reads tree cover rather than forest, on cells of about 74 ha.`}`,
+        },
+    ];
+    return `<ol class="eudr-walk">${steps.map(s => `<li><div class="eudr-walk-head"><b>${s.name}</b><span>${s.law}</span></div><p>${s.html}</p></li>`).join('')}</ol>`;
+}
 
 function rampColor(t) {
     const x = Math.min(Math.max(t, 0), 1) * (RAMP.length - 1);
@@ -677,6 +753,41 @@ export default {
                 drawCard(st);
             },
         });
+        // The EUDR screen walked through one plot at a time. It draws from the
+        // screen's rows (card type `eudr-walk`, in the EUDR section) and from
+        // the land rights check's rows, which a hidden card of type
+        // `eudr-rows` in that section hands over, so nothing runs twice.
+        const walk = { body: null, card: null, screen: null, rights: null, plot: null, settings: {} };
+        const drawWalk = () => {
+            if (!walk.body) return;
+            const rows = walk.screen || [];
+            if (!rows.length) { walk.body.innerHTML = '<p class="report-card-empty">No plots.</p>'; return; }
+            if (!rows.some(r => r.plot === walk.plot)) walk.plot = rows[0].plot;
+            const r = rows.find(x => x.plot === walk.plot);
+            const rr = walk.rights?.find(x => x.plot === r.plot);
+            walk.body.innerHTML = `<div class="eudr-pick"><label for="eudr-walk-plot">Plot</label><select id="eudr-walk-plot">${rows.map(x => `<option value="${esc(x.plot)}" ${x.plot === r.plot ? 'selected' : ''}>${esc(x.plot)}: ${esc(x.status)}</option>`).join('')}</select></div>${walkSteps(r, rr, walk.rights != null, walk.settings)}`;
+            walk.body.querySelector('select').addEventListener('change', (e) => {
+                walk.plot = e.target.value;
+                drawWalk();
+                if (plots) plotMap.zoomTo(plots.features, [walk.plot]);
+            });
+        };
+        ctx.cardType('eudr-walk', {
+            render(body, card, rows, helpers) {
+                Object.assign(walk, { body, card, screen: rows, settings: helpers?.settings || {} });
+                drawWalk();
+            },
+        });
+        ctx.cardType('eudr-rows', {
+            render(body, card, rows) {
+                body.closest('.report-card')?.setAttribute('hidden', '');
+                walk.rights = rows;
+                drawWalk();
+            },
+        });
+        ctx.onReady?.(() => ctx.report?.onSections?.(() => {
+            if (!shown().includes('rights')) { walk.rights = null; drawWalk(); }
+        }));
         // A new setting: the plots go neutral until the colouring card draws
         // them with the new results.
         ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); drawCompare(); });
