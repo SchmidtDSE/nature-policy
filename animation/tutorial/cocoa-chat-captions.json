@@ -6,7 +6,7 @@
   {"at": "ask:q2", "after": 0, "for": 7, "text": "Next it asks how two land cover maps class the cocoa."},
   {"at": "done:q2", "after": 0.5, "for": 9, "text": "Both maps call almost all of the cocoa forest, so habitat metrics built on them count a cocoa farm as forest habitat."},
   {"at": "ask:q3", "after": 0, "for": 7, "text": "Last it asks whether bird records could fill the gap."},
-  {"at": "done:q3", "after": 0.5, "for": 9, "text": "Only a few dozen of the cocoa cells have any bird record, far too few to score a farm."},
-  {"at": "done:q3", "after": 10, "for": 9, "text": "At the same number of records, protected areas hold more bird species than cocoa, so the gap is real but no map shows it."},
+  {"at": "done:q3", "after": 0.5, "for": 9, "text": "Most cocoa cells have no bird record at all, so records cannot score a single farm."},
+  {"at": "done:q3", "after": 10, "for": 9, "text": "Where records exist they track how much people have looked more than what lives there, so they cannot tell a cocoa farm from protected forest."},
   {"at": "credits", "after": 1.5, "for": 8, "x": 960, "text": "Global maps locate a farm and describe its landscape. Describing the farm itself takes measurements on the farm."}
 ]
