@@ -27,7 +27,8 @@ ENDPOINT, BUCKET, REMOTE = "https://s3.carlboettiger.info", "glen-videos", "mirr
 
 ap = argparse.ArgumentParser()
 ap.add_argument("ref")
-ap.add_argument("--gpu", default="Quadro-RTX-8000-SHARED")
+ap.add_argument("--gpu", default="NVIDIA-GB10-SHARED",
+                help="GPU product; the GB10 gave the screencast about 30 fps, the shared RTX 8000 slice about 19")
 ap.add_argument("--hours", type=int, default=24)
 ap.add_argument("--script", default="cocoa-chat.json", help="the session script in animation/tutorial")
 ap.add_argument("--name", help="a suffix for the job set and folder, for a take of another script")

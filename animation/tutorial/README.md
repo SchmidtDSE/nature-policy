@@ -13,7 +13,7 @@ The recorder is the scripted session recorder of SchmidtDSE/glen-videos (`docs/r
 | `retime.py` | sets the pace of stretches between marks on a clean cut |
 | `cirrus/job.py`, `cirrus/tutorial-job.sh` | write and run the Armada job that records on a GPU slice on cirrus |
 
-Record on cirrus, never in the Jupyter pod:
+Record on cirrus, never in the Jupyter pod. The job runs on a GB10 by default: Wyoming takes there got about 30 frames a second from the screencast, against about 19 on the shared RTX 8000 slice, where the first take's flight juddered. Camera flights are recorded with `slow` 4, four times slower than they play, so the film has enough frames for them.
 
 ```sh
 python3 animation/tutorial/cirrus/job.py <commit>

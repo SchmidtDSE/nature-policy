@@ -16,7 +16,7 @@
   "steps": [
     {"do": "mark", "name": "opening"},
     {"do": "wait", "s": 8},
-    {"do": "fly", "name": "to-ucayali", "s": 12, "slow": 1, "keys": [null, {"center": [-74.9, -8.9], "zoom": 7.4, "pitch": 0, "bearing": 0}]},
+    {"do": "fly", "name": "to-ucayali", "s": 7, "slow": 4, "keys": [null, {"center": [-74.9, -8.9], "zoom": 7.4, "pitch": 0, "bearing": 0}]},
     {"do": "mark", "name": "ucayali"},
     {"do": "wait", "s": 10},
     {"do": "mark", "name": "q1"},
