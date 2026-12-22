@@ -1,0 +1,11 @@
+[
+  {"at": "opening", "after": 1.0, "for": 7, "text": "Companies are now asked to report the state of nature where they source, and the entry level of that reporting uses free global maps."},
+  {"at": "ucayali", "after": 0.5, "for": 9, "text": "In the Ucayali moist forests of Peru, the Forest Data Partnership's cocoa map lies beside protected forest. Can the global maps tell the two apart?"},
+  {"at": "ask:q1", "after": 0, "for": 7, "text": "The chat agent compares cocoa cells with protected areas on species abundance, human modification and canopy height."},
+  {"at": "done:q1", "after": 0.5, "for": 9, "text": "Canopy height separates them most clearly. The others overlap more, because they are modelled from land use and roads."},
+  {"at": "ask:q2", "after": 0, "for": 7, "text": "Next it asks how two land cover maps class the cocoa."},
+  {"at": "done:q2", "after": 0.5, "for": 9, "text": "Both maps call almost all of the cocoa forest, so habitat metrics built on them count a cocoa farm as forest habitat."},
+  {"at": "ask:q3", "after": 0, "for": 7, "text": "Last it asks whether bird records could fill the gap."},
+  {"at": "done:q3", "after": 0.5, "for": 9, "text": "Only a few dozen of the cocoa cells have any bird record, far too few to score a farm."},
+  {"at": "credits", "after": 1.5, "for": 8, "x": 960, "text": "Global maps locate a farm and describe its landscape. Describing the farm itself takes measurements on the farm."}
+]
