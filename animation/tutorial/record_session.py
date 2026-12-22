@@ -35,7 +35,7 @@ from playwright.async_api import async_playwright
 CHROME_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                "--ignore-gpu-blocklist"]
 CHROME = json.loads(os.environ.get("RECORD_CHROME") or "{}")
-AGENT_TIMEOUT = 900  # seconds for one answer
+AGENT_TIMEOUT = 1500  # seconds for one answer: this app's comparison questions took up to 14 minutes
 QUALITY = int(os.environ.get("SCREENCAST_QUALITY", 90))
 
 INIT_JS = r"""
