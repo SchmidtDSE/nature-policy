@@ -491,6 +491,13 @@
         },
         {
           "type": "metric-compare"
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "How does the Nature Positive guidance define ecosystem condition, and which numbers in the app measure it?",
+            "Why can a plot rank high on one framework's number and low on another's? Take one plot from the comparison and explain."
+          ]
         }
       ]
     },
@@ -838,6 +845,14 @@
           ]
         },
         {
+          "type": "fw-ask",
+          "questions": [
+            "What does the EUDR mean by forest and by deforestation? Quote Article 2.",
+            "Which of these plots would need follow-up under the EUDR before their product goes to the EU market, and why?",
+            "Why can a tree cover loss screen flag a shaded cocoa plot that the EUDR would not count as deforested?"
+          ]
+        },
+        {
           "type": "table",
           "query": "assumptions",
           "title": "Assumptions",
@@ -979,6 +994,13 @@
               "field": "plots",
               "label": "Plots"
             }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "For the TNFD LEAP Locate phase, which of these plots fall in or next to protected areas or Indigenous and community lands?",
+            "What does ENCORE rate for the growing of perennial crops such as cocoa, and how would those ratings feed the Evaluate phase?"
           ]
         },
         {
@@ -1220,6 +1242,13 @@
           ]
         },
         {
+          "type": "fw-ask",
+          "questions": [
+            "A cocoa buyer reports under the revised ESRS E4. Which of these numbers could inform paragraph 19 or paragraph 20? Quote the paragraphs.",
+            "What is a biodiversity-sensitive area under the revised ESRS, and which kinds of them does this app check?"
+          ]
+        },
+        {
           "type": "table",
           "query": "assumptions",
           "title": "Assumptions",
@@ -1348,6 +1377,12 @@
               "field": "source",
               "label": "From the tab"
             }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "How would these plots enter a SEEA ecosystem extent account and a condition account, and what would a compiled account need that this app does not have?"
           ]
         }
       ]
@@ -1503,6 +1538,13 @@
               "label": "MSA loss per tonne in m²",
               "format": "num1"
             }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "How does GLOBIO 4 turn pressures into mean species abundance, and which pressures does it combine?",
+            "Why can a plot with tree cover loss after 2020 show little loss of mean species abundance?"
           ]
         },
         {
@@ -1712,6 +1754,13 @@
               "label": "GLAM global per tonne in pPDF·yr",
               "format": "num1"
             }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "Why does a plot with no tree cover loss still have a large GLAM footprint, and what would change if cocoa counted as cropland?",
+            "What is a proxy characterisation factor in UNEP GLAM, and which of these plots use one?"
           ]
         },
         {
@@ -2092,6 +2141,12 @@
               "label": "Attributed deforestation per tonne in m²",
               "format": "num1"
             }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "How do direct and statistical land use change differ in the GHG Protocol Land Sector and Removals Guidance, and what does each give for these plots?"
           ]
         },
         {

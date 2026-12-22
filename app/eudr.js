@@ -30,6 +30,8 @@
  * 4. The plot-by-plot walk. The card type `eudr-walk` takes the EUDR screen's
  *    rows and goes through its steps for one plot at a time, with the land
  *    rights check's rows, which a hidden `eudr-rows` card hands over.
+ * 5. Questions for the chat. The card type `fw-ask` lists a tab's questions
+ *    and puts the one the reader picks into the chat's input.
  */
 
 const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0';
@@ -203,6 +205,9 @@ const CSS = `
 .eudr-cats td:first-child { border-left: 5px solid var(--c, #ccc); padding-left: 6px; }
 .param-controls { display: none !important; }
 .report-card--eudr-rows { display: none !important; }
+.eudr-ask { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.eudr-ask button { all: unset; cursor: pointer; display: block; font-size: 13px; line-height: 1.4; padding: 4px 8px; border: 1px solid #d6d6d6; border-radius: 4px; background: #fff; }
+.eudr-ask button:hover, .eudr-ask button:focus-visible { border-color: #1f3b2d; background: #f4f7f5; }
 .eudr-walk { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: walk; font-size: 13px; line-height: 1.45; }
 .eudr-walk li { counter-increment: walk; position: relative; padding: 0 0 8px 30px; border-left: 2px solid #e0e0e0; margin-left: 10px; }
 .eudr-walk li:last-child { border-left-color: transparent; }
@@ -751,6 +756,23 @@ export default {
                 const st = { body, card, rows, helpers };
                 drawn.set(card.section, st);
                 drawCard(st);
+            },
+        });
+        // Questions for the chat, on each framework tab (card type `fw-ask`).
+        // A question goes into the chat's input on the Chat tab and is not
+        // sent, because an answer takes minutes: the reader sends it.
+        ctx.cardType('fw-ask', {
+            render(body, card) {
+                if (!ctx.chat) { body.closest('.report-card')?.setAttribute('hidden', ''); return; }
+                body.innerHTML = `<div class="eudr-part"><div class="eudr-part-head">Questions for the chat</div><p>Pick a question to put it in the chat. The assistant answers from the app’s data and its source documents, which takes a few minutes.</p><ul class="eudr-ask">${(card.questions || []).map(q => `<li><button type="button">${esc(q)}</button></li>`).join('')}</ul></div>`;
+                body.querySelectorAll('.eudr-ask button').forEach(b => b.addEventListener('click', () => {
+                    doc.querySelector('.sidebar-tab[data-tab="chat"]')?.click();
+                    const input = doc.getElementById('chat-input');
+                    if (!input) return;
+                    input.value = b.textContent;
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.focus();
+                }));
             },
         });
         // The EUDR screen walked through one plot at a time. It draws from the
