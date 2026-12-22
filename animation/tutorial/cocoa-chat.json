@@ -1,0 +1,46 @@
+{
+  "title": "Global maps and cocoa farms in the Peruvian Amazon",
+  "url": "https://nature-policy.nrp-nautilus.io/screen/",
+  "size": [1920, 1080],
+  "layers_input": "../../app/layers-input.json",
+  "settle": 4,
+  "setup": [
+    {"do": "click", "sel": ".eudr-notice-ok", "optional": true},
+    {"do": "tab", "tab": "layers"},
+    {"do": "toggle", "match": "loss-year-cog", "on": false},
+    {"do": "toggle", "match": "cocoa-peru-2024", "on": true},
+    {"do": "toggle", "match": "wdpa-wdpa-pmtiles", "on": true},
+    {"do": "jump", "camera": {"center": [-60, -8], "zoom": 2.4, "pitch": 0, "bearing": 0}},
+    {"do": "wait", "s": 4}
+  ],
+  "steps": [
+    {"do": "mark", "name": "opening"},
+    {"do": "wait", "s": 8},
+    {"do": "fly", "name": "to-ucayali", "s": 12, "slow": 1, "keys": [null, {"center": [-74.9, -8.9], "zoom": 7.4, "pitch": 0, "bearing": 0}]},
+    {"do": "mark", "name": "ucayali"},
+    {"do": "wait", "s": 10},
+    {"do": "mark", "name": "q1"},
+    {"do": "ask", "name": "q1", "text": "In the Ucayali moist forests of Peru, compare cocoa cells in the Forest Data Partnership cocoa map with protected areas on mean species abundance, human modification and canopy height. Which of these layers can tell the two apart?"},
+    {"do": "read", "s": 16, "hold": 2, "hold_end": 3},
+    {"do": "mark", "name": "q2"},
+    {"do": "ask", "name": "q2", "text": "What share of cocoa cells in the Ucayali moist forests do the Copernicus land cover and the Lumbierres habitat map class as forest, against protected areas? What does that mean for Area of Habitat and STAR on cocoa farms?"},
+    {"do": "read", "s": 16, "hold": 2, "hold_end": 3},
+    {"do": "mark", "name": "q3"},
+    {"do": "ask", "name": "q3", "text": "How many cocoa cells in the Ucayali moist forests have any GBIF bird record? Compare the bird species recorded on cocoa with those recorded in protected areas at the same number of records. Could occurrence records score a single farm?"},
+    {"do": "read", "s": 16, "hold": 2, "hold_end": 3},
+    {"do": "mark", "name": "closing"},
+    {"do": "credits", "title": "Data sources", "rows": [
+      ["Cocoa probability", "Forest Data Partnership, Peru 2024, CC BY 4.0"],
+      ["Protected areas", "WDPA, June 2026, UNEP-WCMC and IUCN, non-commercial use"],
+      ["Mean species abundance", "GLOBIO 4, 2015, CC BY 4.0"],
+      ["Human modification", "Global Human Modification, about 2016, CC BY 4.0"],
+      ["Canopy height", "ETH global canopy height 2020, Lang et al. 2023, CC BY 4.0"],
+      ["Land cover", "Copernicus CGLS-LC100 2019 and Lumbierres et al. 2021 habitat map"],
+      ["Bird records", "GBIF occurrence snapshot, September 2026"]
+    ], "note": "The comparison follows the lab's Wallacea study of cocoa and protected forest in Peru. This is academic research, not a compliance certification."},
+    {"do": "wait", "s": 10},
+    {"do": "mark", "name": "end"},
+    {"do": "wait", "s": 6},
+    {"do": "mark", "name": "close"}
+  ]
+}
