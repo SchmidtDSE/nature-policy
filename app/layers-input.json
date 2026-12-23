@@ -95,7 +95,11 @@
     },
     "SENSITIVE": {
       "file": "sql/sensitive_plots.sql"
-    }
+    },
+    "WALLACEA": {
+      "file": "sql/wallacea_plots.sql"
+    },
+    "WALLACEA_BASE": "read_parquet('s3://public-nature-policy/wallacea-baselines/baselines.parquet')"
   },
   "subject": {
     "label": "Plots",
@@ -452,6 +456,29 @@
                 "label": "10 km",
                 "tokens": {
                   "NEAR_LABEL": "10 km"
+                }
+              }
+            ]
+          },
+          {
+            "id": "wlandscape",
+            "label": "Landscape for the floor and ceiling",
+            "token": "WALLACEA_LANDSCAPE",
+            "control": "segmented",
+            "default": "eco",
+            "options": [
+              {
+                "value": "eco",
+                "label": "Same ecoregions",
+                "tokens": {
+                  "WALLACEA_LANDSCAPE_LABEL": "The WWF ecoregions the plot touches"
+                }
+              },
+              {
+                "value": "country",
+                "label": "Whole country",
+                "tokens": {
+                  "WALLACEA_LANDSCAPE_LABEL": "The whole country"
                 }
               }
             ]
@@ -1784,6 +1811,444 @@
         }
       ],
       "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain, from the lab's copy of that record in parquet. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
+    },
+    {
+      "id": "wallacea",
+      "label": "Wallacea Trust site condition",
+      "color": "#6a1b9a",
+      "queries": {
+        "plots": {
+          "file": "sql/wallacea_table.sql"
+        },
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'wallacea')"
+      },
+      "cards": [
+        {
+          "type": "fw-type",
+          "category": "credit",
+          "kind": "Biodiversity credit methodology of the Wallacea Trust",
+          "sources": [
+            {
+              "label": "Wallacea Trust Methodology",
+              "url": "https://wallaceatrust.org/wallacea-trust-methodology/"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p><strong>Definition.</strong> The Wallacea Trust Methodology issues biodiversity credits for measured change on a project site. Surveys score a basket of at least five metrics, each from field counts of species or measures of habitat structure, and the claim is the median of the metrics’ percentage changes. One credit is a 1% uplift on one hectare. The methodology compares a site with its own past (uplift) or with a paired site that has already been degraded (avoided loss), and it uses a reference site where the target management has long been in place to set its ranks.</p><p><strong>Question.</strong> Where does each plot sit today between typical cocoa farms and protected areas in its landscape, on global maps of site condition?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "credit",
+          "name": "Wallacea Trust Methodology",
+          "steps": [
+            {
+              "name": "Basket of metrics",
+              "html": "At least five metrics, chosen for the site, from surveys of taxa and of habitat structure.",
+              "app": "six global maps of site condition stand in for the surveys."
+            },
+            {
+              "name": "Ranks",
+              "html": "Each species or structural measure is scored on five ranks, with the reference site setting the top of the scale.",
+              "app": "each plot is placed on five equal bands from the median cocoa farm to the median protected area."
+            },
+            {
+              "name": "Change",
+              "html": "Each metric’s percentage change is computed, over time for uplift or against a paired site for avoided loss, and the claim is the median across the basket.",
+              "app": "the contrast with the median cocoa farm, the avoided-loss arithmetic, and its median across the six metrics."
+            },
+            {
+              "name": "Uncertainty",
+              "html": "Abundance metrics are rescored at one standard deviation either side, and a wide range reduces the claim.",
+              "app": "the range of the median when each metric in turn is left out."
+            },
+            {
+              "name": "Credits",
+              "html": "The median uplift is multiplied by the project area less leakage, and by a buffer adjustment, usually 0.8."
+            }
+          ],
+          "footnote": "The steps follow the methodology’s version 3 of October 2023. The app supplies a screen of where plots sit before any survey, not a credit calculation."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "heading": "Application to the plots",
+          "html": "The app reads six global maps for each plot’s cells of about 1.5 ha: GLOBIO 4 mean species abundance in 2015, overall, for plants and for warm-blooded vertebrates; the Global Human Modification index; the forest share of land in Copernicus land cover 2019; and ETH canopy height in 2020. The floor is cocoa pseudo-farms, each a cell of about 10 ha where the Forest Data Partnership model gives a cocoa probability of at least 0.5 in 2024. The ceiling is WDPA protected areas. Both are clipped to the landscape chosen below.",
+          "controls": [
+            "wlandscape"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "A plot’s value on a metric is the area-weighted mean over its cells. For each metric the app gives its percentile among the floor’s farms and among the ceiling’s protected areas, the contrast with the median farm in percent, and the share of the median protected area’s value the plot retains, each turned so that higher is better. Position runs from 0 at the floor’s median to 1 at the ceiling’s, and the rank is its band of five. The basket summary is the median across the six metrics, with the range of that median when each metric is left out in turn."
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "These are modelled and remotely sensed maps, not the field surveys the methodology requires, and they describe a plot’s surroundings more than its management. GLOBIO models abundance from land use at about 300 m, so a cocoa area mapped as forest scores like forest, and global land cover maps shaded cocoa as forest. A protected area is not a reference site under the methodology, because the target management has never been applied to it. A difference between a plot and the floor or ceiling has many causes besides management, so no claim that management caused it follows. The cocoa floor exists only in Peru, and the plots themselves may be among its farms. Plots elsewhere get their values but no score."
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "The Nature Positive measurement guidance asks for ecosystem condition from field data or remote sensing at its higher levels, and treats layers modelled from pressures, such as GLOBIO, as a last resort. Canopy height and forest share are remotely sensed; mean species abundance and human modification are modelled from pressures."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "Biodiversity credit buyers and certification schemes can use the floor and ceiling to ask whether certified farms sit above conventional ones before paying for surveys, and to choose plots for survey. Credits under the methodology still require its baseline and repeat surveys and its peer review."
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_scored",
+          "label": "Plots with a floor and a ceiling",
+          "format": "num0"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_median_floor_pct",
+          "label": "Median basket percentile among cocoa farms",
+          "format": "num0"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_above_floor_median",
+          "label": "Plots above the median cocoa farm",
+          "format": "num0"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots on the map",
+          "mode": "classes",
+          "field": "rank",
+          "label": "Rank from floor to ceiling",
+          "classes": [
+            {
+              "min": 1,
+              "max": 1,
+              "label": "Rank 1 at or below the floor",
+              "color": "#a50026"
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "label": "Rank 2",
+              "color": "#f46d43"
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "label": "Rank 3",
+              "color": "#fee08b"
+            },
+            {
+              "min": 4,
+              "max": 4,
+              "label": "Rank 4",
+              "color": "#a6d96a"
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "label": "Rank 5 at or above the ceiling",
+              "color": "#1a9850"
+            }
+          ],
+          "popup": [
+            {
+              "field": "status",
+              "label": "Status"
+            },
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "basket_floor_pct",
+              "label": "Basket percentile among cocoa farms"
+            },
+            {
+              "field": "basket_floor_pct_loo",
+              "label": "Range leaving one metric out"
+            },
+            {
+              "field": "basket_ceiling_pct",
+              "label": "Basket percentile among protected areas"
+            },
+            {
+              "field": "basket_position",
+              "label": "Position from floor to ceiling"
+            }
+          ],
+          "section": "wallacea"
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Basket summary",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "ecoregion",
+              "label": "Ecoregion"
+            },
+            {
+              "field": "status",
+              "label": "Status"
+            },
+            {
+              "field": "n_floor",
+              "label": "Cocoa farms",
+              "format": "num0"
+            },
+            {
+              "field": "n_ceiling",
+              "label": "Protected areas",
+              "format": "num0"
+            },
+            {
+              "field": "basket_floor_pct",
+              "label": "Percentile among cocoa farms"
+            },
+            {
+              "field": "basket_floor_pct_loo",
+              "label": "Range leaving one metric out"
+            },
+            {
+              "field": "basket_ceiling_pct",
+              "label": "Percentile among protected areas"
+            },
+            {
+              "field": "basket_contrast",
+              "label": "Contrast with the median farm (%)"
+            },
+            {
+              "field": "basket_retention",
+              "label": "Retention of the median protected area"
+            },
+            {
+              "field": "rank",
+              "label": "Rank"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Percentile among cocoa farms",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "msa_floor_pct",
+              "label": "MSA"
+            },
+            {
+              "field": "msa_plants_floor_pct",
+              "label": "MSA of plants"
+            },
+            {
+              "field": "msa_wbvert_floor_pct",
+              "label": "MSA of vertebrates"
+            },
+            {
+              "field": "ghm_floor_pct",
+              "label": "Human modification"
+            },
+            {
+              "field": "forest_share_floor_pct",
+              "label": "Forest share"
+            },
+            {
+              "field": "canopy_height_floor_pct",
+              "label": "Canopy height"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Percentile among protected areas",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "msa_ceiling_pct",
+              "label": "MSA"
+            },
+            {
+              "field": "msa_plants_ceiling_pct",
+              "label": "MSA of plants"
+            },
+            {
+              "field": "msa_wbvert_ceiling_pct",
+              "label": "MSA of vertebrates"
+            },
+            {
+              "field": "ghm_ceiling_pct",
+              "label": "Human modification"
+            },
+            {
+              "field": "forest_share_ceiling_pct",
+              "label": "Forest share"
+            },
+            {
+              "field": "canopy_height_ceiling_pct",
+              "label": "Canopy height"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Contrast with the median cocoa farm (%)",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "msa_contrast",
+              "label": "MSA"
+            },
+            {
+              "field": "msa_plants_contrast",
+              "label": "MSA of plants"
+            },
+            {
+              "field": "msa_wbvert_contrast",
+              "label": "MSA of vertebrates"
+            },
+            {
+              "field": "ghm_contrast",
+              "label": "Human modification"
+            },
+            {
+              "field": "forest_share_contrast",
+              "label": "Forest share"
+            },
+            {
+              "field": "canopy_height_contrast",
+              "label": "Canopy height"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Retention of the median protected area",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "msa_retention",
+              "label": "MSA"
+            },
+            {
+              "field": "msa_plants_retention",
+              "label": "MSA of plants"
+            },
+            {
+              "field": "msa_wbvert_retention",
+              "label": "MSA of vertebrates"
+            },
+            {
+              "field": "ghm_retention",
+              "label": "Human modification"
+            },
+            {
+              "field": "forest_share_retention",
+              "label": "Forest share"
+            },
+            {
+              "field": "canopy_height_retention",
+              "label": "Canopy height"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Values on each metric",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot"
+            },
+            {
+              "field": "msa",
+              "label": "MSA",
+              "format": "num2"
+            },
+            {
+              "field": "msa_plants",
+              "label": "MSA of plants",
+              "format": "num2"
+            },
+            {
+              "field": "msa_wbvert",
+              "label": "MSA of vertebrates",
+              "format": "num2"
+            },
+            {
+              "field": "ghm",
+              "label": "Human modification",
+              "format": "num2"
+            },
+            {
+              "field": "forest_share",
+              "label": "Forest share",
+              "format": "num2"
+            },
+            {
+              "field": "canopy_height",
+              "label": "Canopy height (m)",
+              "format": "num2"
+            }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "How does the Wallacea Trust Methodology turn survey results into biodiversity credits?",
+            "Why is a protected area not a reference site under the Wallacea Trust Methodology?"
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
+            }
+          ]
+        }
+      ],
+      "method": "Each plot's value on six site condition metrics (GLOBIO 4 mean species abundance in 2015 overall, for plants and for warm-blooded vertebrates; Global Human Modification, where lower is better; the forest share of land in Copernicus CGLS-LC100 2019; and ETH canopy height in 2020) is the area-weighted mean over its H3 resolution-10 cells. It is ranked against a floor of cocoa pseudo-farms (H3 resolution-9 cells with Forest Data Partnership cocoa probability of at least 0.5 in 2024) and a ceiling of WDPA protected areas, both precomputed for Peru by the Wallacea comparison explorer and clipped to the plot's landscape. Percentiles are mid-ranks, contrast is 100 times the difference from the floor median over that median, and retention is the plot's value over the ceiling median, each turned so that higher is better. Position is 0 at the floor median and 1 at the ceiling median, defined only where the medians are apart by at least 5% of both sets' spread and of their size, and the rank is its band of five. The basket summary is the median across metrics with its leave-one-metric-out range. These maps stand in for the field surveys the Wallacea Trust Methodology requires, and a protected area is not a reference site under it."
     },
     {
       "id": "ghg",

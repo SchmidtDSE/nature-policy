@@ -221,13 +221,15 @@ const CSS = `
  * The kinds of framework, after the use cases of the Nature Positive
  * Initiative's State of Nature Indicators and Metrics (framework p.9,
  * technical report p.19) and its embedding vehicles (measurement guidance
- * p.33). Accounting standards are this app's grouping, not theirs.
+ * p.33). Accounting standards and biodiversity credits are this app's
+ * groupings, not theirs.
  */
 const CATEGORIES = {
     compliance: { label: 'Compliance', color: '#b3261e', tint: '#fbe9e7' },
     voluntary: { label: 'Voluntary disclosure', color: '#1565c0', tint: '#e8f0fb' },
     tool: { label: 'Measurement tools', color: '#2e7d32', tint: '#e9f4ea' },
     accounting: { label: 'Accounting standards', color: '#6d4c41', tint: '#f3ece8' },
+    credit: { label: 'Biodiversity credits', color: '#6a1b9a', tint: '#f3e9f6' },
 };
 const catStyle = (id) => { const c = CATEGORIES[id]; return c ? `--c:${c.color};--t:${c.tint}` : ''; };
 const links = (list = []) => list.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('; ');
@@ -619,17 +621,18 @@ export default {
             { id: 'glam', label: 'UNEP GLAM', cat: 'tool', sections: ['glam'], paint: 'glam' },
             { id: 'seea', label: 'UN SEEA', cat: 'accounting', sections: ['seea'], paint: 'msa' },
             { id: 'ghg', label: 'GHG Protocol', cat: 'accounting', sections: ['ghg', 'carbon', 'landscape'], paint: 'carbon' },
+            { id: 'wallacea', label: 'Wallacea Trust', cat: 'credit', sections: ['wallacea'], paint: 'wallacea' },
         ];
         const VIEW_SECTIONS = [...new Set(VIEWS.flatMap(v => v.sections))];
         const MENU_SECTIONS = VIEW_SECTIONS.filter(id => id !== 'compare');
         // Sections with a card that colours the map, in the comparison's order.
-        const MAP_SECTIONS = ['eudr', 'msa', 'glam', 'carbon', 'landscape'];
+        const MAP_SECTIONS = ['eudr', 'msa', 'glam', 'carbon', 'landscape', 'wallacea'];
         // The tab each colouring section opens from the comparison.
-        const VIEW_OF = { eudr: 'eudr', msa: 'msa', glam: 'glam', carbon: 'ghg', landscape: 'ghg' };
+        const VIEW_OF = { eudr: 'eudr', msa: 'msa', glam: 'glam', carbon: 'ghg', landscape: 'ghg', wallacea: 'wallacea' };
         // The comparison's column headings.
-        const SHORT_LABELS = { eudr: 'EUDR', msa: 'GLOBIO MSA', glam: 'UNEP GLAM', carbon: 'Direct LUC', landscape: 'Statistical LUC' };
+        const SHORT_LABELS = { eudr: 'EUDR', msa: 'GLOBIO MSA', glam: 'UNEP GLAM', carbon: 'Direct LUC', landscape: 'Statistical LUC', wallacea: 'Wallacea rank' };
         // Sections whose data are licensed for non-commercial use only.
-        const NON_COMMERCIAL = ['rights', 'carbon'];
+        const NON_COMMERCIAL = ['rights', 'carbon', 'wallacea'];
         const shown = () => ctx.report?.shownSections?.() ?? MENU_SECTIONS;
         const viewOf = (id) => VIEWS.find(v => v.id === id) || VIEWS[0];
         let view = viewOf(ARRIVAL.get('metric')).id;
@@ -667,7 +670,7 @@ export default {
               <p class="eudr-metric-note">${view === 'overview'
                 ? 'Each tab explains one framework on the same plots. The overview says how they relate and compares their numbers.'
                 : 'This tab shows one framework. The map colours the plots by its number; click a plot to see its results.'}</p>
-              <label class="eudr-nc"><input type="checkbox" ${nc ? 'checked' : ''}> Leave out the land rights check and Carbon, which use data licensed for non-commercial use only</label>`;
+              <label class="eudr-nc"><input type="checkbox" ${nc ? 'checked' : ''}> Leave out the land rights check, Carbon and the Wallacea Trust tab, which use data licensed for non-commercial use only</label>`;
             metricBody.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
             metricBody.querySelector('.eudr-nc input').addEventListener('change', (e) => {
                 const menu = MENU_SECTIONS.filter(id => !(e.target.checked && NON_COMMERCIAL.includes(id)));

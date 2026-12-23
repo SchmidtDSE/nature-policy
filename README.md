@@ -8,7 +8,7 @@ The results are not a compliance certification, an audit or legal advice. `plan.
 
 ## Application
 
-`app/` is a GLEN v5 application (SchmidtDSE/glen v5.9.0). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the framework tabs, the map of plots coloured by the framework on view and the GLAM factor table.
+`app/` is a GLEN v5 application (SchmidtDSE/glen v5.12.0). It is configuration only: `index.html` loads GLEN from a CDN, `layers-input.json` defines the report, its settings and the map layers, `sql/` holds the queries, `system-prompt.md` guides the optional chat assistant, and `eudr.js` adds the notice, the per-plot tokens, the framework tabs, the map of plots coloured by the framework on view and the GLAM factor table.
 
 The queries run on the lab's geo-query server on NRP, and they read public H3-indexed parquet files from the lab's data catalog. The uploaded file is stored in the query server's private bucket (geo-query's `/uploads` route), never in public storage, and the plots' coordinates also travel inside the SQL of each query.
 
