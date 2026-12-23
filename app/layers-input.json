@@ -2032,7 +2032,8 @@
             },
             {
               "field": "basket_retention",
-              "label": "Retention of the median protected area"
+              "label": "Retention of the median protected area",
+              "format": "num2"
             },
             {
               "field": "rank",
@@ -2156,27 +2157,33 @@
             },
             {
               "field": "msa_retention",
-              "label": "MSA"
+              "label": "MSA",
+              "format": "num2"
             },
             {
               "field": "msa_plants_retention",
-              "label": "MSA of plants"
+              "label": "MSA of plants",
+              "format": "num2"
             },
             {
               "field": "msa_wbvert_retention",
-              "label": "MSA of vertebrates"
+              "label": "MSA of vertebrates",
+              "format": "num2"
             },
             {
               "field": "ghm_retention",
-              "label": "Human modification"
+              "label": "Human modification",
+              "format": "num2"
             },
             {
               "field": "forest_share_retention",
-              "label": "Forest share"
+              "label": "Forest share",
+              "format": "num2"
             },
             {
               "field": "canopy_height_retention",
-              "label": "Canopy height"
+              "label": "Canopy height",
+              "format": "num2"
             }
           ]
         },
