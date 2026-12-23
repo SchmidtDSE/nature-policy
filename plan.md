@@ -166,10 +166,24 @@
 **The question is how the user's farms compare with typical production of the same commodity in the same ecoregion.** This is the Wallacea explorer's score, and it is the only analysis here that can show a farm doing better than typical.
 
 - It needs a floor of typical production, which needs a commodity extent layer, so it is available only where we hold one.
+- The Wallacea Trust tab (December 2026) scores each plot on six site condition maps against the explorer's precomputed Peru baselines, read as parquet from `s3://public-nature-policy/wallacea-baselines/`. The explorer's strip chart of the floor and ceiling distributions is still to come, as are floors for other countries and commodities, which need extent layers in the catalog.
+
+### Partner flavour
+
+**Partner farms must never reach the public app, so a second deployment of the same repository serves them behind a sign-in.** It would let wallacea-internal's `/explorer/` and `/glam/` retire and forward to it (glen-ops#382).
+
+- **Deployment.** A second Deployment, for example `nature-policy-wallacea`, clones this repository like the public one and adds a small overlay to `layers-input.json`: partner farm sets as presets beside the example plots, and the species habitat metrics that read `private-wallacea`. The overlay lives in the private wallacea repository, cloned with its read-only deploy key, so nothing partner-specific is in this public repository.
+- **Sign-in.** Google sign-in through oauth2-proxy with an email allowlist, as wallacea-internal uses now, and the private-tier LLM key.
+- **Queries.** `/api/mcp` goes to the existing `wallacea-mcp` replica, which reads `private-wallacea` with a read-only key and admits only the app's pods. Uploads would go to a private bucket rather than geo-query's shared one.
+- **Chat.** Chat requests and their tool results are logged by the LLM proxy, so whether partner data may go through the chat is Carl's decision with the partner.
+- **Open questions.** Whether partner farms are presets loaded from the bucket or uploaded each time; and whether the overlay belongs in glen as a supported way for one app to serve a public and a private flavour, which would be a SchmidtDSE/glen issue.
 
 ### Gains and offsets
 
 **The question is how restoration and changes of management offset the footprint.** The `wallacea/glam` ledger already nets losses and gains in PDF·yr within an ecosystem type and ecoregion, following Cavender-Bares et al. (2026). It moves here once the other analyses are stable.
+
+- **GLAM choices first.** Before the ledger, the GLAM tab gains the ledger's choices as controls: average or marginal factors, regional or global, and transformation with occupation period and recovery time, then the Wallacea extras (protection baselines from GLOBIO 2050 scenarios, rules for admitting gains, netting by ecosystem type and community lands flags). Carl decided in December 2026 that these go into the public app.
+- **Conservation actions as input.** The ledger needs actions as well as farms. A role column on the uploaded plots (farm or action) would keep one subject kind.
 
 ### Exclusions
 
