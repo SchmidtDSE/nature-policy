@@ -348,6 +348,103 @@
             ]
           },
           {
+            "id": "glamalloc",
+            "label": "GLAM factors",
+            "token": "GLAM_ALLOC",
+            "control": "segmented",
+            "default": "avg",
+            "options": [
+              {
+                "value": "avg",
+                "label": "Average",
+                "tokens": {
+                  "GLAM_ALLOC_LABEL": "Average factors"
+                }
+              },
+              {
+                "value": "mar",
+                "label": "Marginal",
+                "tokens": {
+                  "GLAM_ALLOC_LABEL": "Marginal factors"
+                }
+              }
+            ]
+          },
+          {
+            "id": "glamtra",
+            "label": "Transformation spread over",
+            "token": "GLAM_TRA_YEARS",
+            "control": "segmented",
+            "default": "0",
+            "options": [
+              {
+                "value": "0",
+                "label": "Not counted",
+                "tokens": {
+                  "GLAM_TRA_LABEL": "Not counted"
+                }
+              },
+              {
+                "value": "20",
+                "label": "20 years",
+                "tokens": {
+                  "GLAM_TRA_LABEL": "Counted for every plot and spread over 20 years"
+                }
+              },
+              {
+                "value": "30",
+                "label": "30 years",
+                "tokens": {
+                  "GLAM_TRA_LABEL": "Counted for every plot and spread over 30 years"
+                }
+              },
+              {
+                "value": "50",
+                "label": "50 years",
+                "tokens": {
+                  "GLAM_TRA_LABEL": "Counted for every plot and spread over 50 years"
+                }
+              }
+            ]
+          },
+          {
+            "id": "glamrec",
+            "label": "Recovery time",
+            "token": "GLAM_RECOVERY",
+            "control": "segmented",
+            "default": "0",
+            "options": [
+              {
+                "value": "0",
+                "label": "GLAM",
+                "tokens": {
+                  "GLAM_RECOVERY_LABEL": "GLAM transformation factors"
+                }
+              },
+              {
+                "value": "25",
+                "label": "25 years",
+                "tokens": {
+                  "GLAM_RECOVERY_LABEL": "25 years with linear recovery"
+                }
+              },
+              {
+                "value": "50",
+                "label": "50 years",
+                "tokens": {
+                  "GLAM_RECOVERY_LABEL": "50 years with linear recovery"
+                }
+              },
+              {
+                "value": "100",
+                "label": "100 years",
+                "tokens": {
+                  "GLAM_RECOVERY_LABEL": "100 years with linear recovery"
+                }
+              }
+            ]
+          },
+          {
             "id": "msa",
             "label": "Species group for MSA",
             "token": "MSA_GROUP",
@@ -1652,8 +1749,8 @@
             },
             {
               "name": "Factor variants",
-              "html": "Average factors share the ecoregion’s loss among all its land use, and marginal factors give the effect of one more square metre. GLAM also gives factors for land transformation.",
-              "app": "average occupation factors only."
+              "html": "Average factors share the ecoregion’s loss among all its land use, and marginal factors give the effect of one more square metre. Transformation factors give the loss while converted land recovers after use ends, assuming linear recovery over a regeneration time.",
+              "app": "average or marginal factors, and transformation if counted, by the settings below."
             }
           ],
           "footnote": "The steps follow Scherer et al. (2023) and the GLAM 1.0 factor release on Zenodo."
@@ -1670,12 +1767,17 @@
         {
           "type": "fw-part",
           "label": "Model",
-          "html": "The footprint is the plot’s area times one year times the average occupation factor for its ecoregion and class. Regional results are in millionths (µPDF·yr) and global results in billionths (nPDF·yr). GLAM keys its factors to the 2001 WWF ecoregions, so the app joins them to the 2017 map by name, and a renamed ecoregion has no factor. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region."
+          "html": "The footprint is the plot’s area times one year times the occupation factor for its ecoregion and class, average or marginal. When transformation is counted, the app takes every plot to have been converted from natural land and adds its transformation factor spread evenly over the years chosen, as life cycle assessment allocates conversion to the products of the following years. In the Ucayali ecoregions GLAM’s transformation factors are about 170 to 195 times the occupation factors, which under linear recovery implies regeneration over about three and a half to four centuries. A recovery time set below replaces them with the occupation factor times half that time. Regional results are in millionths (µPDF·yr) and global results in billionths (nPDF·yr). GLAM keys its factors to the 2001 WWF ecoregions, so the app joins them to the 2017 map by name, and a renamed ecoregion has no factor. A factor marked Proxy in the table was not estimated for the plot’s own ecoregion and class, and GLAM filled it from another class, intensity or region.",
+          "controls": [
+            "glamalloc",
+            "glamtra",
+            "glamrec"
+          ]
         },
         {
           "type": "fw-part",
           "label": "Limitations",
-          "html": "By commodity, cocoa and coffee take plantation with light intensity. GLAM’s own land use map treats agroforestry as plantation with minimal intensity, while the UNEP inventory template treats permanent crops as cropland, and in the Ucayali ecoregions the plantation factors are three to five times the cropland factors. The app has not yet settled this choice. GLAM cannot tell good farming from bad within a class or say which species are on the plot, and a potential loss is a long-run tendency, not a count of extinctions."
+          "html": "By commodity, cocoa and coffee take plantation with light intensity. GLAM’s own land use map treats agroforestry as plantation with minimal intensity, while the UNEP inventory template treats permanent crops as cropland, and in the Ucayali ecoregions the plantation factors are three to five times the cropland factors. The app has not yet settled this choice. GLAM cannot tell good farming from bad within a class or say which species are on the plot, and a potential loss is a long-run tendency, not a count of extinctions. Transformation is counted for every plot or for none, because the app does not know when each plot was converted. The EUDR tab’s tree cover loss after the cutoff is one sign of recent conversion. Marginal factors describe a small added area and are larger than average factors, by 1.1 to 1.5 times in the Ucayali ecoregions and up to 2.4 times in those of the example plots in Côte d’Ivoire."
         },
         {
           "type": "fw-part",
@@ -1739,6 +1841,10 @@
             {
               "field": "glam_regional_npdf_per_t",
               "label": "GLAM regional per tonne in nPDF·yr"
+            },
+            {
+              "field": "glam_regional_tra_updf",
+              "label": "Of which transformation in µPDF·yr"
             }
           ],
           "section": "glam"
@@ -1766,6 +1872,10 @@
             {
               "field": "glam_global_npdf",
               "label": "GLAM global in nPDF·yr"
+            },
+            {
+              "field": "glam_regional_tra_updf",
+              "label": "Of which transformation in µPDF·yr"
             },
             {
               "field": "glam_factor",
@@ -1810,7 +1920,7 @@
           ]
         }
       ],
-      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 average occupation factor for its ecoregion and land use class (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain, from the lab's copy of that record in parquet. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation by the plot's annual volume, so they are not amortised."
+      "method": "The GLAM footprint is each plot's area times one year times the GLAM 1.0 occupation factor for its ecoregion and land use class, average or marginal as set (Scherer et al. 2023, Zenodo record 10114493, CC BY 4.0). When transformation is counted, every plot is taken to have been converted from natural land, and its transformation factor, or the occupation factor times half the recovery time when one is set, is spread evenly over the years chosen and added to each year's occupation. Regional results are in millionths of the ecoregion's species lost for a year (µPDF·yr), and global results in billionths of all species (nPDF·yr). The query reads the factor table, CF_domain, from the lab's copy of that record in parquet. GLAM keys its factors to the 2001 WWF ecoregions and the catalog holds the 2017 revision, so factors are joined by name, and a plot whose ecoregion was renamed has no factor. Proxy factors were filled by GLAM from another class, intensity or region. The footprint counts only losses against an undisturbed reference and does not observe species on the plot. Per-tonne footprints divide one year of occupation, with any spread transformation, by the plot's annual volume."
     },
     {
       "id": "wallacea",
