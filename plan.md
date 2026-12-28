@@ -180,10 +180,11 @@
 
 ### Gains and offsets
 
-**The question is how restoration and changes of management offset the footprint.** The `wallacea/glam` ledger already nets losses and gains in PDF·yr within an ecosystem type and ecoregion, following Cavender-Bares et al. (2026). It moves here once the other analyses are stable.
+**The question is how restoration and changes of management offset the footprint.** The Gains ledger tab brings the `wallacea/glam` ledger here. It nets losses and gains in PDF·yr, with GLAM marginal factors on both sides, only within one ecosystem type in one ecoregion, following Cavender-Bares et al. (2026), and admits a gain only under the Biodiversity Credit Alliance's definition of a credit.
 
-- **GLAM choices first.** Before the ledger, the GLAM tab gains the ledger's choices as controls: average or marginal factors, regional or global, and transformation with occupation period and recovery time, then the Wallacea extras (protection baselines from GLOBIO 2050 scenarios, rules for admitting gains, netting by ecosystem type and community lands flags). Carl decided in December 2026 that these go into the public app.
-- **Conservation actions as input.** The ledger needs actions as well as farms. A role column on the uploaded plots (farm or action) would keep one subject kind.
+- **GLAM choices.** The GLAM tab has average or marginal factors, transformation and recovery time as settings (#51). The ledger's own rules are settings on its tab: crediting period, admission of gains, netting, the land around for ecosystem type and the GLOBIO 2050 stand-in for protection. Carl decided in December 2026 that these go into the public app.
+- **Conservation actions as input.** A feature with an `action` property in the uploaded file is a conservation action, so the app keeps one subject kind and one file. The other tabs leave actions out.
+- **Still open.** The range of a plot's loss over the classes it could plausibly take, observed conversion around protected sites in place of the GLOBIO stand-in, and measured gains from surveys, as the `wallacea` ledger plan lists.
 
 ### Exclusions
 
