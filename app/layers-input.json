@@ -99,7 +99,13 @@
     "WALLACEA": {
       "file": "sql/wallacea_plots.sql"
     },
-    "WALLACEA_BASE": "read_parquet('s3://public-nature-policy/wallacea-baselines/baselines.parquet')"
+    "WALLACEA_BASE": "read_parquet('s3://public-nature-policy/wallacea-baselines/baselines.parquet')",
+    "GLAM_CLASS": {
+      "file": "sql/glam_class.sql"
+    },
+    "LEDGER": {
+      "file": "sql/ledger_plots.sql"
+    }
   },
   "subject": {
     "label": "Plots",
@@ -576,6 +582,170 @@
                 "label": "Whole country",
                 "tokens": {
                   "WALLACEA_LANDSCAPE_LABEL": "The whole country"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lperiod",
+            "label": "Crediting period",
+            "token": "LEDGER_PERIOD",
+            "control": "segmented",
+            "default": "30",
+            "options": [
+              {
+                "value": "10",
+                "label": "10 years",
+                "tokens": {
+                  "LEDGER_PERIOD_LABEL": "10 years"
+                }
+              },
+              {
+                "value": "20",
+                "label": "20 years",
+                "tokens": {
+                  "LEDGER_PERIOD_LABEL": "20 years"
+                }
+              },
+              {
+                "value": "30",
+                "label": "30 years",
+                "tokens": {
+                  "LEDGER_PERIOD_LABEL": "30 years"
+                }
+              },
+              {
+                "value": "50",
+                "label": "50 years",
+                "tokens": {
+                  "LEDGER_PERIOD_LABEL": "50 years"
+                }
+              },
+              {
+                "value": "100",
+                "label": "100 years",
+                "tokens": {
+                  "LEDGER_PERIOD_LABEL": "100 years"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ladmit",
+            "label": "Gains admitted",
+            "token": "LEDGER_ADMIT",
+            "control": "segmented",
+            "default": "evidence_commitment",
+            "options": [
+              {
+                "value": "evidence_commitment",
+                "label": "Evidenced and committed",
+                "tokens": {
+                  "LEDGER_ADMIT_LABEL": "Evidence of the change and a commitment at least as long as the crediting period"
+                }
+              },
+              {
+                "value": "evidence",
+                "label": "Evidenced",
+                "tokens": {
+                  "LEDGER_ADMIT_LABEL": "Evidence of the change, whatever the commitment"
+                }
+              },
+              {
+                "value": "all",
+                "label": "All",
+                "tokens": {
+                  "LEDGER_ADMIT_LABEL": "Every gain, with the stand-in probability for protection without evidence"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lnetting",
+            "label": "Netting within",
+            "token": "LEDGER_NETTING",
+            "control": "segmented",
+            "default": "type",
+            "options": [
+              {
+                "value": "type",
+                "label": "Ecosystem type",
+                "tokens": {
+                  "LEDGER_NETTING_LABEL": "One ecosystem type in one ecoregion"
+                }
+              },
+              {
+                "value": "ecoregion",
+                "label": "Ecoregion",
+                "tokens": {
+                  "LEDGER_NETTING_LABEL": "The whole ecoregion"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lecores",
+            "label": "Land around for ecosystem type",
+            "token": "LEDGER_ECORES",
+            "control": "segmented",
+            "default": "6",
+            "options": [
+              {
+                "value": "7",
+                "label": "5 km²",
+                "tokens": {
+                  "LEDGER_ECORES_LABEL": "The H3 resolution-7 cell around, about 5 km²"
+                }
+              },
+              {
+                "value": "6",
+                "label": "36 km²",
+                "tokens": {
+                  "LEDGER_ECORES_LABEL": "The H3 resolution-6 cell around, about 36 km²"
+                }
+              },
+              {
+                "value": "5",
+                "label": "250 km²",
+                "tokens": {
+                  "LEDGER_ECORES_LABEL": "The H3 resolution-5 cell around, about 250 km²"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lscenario",
+            "label": "Stand-in conversion for protection",
+            "token": "LEDGER_SCENARIO",
+            "control": "segmented",
+            "default": "ssp3rcp60",
+            "options": [
+              {
+                "value": "ssp1rcp26",
+                "label": "SSP1",
+                "tokens": {
+                  "LEDGER_SCENARIO_LABEL": "GLOBIO 4 in 2050 under SSP1 with RCP2.6"
+                }
+              },
+              {
+                "value": "ssp3rcp60",
+                "label": "SSP3",
+                "tokens": {
+                  "LEDGER_SCENARIO_LABEL": "GLOBIO 4 in 2050 under SSP3 with RCP6.0"
+                }
+              },
+              {
+                "value": "ssp5rcp85",
+                "label": "SSP5",
+                "tokens": {
+                  "LEDGER_SCENARIO_LABEL": "GLOBIO 4 in 2050 under SSP5 with RCP8.5"
+                }
+              },
+              {
+                "value": "none",
+                "label": "None",
+                "tokens": {
+                  "LEDGER_SCENARIO_LABEL": "None, so protection without evidence is valued at zero"
                 }
               }
             ]
@@ -2366,6 +2536,392 @@
         }
       ],
       "method": "Each plot's value on six site condition metrics (GLOBIO 4 mean species abundance in 2015 overall, for plants and for warm-blooded vertebrates; Global Human Modification, where lower is better; the forest share of land in Copernicus CGLS-LC100 2019; and ETH canopy height in 2020) is the area-weighted mean over its H3 resolution-10 cells. It is ranked against a floor of cocoa pseudo-farms (H3 resolution-9 cells with Forest Data Partnership cocoa probability of at least 0.5 in 2024) and a ceiling of WDPA protected areas, both precomputed for Peru by the Wallacea comparison explorer and clipped to the plot's landscape. Percentiles are mid-ranks, contrast is 100 times the difference from the floor median over that median, and retention is the plot's value over the ceiling median, each turned so that higher is better. Position is 0 at the floor median and 1 at the ceiling median, defined only where the medians are apart by at least 5% of both sets' spread and of their size, and the rank is its band of five. The basket summary is the median across metrics with its leave-one-metric-out range. These maps stand in for the field surveys the Wallacea Trust Methodology requires, and a protected area is not a reference site under it."
+    },
+    {
+      "id": "ledger",
+      "label": "Gains ledger",
+      "color": "#6a1b9a",
+      "queries": {
+        "plots": {
+          "file": "sql/ledger_table.sql"
+        },
+        "groups": {
+          "file": "sql/ledger_groups.sql"
+        },
+        "assumptions": "SELECT assumption, value, basis FROM ({{ASSUMPTIONS}}) WHERE list_contains(string_split(metrics, ' '), 'ledger')"
+      },
+      "method": "Every plot and conservation action is filled with H3 resolution-10 cells, which share the feature's own area, and valued with the GLAM 1.0 marginal occupation factors of its ecoregion (Scherer et al. 2023), so losses and gains follow one convention. A plot's loss is its area times the factor of its land use class, the class the GLAM tab gives it, times the crediting period. Restoring land from a class avoids its factor over the period less half the recovery time, with linear recovery, or the period squared over twice the recovery time when the period is shorter. The recovery time is the GLAM tab's setting, and by default GLAM's ratio of transformation to occupation factors for the class. A change of management gains the difference between the factors of the two classes over the period. Protection avoids the probability of conversion times the factor of the class the land would be converted to, over the period. A gain enters the ledger only if it meets the Biodiversity Credit Alliance's definition of a credit, a measured and evidence-based unit of positive biodiversity outcome that is durable and additional. Restoration and changes of management need evidence of the change and a commitment at least as long as the crediting period, and protection also needs an evidenced probability of conversion. Protection without one is reported as stewardship beside the ledger, valued with a stand-in probability: the share of its area whose GLOBIO 4 mean species abundance falls by more than 0.05 from 2015 to 2050 under the chosen scenario. Following Cavender-Bares et al. (2026), losses and gains are netted only within one ecosystem type in one ecoregion. A cell's ecosystem type is the most common natural class of the Lumbierres et al. (2022) habitat map in the H3 cell around it, leaving out arable, urban and artificial aquatic land, so a farm takes the type of the land around it. The shortfall is the loss each group's admitted gains leave uncovered, summed over groups, and a surplus in one group never covers another. Global losses and gains are reported separately and never netted. Plots and actions on LandMark Indigenous and community lands, documented or indicative, are flagged with whether consent and benefit sharing are documented. These are modelled values from class averages, not measured outcomes.",
+      "cards": [
+        {
+          "type": "fw-type",
+          "category": "credit",
+          "kind": "Biodiversity footprint set against conservation gains in one unit",
+          "sources": [
+            {
+              "label": "Cavender-Bares et al. 2026, from biodiversity measurement to action",
+              "url": "https://doi.org/10.32942/X2Z09Q"
+            },
+            {
+              "label": "GLAM 1.0 factors, Scherer et al. 2023",
+              "url": "https://doi.org/10.1021/acs.est.3c04191"
+            },
+            {
+              "label": "Biodiversity Credit Alliance",
+              "url": "https://www.biodiversitycreditalliance.org/"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "html": "<p><strong>Definition.</strong> A gains ledger sets the biodiversity footprint of a company’s plots against the gains from its conservation actions, in one unit. The app values both sides with the GLAM 1.0 marginal factors in potentially disappeared fraction of species times years (PDF·yr). It admits a gain only when it meets the Biodiversity Credit Alliance’s definition of a credit, and it nets losses against gains only within one ecosystem type in one ecoregion, as Cavender-Bares et al. (2026) argue.</p><p><strong>Question.</strong> Do the conservation actions make up for the plots’ footprint in the places where the footprint falls?</p>"
+        },
+        {
+          "type": "fw-approach",
+          "category": "credit",
+          "name": "Gains ledger",
+          "steps": [
+            {
+              "name": "Footprint",
+              "html": "Each plot’s area times the marginal occupation factor of its ecoregion and land use class, over the crediting period.",
+              "app": "the land use class the GLAM tab gives each plot."
+            },
+            {
+              "name": "Gains",
+              "html": "Restoration, a change of management and protection, each valued as the loss it avoids over the same period.",
+              "app": "actions in the uploaded file, alongside the plots."
+            },
+            {
+              "name": "Admission",
+              "html": "A gain counts only if it is measured, evidence-based, durable and additional.",
+              "app": "each action’s evidence and commitment columns, tested against the crediting period."
+            },
+            {
+              "name": "Netting",
+              "html": "Losses and gains offset each other only within one ecosystem type in one ecoregion.",
+              "app": "ecosystem type from the Lumbierres habitat map around each cell."
+            },
+            {
+              "name": "Shortfall",
+              "html": "The loss each group’s gains leave uncovered. A surplus in one group never covers another.",
+              "app": "the shortfall by group and in total."
+            },
+            {
+              "name": "Safeguards",
+              "html": "Gains and losses on Indigenous and community lands are flagged, with whether consent and benefit sharing are documented.",
+              "app": "LandMark documented and indicative lands."
+            }
+          ],
+          "footnote": "These steps are the app’s construction from the sources above, not a published standard."
+        },
+        {
+          "type": "fw-part",
+          "label": "Observations",
+          "heading": "Application to the plots",
+          "html": "A file of plots can carry conservation actions too. A feature with an <code>action</code> property is an action, and the other tabs leave it out. The action is <code>restoration</code>, <code>management</code> or <code>protection</code>. Restoration needs <code>class_before</code>, the GLAM class the land is under now. A change of management needs <code>class_before</code> and <code>class_after</code>. Protection needs <code>converted_to</code>, the class the land would be converted to. Classes are written as GLAM writes them, such as <code>Plantation_Minimal</code>. An action can also carry <code>evidence</code>, true when the change or the probability of conversion is evidenced; <code>commitment_years</code>; <code>conversion_probability</code> between 0 and 1 for protection; and <code>consent</code>, true when free, prior and informed consent and benefit sharing are documented, which plots can carry as well. The plot set Cocoa fields and conservation actions in Ucayali adds six invented actions, one for each rule. Ecosystem type comes from the Lumbierres et al. (2022) habitat map, and community lands from LandMark.",
+          "controls": [
+            "lecores"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Model",
+          "html": "Both sides use GLAM’s marginal occupation factors, which value one more or one less square metre of land use, so the ledger never mixes average and marginal factors. A plot is charged for every year of the crediting period. Restoration recovers linearly over the recovery time, so over a period shorter than that time it earns only part of its eventual gain. With GLAM’s own factors the recovery time is about 170 to 195 years in the Ucayali ecoregions, and 30 years of restoration earn less than a tenth of the class’s factor times the period. A change of management earns the difference between two class factors. Protection earns the factor of the class it prevents, times the probability that the land would otherwise be converted.",
+          "controls": [
+            "lperiod",
+            "glamrec",
+            "ladmit",
+            "lnetting"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "Limitations",
+          "html": "These are modelled values from global class averages, not measured outcomes at the sites. Without an evidenced probability of conversion, protection is valued with a stand-in from GLOBIO’s 2050 land use scenarios, which follows projected agricultural expansion, not the threat to a particular parcel. Overstated baselines are where forest carbon offsets have failed (West et al. 2023), so the stand-in never enters the ledger under the default admission rule. Ecosystem type from the land around stands in for the type the land would hold without the farm. One unit collapses biodiversity into a single currency, which Cavender-Bares et al. (2026) caution against, and the Wallacea Trust tab’s basket of measured site condition is the other reading. Leakage and permanence are not assessed.",
+          "controls": [
+            "lscenario"
+          ]
+        },
+        {
+          "type": "fw-part",
+          "label": "State of nature",
+          "html": "The ledger reports modelled change in the persistence of species, not the condition of the sites. Surveys before and after an action, against reference sites, would replace the class values with measured gains. Until then every gain here is a modelled value."
+        },
+        {
+          "type": "fw-part",
+          "label": "Reporting uses",
+          "html": "A company can use the ledger to see where its conservation actions sit against its sourcing footprint, which losses have no eligible gain in the same ecosystem type and ecoregion, and which actions would need evidence or a longer commitment before they count. It is not a credit calculation, an offset certification or a claim of net gain."
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_loss",
+          "label": "Plot losses in µPDF·yr",
+          "format": "num"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_gain",
+          "label": "Admitted gains in µPDF·yr",
+          "format": "num"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_shortfall",
+          "label": "Shortfall in µPDF·yr",
+          "format": "num"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_stewardship",
+          "label": "Stewardship beside the ledger in µPDF·yr",
+          "format": "num"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_loss_glo",
+          "label": "Global losses in nPDF·yr",
+          "format": "num"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_gain_glo",
+          "label": "Global admitted gains in nPDF·yr",
+          "format": "num"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "total_community_unconsented",
+          "label": "Plots and actions on community lands without documented consent",
+          "format": "num0"
+        },
+        {
+          "type": "plot-colour",
+          "query": "plots",
+          "title": "Plots and actions on the map",
+          "mode": "classes",
+          "field": "status_code",
+          "label": "Status in the ledger",
+          "classes": [
+            {
+              "min": 1,
+              "max": 1,
+              "label": "Plot loss",
+              "color": "#b2182b"
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "label": "Admitted gain",
+              "color": "#1a9850"
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "label": "Stewardship beside the ledger",
+              "color": "#74add1"
+            },
+            {
+              "min": 4,
+              "max": 4,
+              "label": "Gain not admitted",
+              "color": "#9e9e9e"
+            }
+          ],
+          "popup": [
+            {
+              "field": "kind",
+              "label": "Kind"
+            },
+            {
+              "field": "status",
+              "label": "Status"
+            },
+            {
+              "field": "reason",
+              "label": "Reason"
+            },
+            {
+              "field": "class_a",
+              "label": "Class"
+            },
+            {
+              "field": "class_b",
+              "label": "Class after"
+            },
+            {
+              "field": "ha",
+              "label": "Area in ha"
+            },
+            {
+              "field": "value_reg",
+              "label": "Value in µPDF·yr"
+            },
+            {
+              "field": "p",
+              "label": "Probability of conversion"
+            },
+            {
+              "field": "net_groups",
+              "label": "Netting group"
+            },
+            {
+              "field": "community_land",
+              "label": "Community land"
+            },
+            {
+              "field": "consent",
+              "label": "Consent"
+            }
+          ],
+          "section": "ledger"
+        },
+        {
+          "type": "table",
+          "query": "groups",
+          "title": "Ledger by netting group",
+          "columns": [
+            {
+              "field": "grp",
+              "label": "Netting group"
+            },
+            {
+              "field": "loss",
+              "label": "Losses in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "gain",
+              "label": "Admitted gains in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "net",
+              "label": "Net in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "shortfall",
+              "label": "Shortfall in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "not_admitted",
+              "label": "Gains not admitted in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "stewardship",
+              "label": "Stewardship in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "loss_glo",
+              "label": "Global losses in nPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "gain_glo",
+              "label": "Global admitted gains in nPDF·yr",
+              "format": "num"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "plots",
+          "title": "Plots and actions",
+          "columns": [
+            {
+              "field": "plot",
+              "label": "Plot or action"
+            },
+            {
+              "field": "kind",
+              "label": "Kind"
+            },
+            {
+              "field": "status",
+              "label": "Status"
+            },
+            {
+              "field": "reason",
+              "label": "Reason"
+            },
+            {
+              "field": "class_a",
+              "label": "Class"
+            },
+            {
+              "field": "class_b",
+              "label": "Class after"
+            },
+            {
+              "field": "net_groups",
+              "label": "Netting group"
+            },
+            {
+              "field": "ha",
+              "label": "Area in ha",
+              "format": "num"
+            },
+            {
+              "field": "value_reg",
+              "label": "Value in µPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "value_glo",
+              "label": "Value in nPDF·yr",
+              "format": "num"
+            },
+            {
+              "field": "p",
+              "label": "Probability of conversion",
+              "format": "num2"
+            },
+            {
+              "field": "community_land",
+              "label": "Community land"
+            },
+            {
+              "field": "consent",
+              "label": "Consent"
+            }
+          ]
+        },
+        {
+          "type": "fw-ask",
+          "questions": [
+            "What makes a biodiversity gain count as a credit under the Biodiversity Credit Alliance’s definition?",
+            "Why should losses and gains be netted only within one ecosystem type in one ecoregion?"
+          ]
+        },
+        {
+          "type": "table",
+          "query": "assumptions",
+          "title": "Assumptions",
+          "columns": [
+            {
+              "field": "assumption",
+              "label": "Assumption"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            },
+            {
+              "field": "basis",
+              "label": "Basis"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ghg",

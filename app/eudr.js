@@ -46,6 +46,8 @@ const EXAMPLES = [
       note: 'Thirteen invented plots in Côte d’Ivoire, Indonesia and Peru, chosen so that each outcome of the deforestation check appears at least once. Each has an invented supplier and annual volume.' },
     { id: 'ucayali', file: 'data/ucayali-cocoa-fields.geojson', name: 'Cocoa fields in Ucayali',
       note: 'Twenty real cocoa fields in Ucayali, Peru, traced from satellite imagery by SERVIR-Amazonia, ACCA and CIAT (CC BY 4.0). They have no supplier or volume, so per-tonne results are empty. The full set of 462 is the layer Cacao reference plots in Ucayali and Huánuco.' },
+    { id: 'ledger', file: 'data/ucayali-ledger-example.geojson', name: 'Cocoa fields and conservation actions in Ucayali',
+      note: 'The twenty real cocoa fields in Ucayali with six invented conservation actions near them, one for each rule of the Gains ledger tab. The actions are left out of the other tabs.' },
 ];
 const FIRST_PLOTS = ARRIVAL.get('plots') || 'example';
 
@@ -85,6 +87,25 @@ const sqlNumber = (v) => {
 // volumes) is text or a number as the queries expect, and never an integer.
 const typedAttrs = (sql) => `SELECT CAST(plot AS VARCHAR) AS plot, CAST(supplier AS VARCHAR) AS supplier, CAST(commodity AS VARCHAR) AS commodity, CAST(polygon_ha AS DOUBLE) AS polygon_ha, CAST(tonnes AS DOUBLE) AS tonnes FROM (${sql})`;
 const sqlText = s => `'${String(s ?? '').replace(/'/g, "''")}'`;
+// The gains ledger's columns. A feature with an action property is a
+// conservation action, not a plot: the other tabs leave it out, and the ledger
+// reads it from {{ACTIONS}} and {{LEDGER_ATTRS}}. Values are checked in the
+// ledger's SQL, which reports any it cannot use.
+const isAction = (f) => String(f?.properties?.action ?? '').trim() !== '';
+const sqlBool = (v) => (v === true || /^(true|yes|1)$/i.test(String(v ?? '').trim()) ? 'TRUE' : 'FALSE');
+const sqlNum = (v) => {
+    const n = Number(String(v ?? '').trim());
+    return v != null && String(v).trim() !== '' && Number.isFinite(n) ? String(n) : 'NULL';
+};
+const ledgerAttrs = (sql) => `SELECT CAST(item AS VARCHAR) AS item, CAST(kind AS VARCHAR) AS kind, CAST(class_before AS VARCHAR) AS class_before, CAST(class_after AS VARCHAR) AS class_after, CAST(converted_to AS VARCHAR) AS converted_to, CAST(evidence AS BOOLEAN) AS evidence, CAST(commitment_years AS DOUBLE) AS commitment_years, CAST(conversion_probability AS DOUBLE) AS conversion_probability, CAST(consent AS BOOLEAN) AS consent, CAST(ha AS DOUBLE) AS ha FROM (${sql})`;
+const NO_ACTIONS = 'SELECT NULL::UBIGINT AS h0, NULL::UBIGINT AS h8, NULL::UBIGINT AS h10, NULL::VARCHAR AS grp WHERE FALSE';
+const ledgerRow = (f, ha) => {
+    const p = f.properties;
+    const t = (k) => (String(p[k] ?? '').trim() ? sqlText(String(p[k]).trim()) : 'NULL');
+    return isAction(f)
+        ? `(${sqlText(p.__plot)}, ${sqlText(String(p.action).trim().toLowerCase())}, ${t('class_before')}, ${t('class_after')}, ${t('converted_to')}, ${sqlBool(p.evidence)}, ${sqlNum(p.commitment_years)}, ${sqlNum(p.conversion_probability)}, ${sqlBool(p.consent)}, ${ha.toFixed(4)})`
+        : `(${sqlText(p.__plot)}, 'farm', NULL, NULL, NULL, FALSE, NULL, NULL, ${sqlBool(p.consent)}, ${ha.toFixed(4)})`;
+};
 const pick = (props, names) => {
     const keys = Object.keys(props || {});
     for (const n of names) {
@@ -622,6 +643,7 @@ export default {
             { id: 'seea', label: 'UN SEEA', cat: 'accounting', sections: ['seea'], paint: 'msa' },
             { id: 'ghg', label: 'GHG Protocol', cat: 'accounting', sections: ['ghg', 'carbon', 'landscape'], paint: 'carbon' },
             { id: 'wallacea', label: 'Wallacea Trust', cat: 'credit', sections: ['wallacea'], paint: 'wallacea' },
+            { id: 'ledger', label: 'Gains ledger', cat: 'credit', sections: ['ledger'], paint: 'ledger' },
         ];
         const VIEW_SECTIONS = [...new Set(VIEWS.flatMap(v => v.sections))];
         const MENU_SECTIONS = VIEW_SECTIONS.filter(id => id !== 'compare');
@@ -729,9 +751,9 @@ export default {
             const scheme = colourScheme(card, rows);
             const painting = card.section === painter();
             renderColourCard(body, card, scheme, painting, (key) => {
-                if (plots) plotMap.zoomTo(plots.features, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
+                if (plots) plotMap.zoomTo(plots.shown, rows.filter(r => scheme.key(r) === key).map(r => r.plot));
             }, () => setView(card.section));
-            if (painting && plots) plotMap.show(plots.features, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
+            if (painting && plots) plotMap.show(plots.shown, { rows, colour: scheme.colour, text: scheme.text, fields: card.popup || [] });
             drawCompare();
         };
         let compareBody = null;
@@ -750,7 +772,7 @@ export default {
         });
         const redraw = () => {
             const p = painter();
-            if (plots && !drawn.has(p)) plotMap.show(plots.features, null);
+            if (plots && !drawn.has(p)) plotMap.show(plots.shown, null);
             for (const st of drawn.values()) drawCard(st);
             drawCompare();
         };
@@ -794,7 +816,7 @@ export default {
             walk.body.querySelector('select').addEventListener('change', (e) => {
                 walk.plot = e.target.value;
                 drawWalk();
-                if (plots) plotMap.zoomTo(plots.features, [walk.plot]);
+                if (plots) plotMap.zoomTo(plots.shown, [walk.plot]);
             });
         };
         ctx.cardType('eudr-walk', {
@@ -815,7 +837,7 @@ export default {
         }));
         // A new setting: the plots go neutral until the colouring card draws
         // them with the new results.
-        ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.features, null); drawCompare(); });
+        ctx.params?.subscribe?.(() => { drawn.clear(); if (plots) plotMap.show(plots.shown, null); drawCompare(); });
         // Metrics turned on or off: another card may colour the map now.
         ctx.onReady?.(() => ctx.report?.onSections?.(() => { applyView(); redraw(); }));
 
@@ -825,30 +847,39 @@ export default {
             const seen = new Map();
             // __feature is the feature's place in the file, counted from 1, as
             // geo-query numbers the features of a file stored on the query server.
-            const feats = features
+            const all = features
                 .map((f, i) => (f ? { ...f, properties: { ...f.properties, __feature: i + 1 } } : f))
                 .filter(f => f?.geometry && (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon'))
                 .map((f, i) => {
-                    let id = pick(f.properties, ID_COLUMNS) || `Plot ${i + 1}`;
+                    let id = pick(f.properties, ID_COLUMNS) || (isAction(f) ? `Action ${i + 1}` : `Plot ${i + 1}`);
                     const n = (seen.get(id) || 0) + 1;
                     seen.set(id, n);
                     if (n > 1) id = `${id} (${n})`;
                     return { ...f, properties: { ...f.properties, __plot: id } };
                 });
+            const feats = all.filter(f => !isAction(f));
+            const actions = all.filter(isAction);
             if (!feats.length) { plots = null; plotMap.clear(); return null; }
             const grouped = groupedAoi(feats, '__plot');
             const rows = feats.map(f => `(${sqlText(f.properties.__plot)}, ${sqlText(pick(f.properties, SUPPLIER_COLUMNS))}, ${sqlText(pick(f.properties, COMMODITY_COLUMNS))}, ${areaHa(f.geometry).toFixed(4)}, ${sqlNumber(pick(f.properties, VOLUME_COLUMNS))})`);
+            const mapOf = (fs) => `SELECT * FROM (VALUES ${fs.map(f => `(${f.properties.__feature}, ${sqlText(f.properties.__plot)})`).join(', ')}) t(feature, grp)`;
             plots = {
                 features: feats,
+                // Plots and actions, as the map draws them.
+                shown: [...feats, ...actions],
                 name,
                 sql: grouped.sql,
                 // Each plot's features in the stored file, for {{PLOTS}} read by path.
-                featureMap: `SELECT * FROM (VALUES ${feats.map(f => `(${f.properties.__feature}, ${sqlText(f.properties.__plot)})`).join(', ')}) t(feature, grp)`,
-                h0: h0Filter(feats),
+                featureMap: mapOf(feats),
+                actionSql: actions.length ? groupedAoi(actions, '__plot').sql : NO_ACTIONS,
+                actionMap: actions.length ? mapOf(actions) : null,
+                // The partitions of plots and actions, so the ledger can read both.
+                h0: h0Filter(all),
                 h0_50km: h0Filter50km(feats),
                 attrs: typedAttrs(`SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`),
+                ledger: ledgerAttrs(`SELECT * FROM (VALUES ${all.map(f => ledgerRow(f, areaHa(f.geometry))).join(', ')}) t(item, kind, class_before, class_after, converted_to, evidence, commitment_years, conversion_probability, consent, ha)`),
             };
-            plotMap.show(feats, null);
+            plotMap.show(plots.shown, null);
             drawCompare();
             return feats;
         };
@@ -907,7 +938,7 @@ export default {
                 const file = new File([text], `${ex.name}.geojson`, { type: 'application/geo+json' });
                 if (ctx.uploads?.handleFile) await ctx.uploads.handleFile(file);
                 else window.dispatchEvent(new CustomEvent('geojson-read', { detail: { kind: 'polygon', geojson: JSON.parse(text), text, displayName: ex.name } }));
-                if (plots) plotMap.zoomTo(plots.features, plots.features.map(f => f.properties.__plot));
+                if (plots) plotMap.zoomTo(plots.shown, plots.shown.map(f => f.properties.__plot));
             } catch (err) {
                 console.warn('Example plots did not load', err);
                 drawPlotPicker('The example did not load. Reload the page to try again.');
@@ -993,14 +1024,21 @@ export default {
             const m = /read_parquet\('(s3:\/\/[^'\s]+\.parquet)'\)/.exec(String(subject?.shape || ''));
             return m ? m[1] : null;
         };
-        const plotsSql = (subject) => {
+        const cellsSql = (subject, browserSql, featureMap) => {
             const path = storedPath(subject);
-            if (!path) return plots.sql;
-            return `SELECT DISTINCT s.h0::UBIGINT AS h0, s.h8::UBIGINT AS h8, s.h10::UBIGINT AS h10, m.grp FROM read_parquet(${sqlText(path)}) s JOIN (${plots.featureMap}) m USING (feature) WHERE s.h10 IS NOT NULL`;
+            if (!path || !featureMap) return browserSql;
+            return `SELECT DISTINCT s.h0::UBIGINT AS h0, s.h8::UBIGINT AS h8, s.h10::UBIGINT AS h10, m.grp FROM read_parquet(${sqlText(path)}) s JOIN (${featureMap}) m USING (feature) WHERE s.h10 IS NOT NULL`;
         };
+        const plotsSql = (subject) => cellsSql(subject, plots.sql, plots.featureMap);
         ctx.reportToken('PLOTS', ({ subject }) => (isUpload(subject)
             ? plotsSql(subject)
             : "SELECT h0, h8, h10, 'Drawn area' AS grp FROM ({{SHAPE}})"));
+        ctx.reportToken('ACTIONS', ({ subject }) => (isUpload(subject)
+            ? cellsSql(subject, plots.actionSql, plots.actionMap)
+            : NO_ACTIONS));
+        ctx.reportToken('LEDGER_ATTRS', ({ subject }) => (isUpload(subject)
+            ? plots.ledger
+            : ledgerAttrs("SELECT 'Drawn area' AS item, 'farm' AS kind, NULL AS class_before, NULL AS class_after, NULL AS converted_to, FALSE AS evidence, NULL AS commitment_years, NULL AS conversion_probability, FALSE AS consent, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS ha")));
         ctx.reportToken('H0', ({ subject }) => (isUpload(subject) ? plots.h0 : 'TRUE'));
         ctx.reportToken('H0_50KM', ({ subject }) => (isUpload(subject) ? plots.h0_50km : 'TRUE'));
         ctx.reportToken('PLOT_ATTRS', ({ subject }) => (isUpload(subject)

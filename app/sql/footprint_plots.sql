@@ -12,22 +12,7 @@
 WITH p AS MATERIALIZED ({{PLOTS}}),
 w AS (SELECT grp AS plot, h0, h8, count(*) AS n FROM p GROUP BY ALL),
 wt AS (SELECT *, n / sum(n) OVER (PARTITION BY plot) AS wt FROM w),
-a AS ({{PLOT_ATTRS}}),
-cls AS (
-  SELECT plot, commodity, polygon_ha, tonnes,
-         CASE WHEN '{{CLASS}}' <> 'auto' THEN '{{CLASS}}'
-              ELSE CASE lower(coalesce(commodity, ''))
-                     WHEN 'oil palm' THEN 'Plantation_Intense'
-                     WHEN 'rubber' THEN 'Plantation_Intense'
-                     WHEN 'cocoa' THEN 'Plantation_Light'
-                     WHEN 'coffee' THEN 'Plantation_Light'
-                     WHEN 'soy' THEN 'Cropland_Intense'
-                     WHEN 'cattle' THEN 'Pasture_Intense'
-                     WHEN 'wood' THEN 'Managed_forest_Light'
-                     ELSE 'Cropland_Light' END
-         END AS class
-  FROM a
-),
+cls AS ({{GLAM_CLASS}}),
 msa AS (
   SELECT m.h0, m.h8, m.msa
   FROM read_parquet('s3://public-globio/globio-msa-2015-{{MSA_GROUP}}/hex/h0=*/data_0.parquet', hive_partitioning = true) m
