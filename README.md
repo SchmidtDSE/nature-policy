@@ -51,4 +51,4 @@ kubectl rollout restart deployment/nature-policy -n schmidtdse
 
 ### Partner flavour
 
-`k8s/wallacea/` holds the manifests of a second deployment behind a shared password, for partner farms that must not reach the public app. It is not deployed yet. See `k8s/wallacea/README.md`.
+`k8s/wallacea/` holds the manifests of a second deployment behind a shared password, for partner farms that must not reach the public app. It is served at https://nature-policy-wallacea.nrp-nautilus.io and holds no partner data yet. See `k8s/wallacea/README.md`.
