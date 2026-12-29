@@ -172,10 +172,12 @@
 
 **Partner farms must never reach the public app, so a second deployment of the same repository serves them behind a sign-in.** It would let wallacea-internal's `/explorer/` and `/glam/` retire and forward to it (glen-ops#382).
 
-- **Deployment.** A second Deployment, for example `nature-policy-wallacea`, clones this repository like the public one and adds a small overlay to `layers-input.json`: partner farm sets as presets beside the example plots, and the species habitat metrics that read `private-wallacea`. The overlay lives in the private wallacea repository, cloned with its read-only deploy key, so nothing partner-specific is in this public repository.
-- **Sign-in.** Google sign-in through oauth2-proxy with an email allowlist, as wallacea-internal uses now, and the private-tier LLM key.
-- **Queries.** `/api/mcp` goes to the existing `wallacea-mcp` replica, which reads `private-wallacea` with a read-only key and admits only the app's pods. Uploads would go to a private bucket rather than geo-query's shared one.
-- **Chat.** Chat requests and their tool results are logged by the LLM proxy, so whether partner data may go through the chat is Carl's decision with the partner.
+- **Deployment.** A second Deployment, `nature-policy-wallacea`, clones this repository like the public one. Its manifests are in `k8s/wallacea/`, and the first version holds only the public example plots. A small overlay to `layers-input.json` then adds partner farm sets as presets beside the example plots, and the species habitat metrics that read `private-wallacea`. The overlay is proposed for the private wallacea repository, cloned with a read-only deploy key, so no partner data is in this public repository.
+- **Sign-in.** Google sign-in through oauth2-proxy with an email allowlist, as coasts uses now. The allowlist is kept in a Secret, because this repository is public. wallacea-internal has one shared username and password instead, so its readers need a Google account on the allowlist before its pages forward here.
+- **Queries.** `/api/mcp` goes to the shared `schmidtdse/duckdb-mcp`, since wallacea-internal's own server, `wallacea-mcp`, was retired on 2026-12-28 (glen-ops#376). On the shared server only wallacea-internal's token may read `private-wallacea`. The first version uses the public token, which cannot. Partner data needs a token of this app's own with the same grant, after the sign-in is checked.
+- **Query logs.** The shared server writes the full SQL of each query to its pod log, and that SQL contains the plots' outlines when a file is not stored. The log is lost when the pod restarts. Whether that is acceptable for partner farms is to be settled before they are loaded.
+- **Uploads.** The upload route is closed, so an uploaded file stays in the page. Storing files would need a private bucket or a token of this app's own.
+- **Chat.** The chat is off. The LLM proxy logs chat requests and their tool results, so whether partner data may go through the chat is Carl's decision with the partner.
 - **Open questions.** Whether partner farms are presets loaded from the bucket or uploaded each time; and whether the overlay belongs in glen as a supported way for one app to serve a public and a private flavour, which would be a SchmidtDSE/glen issue.
 
 ### Gains and offsets
@@ -227,7 +229,7 @@
 **Supplier plot locations are commercially sensitive, so the default should keep them out of our server logs.**
 
 - geo-query-wasm runs the same SQL in the browser, so uploaded plots need never leave it. The v5.1 release notes say drawn and uploaded areas work there. Heavy statewide reports run out of browser memory, but a few thousand plots should not [verify with a test].
-- When the query server is used, an app-specific server (as `wallacea-mcp` and `cacao-mcp`) with logging limited to timing would serve users who cannot run in the browser.
+- When the query server is used, an app-specific server with logging limited to timing would serve users who cannot run in the browser.
 - The model sees summaries and plot ids, not coordinates, unless the user allows it. Open-weight models on NRP avoid sending data to a commercial provider.
 
 ### Disclaimers

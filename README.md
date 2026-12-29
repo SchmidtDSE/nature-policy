@@ -48,3 +48,7 @@ The landing page is served at https://nature-policy.nrp-nautilus.io and the app 
 ```sh
 kubectl rollout restart deployment/nature-policy -n schmidtdse
 ```
+
+### Partner flavour
+
+`k8s/wallacea/` holds the manifests of a second deployment behind Google sign-in, for partner farms that must not reach the public app. It is not deployed yet. See `k8s/wallacea/README.md`.

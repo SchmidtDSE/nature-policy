@@ -1,0 +1,218 @@
+# The partner flavour of the site: the same landing page and app as
+# ../deployment.yaml, behind the sign-in in auth.yaml. It has no Ingress of its
+# own, and the NetworkPolicy below admits only the sign-in proxy, since other pods
+# in this namespace could otherwise reach it without signing in.
+#
+# This first version holds no partner data. It uses the "public" query token, which
+# cannot read s3://private-wallacea, so the sign-in can be checked before any
+# partner farm is reachable. README.md lists what differs from the public site.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nature-policy-wallacea-config
+  namespace: schmidtdse
+data:
+  # Client config. It names no model service, so the chat has no model. render.sh
+  # writes it to config.json at the root and, through CONFIG_JSON_COPIES, beside
+  # the app at /screen/.
+  config.template.json: |
+    {
+        "mcp_server_url": "${MCP_SERVER_URL}"
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nature-policy-wallacea-nginx
+  namespace: schmidtdse
+data:
+  nginx.conf.template: |
+    include /etc/nginx/glen/limits.conf;
+
+    server {
+        listen 80;
+        server_name _;
+
+        # TLS ends at the ingress, so redirects such as /screen to /screen/
+        # keep the visitor's scheme and host.
+        absolute_redirect off;
+
+        include /etc/nginx/glen/base.conf;
+        include /etc/nginx/glen/mcp.conf;
+        include /etc/nginx/glen/spa.conf;
+
+        # Uploads are not stored: the query server would keep them under a token
+        # that the public apps share. glen keeps the file in the page after a 404.
+        # mcp.conf defines this location, so the route is closed here instead.
+        if ($uri = /api/uploads) {
+            return 404;
+        }
+
+        # The chat is off, because the model proxy logs requests and results.
+        location /api/ {
+            return 404;
+        }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nature-policy-wallacea
+  namespace: schmidtdse
+  labels:
+    app: nature-policy-wallacea
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: nature-policy-wallacea
+  template:
+    metadata:
+      labels:
+        app: nature-policy-wallacea
+    spec:
+      initContainers:
+      - name: git-clone
+        image: alpine/git:2.52.0
+        command:
+        - sh
+        - -ceu
+        - |
+          # Only landing/ and app/ are fetched: sources/ holds large PDFs the site does not serve.
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/SchmidtDSE/nature-policy.git /tmp/repo
+          git -C /tmp/repo sparse-checkout set landing app
+          git -C /tmp/repo checkout -q
+          rm -rf /tmp/repo/landing/render
+          cp -r /tmp/repo/landing/. /html/
+          mkdir -p /html/screen
+          cp -r /tmp/repo/app/. /html/screen/
+          # The app names the public site's query route, which config.json overrides.
+          # Replace it here too, and stop if any remains, so that this site's plots
+          # can never be sent through the public one.
+          sed -i 's#https://nature-policy\.nrp-nautilus\.io#https://nature-policy-wallacea.nrp-nautilus.io#g' /html/screen/layers-input.json
+          if grep -rn 'nature-policy\.nrp-nautilus\.io/api' /html; then
+            echo "a page still names the public site's API" >&2
+            exit 1
+          fi
+          git init -q /tmp/glen
+          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git c88b64885cd6175257ae08e48f2072b7cba6c6fd  # nginx-v6
+          git -C /tmp/glen checkout -q FETCH_HEAD
+          cp /tmp/glen/nginx/* /glen-nginx/
+        resources:
+          requests: {cpu: "100m", memory: "128Mi"}
+          limits: {cpu: "200m", memory: "256Mi"}
+        volumeMounts:
+        - name: html
+          mountPath: /html
+        - name: glen-nginx
+          mountPath: /glen-nginx
+      containers:
+      - name: nginx
+        image: nginx:1.31.9-alpine
+        ports:
+        - containerPort: 80
+        env:
+        - name: TMPDIR
+          value: "/tmp"
+        - name: GLEN_APP
+          value: "nature-policy-wallacea"
+        - name: CORS_ORIGIN
+          value: "https://nature-policy-wallacea.nrp-nautilus.io"
+        - name: CONFIG_JSON_COPIES
+          value: "/usr/share/nginx/html/screen/config.json"
+        - name: MCP_UPSTREAM
+          value: "http://duckdb-mcp.schmidtdse.svc.cluster.local:8000"
+        - name: MCP_HOST
+          value: "duckdb-mcp.schmidtdse.svc.cluster.local"
+        - name: MCP_SERVER_URL
+          value: "https://nature-policy-wallacea.nrp-nautilus.io/api/mcp"
+        - name: MCP_TILES_SOURCE
+          value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
+        - name: MCP_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: duckdb-mcp-tokens
+              key: public
+        command: ["sh", "/glen-nginx/render.sh"]
+        resources:
+          requests: {cpu: "100m", memory: "128Mi"}
+          limits: {cpu: "500m", memory: "256Mi"}
+        volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+        - name: nginx-template
+          mountPath: /nginx-template
+          readOnly: true
+        - name: nginx-conf-d
+          mountPath: /etc/nginx/conf.d
+        - name: glen-nginx
+          mountPath: /glen-nginx
+          readOnly: true
+        - name: config-template
+          mountPath: /config
+          readOnly: true
+        livenessProbe:
+          httpGet: {path: /health, port: 80}
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet: {path: /health, port: 80}
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      volumes:
+      - name: html
+        emptyDir: {}
+      - name: config-template
+        configMap:
+          name: nature-policy-wallacea-config
+      - name: nginx-template
+        configMap:
+          name: nature-policy-wallacea-nginx
+      - name: nginx-conf-d
+        emptyDir: {}
+      - name: glen-nginx
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nature-policy-wallacea
+  namespace: schmidtdse
+  labels:
+    app: nature-policy-wallacea
+spec:
+  type: ClusterIP
+  selector:
+    app: nature-policy-wallacea
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+    name: http
+---
+# Only the sign-in proxy may reach the site. Kubelet probes come from the node and
+# are admitted by the cluster network.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nature-policy-wallacea-containment
+  namespace: schmidtdse
+spec:
+  podSelector:
+    matchLabels:
+      app: nature-policy-wallacea
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: nature-policy-wallacea-auth
+    ports:
+    - protocol: TCP
+      port: 80
