@@ -1,0 +1,44 @@
+## Ucayali moist forests: units lumb40 1343, cocoa 8068, wdpa 29
+  variable            lumb40     cocoa      wdpa
+  msa                  0.395     0.588     0.630
+  msa_plants           0.456     0.779     0.777
+  msa_wbvert           0.357     0.442     0.486
+  ghm                  0.542     0.129     0.111
+  forest_share         0.088     1.000     0.999
+  canopy_height        5.757    18.698    30.278
+  aoh_amphibia         0.714     0.980     0.994
+  aoh_mammalia         0.442     0.952     0.941
+  aoh_reptilia         0.455     0.984     0.990
+## Iquitos várzea: units lumb40 213, cocoa 1150, wdpa 38
+  variable            lumb40     cocoa      wdpa
+  msa                  0.398     0.593     0.631
+  msa_plants           0.525     0.781     0.781
+  msa_wbvert           0.385     0.447     0.493
+  ghm                  0.520     0.139     0.107
+  forest_share         0.021     1.000     0.999
+  canopy_height        8.439    19.258    28.271
+  aoh_amphibia         0.553     0.975     0.980
+  aoh_mammalia         0.346     0.959     0.940
+  aoh_reptilia         0.339     0.986     0.990
+## Southwest Amazon moist forests: units lumb40 258, cocoa 420, wdpa 45
+  variable            lumb40     cocoa      wdpa
+  msa                  0.543     0.614     0.629
+  msa_plants           0.707     0.783     0.773
+  msa_wbvert           0.469     0.477     0.497
+  ghm                  0.209     0.175     0.078
+  forest_share         0.120     1.000     0.999
+  canopy_height        5.009    18.264    29.061
+  aoh_amphibia         0.748     0.979     0.990
+  aoh_mammalia         0.508     0.944     0.958
+  aoh_reptilia         0.556     0.962     0.972
+## Peruvian Yungas: units lumb40 14763, cocoa 105, wdpa 93
+  variable            lumb40     cocoa      wdpa
+  msa                  0.263     0.581     0.575
+  msa_plants           0.199     0.780     0.732
+  msa_wbvert           0.302     0.431     0.423
+  ghm                  0.466     0.180     0.180
+  forest_share         0.000     1.000     0.899
+  canopy_height        5.159    19.420    24.712
+  aoh_amphibia         0.957     0.983     0.954
+  aoh_mammalia         0.520     0.938     0.839
+  aoh_reptilia         0.253     0.977     0.914
