@@ -1,15 +1,8 @@
 # Partner flavour
 
-These manifests serve the landing page and the app behind Google sign-in at https://nature-policy-wallacea.nrp-nautilus.io, in the `schmidtdse` namespace. The site is not deployed yet. The first version holds no partner data, so that the sign-in can be checked first. The design is under "Partner flavour" in `plan.md`.
+`site.yaml` serves the landing page and the app behind a shared username and password at https://nature-policy-wallacea.nrp-nautilus.io, in the `schmidtdse` namespace. The site is not deployed yet. The first version holds no partner data, so that the password can be checked first. The design is under "Partner flavour" in `plan.md`.
 
-```
-ingress  ->  nature-policy-wallacea-auth (oauth2-proxy)  ->  nature-policy-wallacea (nginx)
-```
-
-| File | Contents |
-|---|---|
-| `auth.yaml` | The sign-in proxy, its Service and the Ingress |
-| `site.yaml` | The site, its Service, its nginx configuration and the NetworkPolicy that admits only the sign-in proxy |
+nginx checks the password itself, with GLEN's shared `auth-basic.conf`, so there is no separate sign-in service.
 
 ## Differences from the public site
 
@@ -21,15 +14,14 @@ ingress  ->  nature-policy-wallacea-auth (oauth2-proxy)  ->  nature-policy-walla
 ## Prerequisites
 
 1. **Query server access.** The query server and its proxy admit named apps only. `nature-policy-wallacea` has to be added in SchmidtDSE/geo-query to `duckdb-mcp-containment` in `k8s/schmidtdse-networkpolicy.yaml` and `duckdb-mcp-proxy-containment` in `k8s/schmidtdse-proxy.yaml` (SchmidtDSE/geo-query#656). Until then every query times out.
-2. **Google OAuth client.** Create a client of type Web application at https://console.cloud.google.com/apis/credentials, with the redirect URI `https://nature-policy-wallacea.nrp-nautilus.io/oauth2/callback`.
-3. **Secret.** Put the allowed addresses in a file outside this repository, one per line and with no comments, and create the Secret:
+2. **Password.** Create the Secret with a generated password. The command prints the password once, and only its hash is stored.
 
    ```sh
-   kubectl create secret generic nature-policy-wallacea-auth -n schmidtdse \
-     --from-literal=client-id='<client id>' \
-     --from-literal=client-secret='<client secret>' \
-     --from-literal=cookie-secret="$(python3 -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())')" \
-     --from-file=emails.txt=<path to the address file>
+   PP=$(python3 -c "import secrets; print(secrets.token_urlsafe(12))")
+   kubectl create secret generic nature-policy-wallacea-htpasswd -n schmidtdse \
+     --from-literal=htpasswd="wallacea:$(openssl passwd -apr1 "$PP")" \
+     --dry-run=client -o yaml | kubectl apply -f -
+   echo "$PP"
    ```
 
 ## Deployment
@@ -39,15 +31,13 @@ The pod clones `main`, so merge first.
 ```sh
 kubectl apply -f k8s/wallacea/
 kubectl rollout status deployment/nature-policy-wallacea -n schmidtdse
-kubectl rollout status deployment/nature-policy-wallacea-auth -n schmidtdse
 ```
 
-After a change to `app/` or `landing/` is merged, restart `deployment/nature-policy-wallacea`. After a change to the allowed addresses, restart `deployment/nature-policy-wallacea-auth`. Removing an address ends that person's access when the proxy restarts. A new cookie secret signs everyone out.
+After a change to `app/` or `landing/` is merged, restart `deployment/nature-policy-wallacea`. To change the password, run the command above again and restart. Everyone shares the password, so removing one person means changing it for all.
 
 ## Checks before partner data
 
-- Signed out, `/` and `/screen/layers-input.json` return the sign-in page, and `/api/mcp`, `/api/uploads` and `/tiles/` return 401.
-- An address that is not on the list is refused after Google sign-in.
-- From another pod in the namespace, `http://nature-policy-wallacea/` times out.
-- Signed in, the example plots fill every tab, and the browser sends no request to the public site.
+- Without the password, `/`, `/screen/layers-input.json`, `/api/mcp` and `/tiles/` return 401. `/health` returns 200. `/api/uploads` and `/api/llm/` return 404 with or without it.
+- A wrong password returns 401.
+- With the password, the example plots fill every tab, and the browser sends no request to the public site.
 - A query on `s3://private-wallacea` is refused, here and on the public site.

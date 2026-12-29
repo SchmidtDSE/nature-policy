@@ -1,10 +1,9 @@
 # The partner flavour of the site: the same landing page and app as
-# ../deployment.yaml, behind the sign-in in auth.yaml. It has no Ingress of its
-# own, and the NetworkPolicy below admits only the sign-in proxy, since other pods
-# in this namespace could otherwise reach it without signing in.
+# ../deployment.yaml, behind a shared password that nginx checks on every page
+# and data request (auth-basic.conf). Only /health is open, for the probes.
 #
 # This first version holds no partner data. It uses the "public" query token, which
-# cannot read s3://private-wallacea, so the sign-in can be checked before any
+# cannot read s3://private-wallacea, so the password can be checked before any
 # partner farm is reachable. README.md lists what differs from the public site.
 apiVersion: v1
 kind: ConfigMap
@@ -37,6 +36,7 @@ data:
         # keep the visitor's scheme and host.
         absolute_redirect off;
 
+        include /etc/nginx/glen/auth-basic.conf;
         include /etc/nginx/glen/base.conf;
         include /etc/nginx/glen/mcp.conf;
         include /etc/nginx/glen/spa.conf;
@@ -129,6 +129,8 @@ spec:
           value: "/tmp"
         - name: GLEN_APP
           value: "nature-policy-wallacea"
+        - name: AUTH_REALM
+          value: "Nature policy for partners"
         - name: CORS_ORIGIN
           value: "https://nature-policy-wallacea.nrp-nautilus.io"
         - name: CONFIG_JSON_COPIES
@@ -164,6 +166,9 @@ spec:
         - name: config-template
           mountPath: /config
           readOnly: true
+        - name: htpasswd
+          mountPath: /etc/nginx/auth
+          readOnly: true
         livenessProbe:
           httpGet: {path: /health, port: 80}
           initialDelaySeconds: 10
@@ -181,6 +186,9 @@ spec:
       - name: nginx-template
         configMap:
           name: nature-policy-wallacea-nginx
+      - name: htpasswd
+        secret:
+          secretName: nature-policy-wallacea-htpasswd
       - name: nginx-conf-d
         emptyDir: {}
       - name: glen-nginx
@@ -203,24 +211,28 @@ spec:
     targetPort: 80
     name: http
 ---
-# Only the sign-in proxy may reach the site. Kubelet probes come from the node and
-# are admitted by the cluster network.
 apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
+kind: Ingress
 metadata:
-  name: nature-policy-wallacea-containment
+  name: nature-policy-wallacea-ingress
   namespace: schmidtdse
+  annotations:
+    # No CORS here, unlike the public app: only this site's own pages may read it.
+    haproxy-ingress.github.io/timeout-server: "600s"
+    haproxy-ingress.github.io/timeout-tunnel: "3600s"
 spec:
-  podSelector:
-    matchLabels:
-      app: nature-policy-wallacea
-  policyTypes:
-  - Ingress
-  ingress:
-  - from:
-    - podSelector:
-        matchLabels:
-          app: nature-policy-wallacea-auth
-    ports:
-    - protocol: TCP
-      port: 80
+  ingressClassName: haproxy
+  tls:
+  - hosts:
+    - nature-policy-wallacea.nrp-nautilus.io
+  rules:
+  - host: nature-policy-wallacea.nrp-nautilus.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: nature-policy-wallacea
+            port:
+              number: 80
