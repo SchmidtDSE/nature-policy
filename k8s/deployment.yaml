@@ -9,7 +9,7 @@
 # attaches; config.json names only the relative endpoint, and the models come
 # from the proxy's public tier. The init container clones this repository at
 # start: landing/ is served at the root and app/ at /screen/. The shared nginx
-# snippets are glen-template's nginx-v6, fetched by commit (glen-ops#340).
+# snippets are glen-template's nginx-v7, fetched by commit (glen-ops#340).
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -85,7 +85,7 @@ spec:
           mkdir -p /html/screen
           cp -r /tmp/repo/app/. /html/screen/
           git init -q /tmp/glen
-          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git c88b64885cd6175257ae08e48f2072b7cba6c6fd  # nginx-v6
+          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git 17cf83b1a77360fac1de3b775a757d859e70ba13  # nginx-v7
           git -C /tmp/glen checkout -q FETCH_HEAD
           cp /tmp/glen/nginx/* /glen-nginx/
         resources:
