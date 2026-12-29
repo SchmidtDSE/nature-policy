@@ -14,13 +14,13 @@ ingress  ->  nature-policy-wallacea-auth (oauth2-proxy)  ->  nature-policy-walla
 ## Differences from the public site
 
 - **Chat:** it is off. `config.json` names no model service, and `/api/llm/` answers 404.
-- **Uploads:** they are not stored. `/api/uploads` answers 404, and an uploaded file stays in the page. The app's notice still says that files are stored, and needs its own wording here before partners use the site. The layer panel also reports that the upload failed, although the report runs on the file.
+- **Uploads:** they are not stored. `/api/uploads` answers 404, and an uploaded file stays in the page. The pod replaces the app's statements that files are stored when it starts, and does not start if one remains, so a change to that wording in `app/` needs a matching change in `site.yaml`. The layer panel reports that the upload failed, although the report runs on the file.
 - **Queries:** the app's query address is rewritten to this site's own `/api/mcp`. The pod does not start if a page still names the public site's.
 - **Cross-origin requests:** they are not allowed.
 
 ## Prerequisites
 
-1. **Query server access.** The `duckdb-mcp-containment` NetworkPolicy admits named apps only. `nature-policy-wallacea` has to be added in SchmidtDSE/geo-query, `k8s/schmidtdse-networkpolicy.yaml`. Until then every query times out.
+1. **Query server access.** The query server and its proxy admit named apps only. `nature-policy-wallacea` has to be added in SchmidtDSE/geo-query to `duckdb-mcp-containment` in `k8s/schmidtdse-networkpolicy.yaml` and `duckdb-mcp-proxy-containment` in `k8s/schmidtdse-proxy.yaml` (SchmidtDSE/geo-query#656). Until then every query times out.
 2. **Google OAuth client.** Create a client of type Web application at https://console.cloud.google.com/apis/credentials, with the redirect URI `https://nature-policy-wallacea.nrp-nautilus.io/oauth2/callback`.
 3. **Secret.** Put the allowed addresses in a file outside this repository, one per line and with no comments, and create the Secret:
 
