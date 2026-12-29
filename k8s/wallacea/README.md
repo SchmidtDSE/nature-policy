@@ -1,6 +1,6 @@
 # Partner flavour
 
-`site.yaml` serves the landing page and the app behind a shared username and password at https://nature-policy-wallacea.nrp-nautilus.io, in the `schmidtdse` namespace. The site is not deployed yet. The first version holds no partner data, so that the password can be checked first. The design is under "Partner flavour" in `plan.md`.
+`site.yaml` serves the landing page and the app behind a shared username and password at https://nature-policy-wallacea.nrp-nautilus.io, in the `schmidtdse` namespace. It has been deployed since 2026-12-29. It holds no partner data until the checks below pass. The design is under "Partner flavour" in `plan.md`.
 
 nginx checks the password itself, with GLEN's shared `auth-basic.conf`, so there is no separate sign-in service.
 
