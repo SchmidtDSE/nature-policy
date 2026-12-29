@@ -8,7 +8,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: nature-policy-wallacea-config
+  name: nature-policy-private-config
   namespace: schmidtdse
 data:
   # Client config. It names no model service, so the chat has no model. render.sh
@@ -22,7 +22,7 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: nature-policy-wallacea-nginx
+  name: nature-policy-private-nginx
   namespace: schmidtdse
 data:
   nginx.conf.template: |
@@ -57,10 +57,10 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nature-policy-wallacea
+  name: nature-policy-private
   namespace: schmidtdse
   labels:
-    app: nature-policy-wallacea
+    app: nature-policy-private
 spec:
   replicas: 1
   strategy:
@@ -70,11 +70,11 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: nature-policy-wallacea
+      app: nature-policy-private
   template:
     metadata:
       labels:
-        app: nature-policy-wallacea
+        app: nature-policy-private
     spec:
       initContainers:
       - name: git-clone
@@ -94,7 +94,7 @@ spec:
           # The app names the public site's query route, which config.json overrides.
           # Replace it here too, and stop if any remains, so that this site's plots
           # can never be sent through the public one.
-          sed -i 's#https://nature-policy\.nrp-nautilus\.io#https://nature-policy-wallacea.nrp-nautilus.io#g' /html/screen/layers-input.json
+          sed -i 's#https://nature-policy\.nrp-nautilus\.io#https://nature-policy-private.nrp-nautilus.io#g' /html/screen/layers-input.json
           if grep -rn 'nature-policy\.nrp-nautilus\.io/api' /html; then
             echo "a page still names the public site's API" >&2
             exit 1
@@ -128,11 +128,11 @@ spec:
         - name: TMPDIR
           value: "/tmp"
         - name: GLEN_APP
-          value: "nature-policy-wallacea"
+          value: "nature-policy-private"
         - name: AUTH_REALM
           value: "Nature policy for partners"
         - name: CORS_ORIGIN
-          value: "https://nature-policy-wallacea.nrp-nautilus.io"
+          value: "https://nature-policy-private.nrp-nautilus.io"
         - name: CONFIG_JSON_COPIES
           value: "/usr/share/nginx/html/screen/config.json"
         - name: MCP_UPSTREAM
@@ -140,7 +140,7 @@ spec:
         - name: MCP_HOST
           value: "duckdb-mcp.schmidtdse.svc.cluster.local"
         - name: MCP_SERVER_URL
-          value: "https://nature-policy-wallacea.nrp-nautilus.io/api/mcp"
+          value: "https://nature-policy-private.nrp-nautilus.io/api/mcp"
         - name: MCP_TILES_SOURCE
           value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
         - name: MCP_AUTH_TOKEN
@@ -182,13 +182,13 @@ spec:
         emptyDir: {}
       - name: config-template
         configMap:
-          name: nature-policy-wallacea-config
+          name: nature-policy-private-config
       - name: nginx-template
         configMap:
-          name: nature-policy-wallacea-nginx
+          name: nature-policy-private-nginx
       - name: htpasswd
         secret:
-          secretName: nature-policy-wallacea-htpasswd
+          secretName: nature-policy-private-htpasswd
       - name: nginx-conf-d
         emptyDir: {}
       - name: glen-nginx
@@ -197,14 +197,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: nature-policy-wallacea
+  name: nature-policy-private
   namespace: schmidtdse
   labels:
-    app: nature-policy-wallacea
+    app: nature-policy-private
 spec:
   type: ClusterIP
   selector:
-    app: nature-policy-wallacea
+    app: nature-policy-private
   ports:
   - protocol: TCP
     port: 80
@@ -214,7 +214,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: nature-policy-wallacea-ingress
+  name: nature-policy-private-ingress
   namespace: schmidtdse
   annotations:
     # No CORS here, unlike the public app: only this site's own pages may read it.
@@ -224,15 +224,15 @@ spec:
   ingressClassName: haproxy
   tls:
   - hosts:
-    - nature-policy-wallacea.nrp-nautilus.io
+    - nature-policy-private.nrp-nautilus.io
   rules:
-  - host: nature-policy-wallacea.nrp-nautilus.io
+  - host: nature-policy-private.nrp-nautilus.io
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: nature-policy-wallacea
+            name: nature-policy-private
             port:
               number: 80
