@@ -34,7 +34,7 @@
  *    and puts the one the reader picks into the chat's input.
  */
 
-const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0';
+const GLEN = 'https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0';
 // Read before glen writes its own state into the address.
 const ARRIVAL = new URLSearchParams(location.search);
 // The example plot sets. The first is imported when the page opens, as if the
