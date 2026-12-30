@@ -777,7 +777,7 @@ export default {
         };
         ctx.cardType('plot-colour', {
             render(body, card, rows, helpers) {
-                const st = { body, card, rows, helpers, plotsKey: plots?.attrs + plots?.sql };
+                const st = { body, card, rows, helpers };
                 drawn.set(card.section, st);
                 drawCard(st);
             },
@@ -803,7 +803,7 @@ export default {
         // screen's rows (card type `eudr-walk`, in the EUDR section) and from
         // the land rights check's rows, which a hidden card of type
         // `eudr-rows` in that section hands over, so nothing runs twice.
-        const walk = { body: null, card: null, screen: null, rights: null, rightsKey: null, plot: null, settings: {} };
+        const walk = { body: null, card: null, screen: null, rights: null, plot: null, settings: {} };
         const drawWalk = () => {
             if (!walk.body) return;
             const rows = walk.screen || [];
@@ -828,7 +828,6 @@ export default {
             render(body, card, rows) {
                 body.closest('.report-card')?.setAttribute('hidden', '');
                 walk.rights = rows;
-                walk.rightsKey = plots?.attrs + plots?.sql;
                 drawWalk();
             },
         });
@@ -843,6 +842,11 @@ export default {
 
         // The last uploaded file's plots, kept until another file is read.
         let plots = null;
+        // True from when new plots are read until they are the report's
+        // subject, while a query would mix them with the previous file.
+        let switching = false;
+        let plotsKey = null;
+        ctx.onReady?.(() => ctx.report?.subscribe?.((row) => { if (isUpload(row)) switching = false; }));
         const setPlots = (features, name) => {
             const seen = new Map();
             // __feature is the feature's place in the file, counted from 1, as
@@ -879,6 +883,10 @@ export default {
                 attrs: typedAttrs(`SELECT * FROM (VALUES ${rows.join(', ')}) t(plot, supplier, commodity, polygon_ha, tonnes)`),
                 ledger: ledgerAttrs(`SELECT * FROM (VALUES ${all.map(f => ledgerRow(f, areaHa(f.geometry))).join(', ')}) t(item, kind, class_before, class_after, converted_to, evidence, commitment_years, conversion_probability, consent, ha)`),
             };
+            // The same file read again keeps its subject, so nothing switches.
+            const key = [plots.sql, plots.featureMap, plots.attrs, plots.actionSql, plots.ledger].join();
+            if (key !== plotsKey) switching = true;
+            plotsKey = key;
             plotMap.show(plots.shown, null);
             drawCompare();
             return feats;
@@ -1045,50 +1053,68 @@ export default {
             ? plots.attrs
             : typedAttrs("SELECT 'Drawn area' AS plot, NULL AS supplier, NULL AS commodity, (SELECT sum(h3_cell_area(h10, 'km^2')) * 100 FROM ({{SHAPE}})) AS polygon_ha, NULL AS tonnes")));
 
-        // The chat reads the rows behind the Explore tab's tables through this
-        // tool, so its numbers are the ones on screen. A section's rows count
-        // only if they were computed for the plots loaded now, since a revised
-        // file can reuse the plot names; the tool waits for those still running.
-        const RESULTS = {
-            rights: () => ({ rows: walk.rights, key: walk.rightsKey }),
-            ...Object.fromEntries([...MAP_SECTIONS, 'ledger'].map(id => [id, () => ({ rows: drawn.get(id)?.rows, key: drawn.get(id)?.plotsKey })])),
+        // The chat reads the rows of the Explore tab's tables through this tool,
+        // so its numbers are the ones on screen. ctx.report.run fills a query in
+        // with the current plots and settings and shares its run with the table.
+        const resultTables = (section) => {
+            const tables = {};
+            for (const c of section?.cards || []) {
+                if (c.type !== 'table' || !c.query || c.query === 'assumptions') continue;
+                const t = tables[c.query] ??= { columns: {} };
+                // Several tables of one query can repeat a label, so it takes its table's title.
+                for (const col of c.columns || []) t.columns[col.field] ??= c.title && col.field !== 'plot' ? `${c.title}: ${col.label}` : col.label;
+            }
+            return tables;
         };
+        const resultSections = (ctx.config?.sections || []).filter(x => Object.keys(resultTables(x)).length);
         const RESULTS_WAIT_MS = 30000;
-        const sectionConfig = (id) => (ctx.config?.sections || []).find(x => x.id === id);
-        const currentRows = (id) => {
-            const { rows, key } = RESULTS[id]();
-            return plots && rows?.length && key === plots.attrs + plots.sql ? rows : null;
+        const RUNNING = 'Still running. Ask again in a moment.';
+        const readTable = async (id, query, stop) => {
+            const late = stop.then(() => ({ ready: false, note: RUNNING }));
+            const run = ctx.report.run(null, `${id}/${query}`).then(
+                rows => ({ ready: true, rows }),
+                () => ({ ready: false, note: 'This table did not load.' }));
+            return Promise.race([run, late]);
         };
+        // The plots and settings a set of results belongs to.
+        const resultState = () => JSON.stringify([switching, plotsKey, ctx.report?.current?.id, bus?.values]);
         ctx.tools?.registerLocal?.({
             name: 'get_plot_results',
-            description: 'Get the results the app has computed for each loaded plot, as its tables show them, with the method, the column labels and the current settings. '
-                + `Sections: ${Object.keys(RESULTS).map(id => `${id} (${sectionConfig(id)?.label || id})`).join(', ')}. `
-                + 'eudr has tree cover loss after 2020 in ha, tree cover in 2020, area, supplier, commodity and annual tonnes. '
-                + 'rights has the protected areas and the Indigenous and community lands that a plot overlaps, not those nearby. carbon has carbon density. '
-                + 'Call this first for a question about the loaded plots.',
+            description: 'Get the results the app has computed for the loaded plots, as its tables show them, with the method, the column labels and the current settings. '
+                + `Sections: ${resultSections.map(x => `${x.id} (${x.label || x.id})`).join(', ')}. `
+                + 'eudr has a table of plots (tree cover loss after 2020 in ha, tree cover in 2020, area, supplier, commodity and annual tonnes) and a table of suppliers with the totals of their plots. '
+                + 'rights has the protected areas and the Indigenous and community lands that a plot overlaps, not those nearby. '
+                + 'esrs has the ESRS E4 datapoints for all the plots together, with the biodiversity-sensitive areas they are in or near. '
+                + 'leap has the ENCORE dependencies and pressures by commodity. seea has the SEEA accounting entries for all the plots together. carbon has carbon density. '
+                + 'Call this first for a question about the loaded plots or their suppliers.',
             inputSchema: {
                 type: 'object',
-                properties: { sections: { type: 'array', items: { type: 'string', enum: Object.keys(RESULTS) } } },
+                properties: { sections: { type: 'array', items: { type: 'string', enum: resultSections.map(x => x.id) } } },
                 required: ['sections'],
             },
             execute: async ({ sections }) => {
-                const ids = [...new Set(Array.isArray(sections) ? sections : [sections])].filter(id => RESULTS[id]);
-                if (!ids.length) return JSON.stringify({ success: false, error: `Name one or more sections: ${Object.keys(RESULTS).join(', ')}.` });
-                if (!plots) return JSON.stringify({ success: false, error: 'No plots are loaded.' });
+                const wanted = resultSections.filter(x => [].concat(sections).includes(x.id));
+                if (!wanted.length) return JSON.stringify({ success: false, error: `Name one or more sections: ${resultSections.map(x => x.id).join(', ')}.` });
                 const until = Date.now() + RESULTS_WAIT_MS;
-                const waiting = () => ids.some(id => shown().includes(id) && !currentRows(id));
-                while (waiting() && Date.now() < until) await new Promise(r => setTimeout(r, 500));
-                const results = {};
-                for (const id of ids) {
-                    const rows = currentRows(id);
-                    if (!shown().includes(id)) { results[id] = { ready: false, note: 'This section is turned off.' }; continue; }
-                    if (!rows) { results[id] = { ready: false, note: 'No rows for these plots: the section is still running or did not load.' }; continue; }
-                    const config = sectionConfig(id);
-                    const columns = Object.fromEntries((config?.cards || [])
-                        .filter(c => c.type === 'table' && c.query === 'plots')
-                        .flatMap(c => c.columns || []).map(c => [c.field, c.label]));
-                    results[id] = { ready: true, label: config?.label, method: config?.method, columns, rows };
-                }
+                let results;
+                let state;
+                // Plots or settings changed during the wait: read again.
+                do {
+                    while (plots && (switching || !isUpload(ctx.report?.current)) && Date.now() < until) await new Promise(r => setTimeout(r, 250));
+                    if (!plots) return JSON.stringify({ success: false, error: 'No plots are loaded.' });
+                    if (switching || !isUpload(ctx.report?.current)) return JSON.stringify({ success: false, error: 'The plots are still loading. Ask again in a moment.' });
+                    state = resultState();
+                    // Stop waiting when time is up or the plots or settings change.
+                    let timer;
+                    const stop = new Promise(r => { timer = setInterval(() => { if (Date.now() >= until || state !== resultState()) r(); }, 250); });
+                    results = Object.fromEntries(await Promise.all(wanted.map(async (section) => {
+                        if (!shown().includes(section.id)) return [section.id, { label: section.label, note: 'This section is turned off.' }];
+                        const tables = await Promise.all(Object.entries(resultTables(section)).map(async ([query, t]) => [query, { ...t, ...await readTable(section.id, query, stop) }]));
+                        return [section.id, { label: section.label, method: section.method, tables: Object.fromEntries(tables) }];
+                    })));
+                    clearInterval(timer);
+                } while (state !== resultState() && Date.now() < until);
+                if (state !== resultState()) return JSON.stringify({ success: false, error: 'The plots or settings changed. Ask again in a moment.' });
                 const settings = Object.fromEntries((bus?.describe?.() || []).map(c => [c.label, c.value_label ?? c.value]));
                 return JSON.stringify({ success: true, plots: plots.name, settings, results }, (k, v) => (typeof v === 'bigint' ? Number(v) : v));
             },
@@ -1096,7 +1122,7 @@ export default {
 
         ctx.addPrompt(`## Results already computed
 
-For a question about the loaded plots, call \`get_plot_results\` before writing any SQL. Its rows are the numbers on the Explore tab, so report them as they are and do not recompute them. Write SQL only for what the rows do not hold, such as distances to nearby areas or other datasets, and say when a number comes from your own query. State a setting by the value in \`settings\`, never by its token.`);
+For a question about the loaded plots or their suppliers, call \`get_plot_results\` before writing any SQL. Its rows are the numbers on the Explore tab, so report them as they are and do not recompute them. They hold for the current \`settings\` only, so do not say what another setting would give. Write SQL only for what the rows do not hold, such as which plot is near which area or other datasets, and say when a number comes from your own query. State a setting by the value in \`settings\`, never by its token.`);
 
         ctx.addPrompt(`## Notice
 
