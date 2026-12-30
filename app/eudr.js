@@ -318,7 +318,7 @@ function walkSteps(r, rr, rightsOn, settings) {
                     : [rr.protected_area && `The plot overlaps a protected area in WDPA: ${esc(rr.protected_area)}.`,
                         rr.community_land && `The plot overlaps Indigenous or community land in LandMark: ${esc(rr.community_land)}.`,
                         !rr.protected_area && !rr.community_land && 'The plot overlaps no protected area in WDPA and no Indigenous or community land in LandMark. Both maps are incomplete, so this does not show that none exists.',
-                        (rr.protected_area || rr.community_land) && 'An overlap calls for permits, land titles and records of consent. It is not a finding of illegality.']
+                        (rr.protected_area || rr.community_land) && 'An overlap calls for permits, land titles and records of consent. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation, whose rejection of contact is itself a response to consultation.']
                         .filter(Boolean).join(' '),
         },
         {

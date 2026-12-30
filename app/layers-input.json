@@ -1369,7 +1369,7 @@
         {
           "type": "fw-part",
           "label": "Limitations",
-          "html": "An overlap is a reason to ask for permits, land titles and records of consent. It is not a finding of illegality. Both maps are incomplete, so a plot with no overlap may still lie on protected or customary land. The species and ecosystems of these places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app."
+          "html": "An overlap is a reason to ask for permits, land titles and records of consent. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation. The Inter-American Commission on Human Rights <a href=\"https://www.oas.org/en/iachr/indigenous/docs/pdf/report-indigenous-peoples-voluntary-isolation.pdf\" target=\"_blank\" rel=\"noopener\">(2013)</a> reads their rejection of contact as their response to a consultation, so an overlap there is not a reason to seek consent. LandMark has no field that marks these territories. Both maps are incomplete, so a plot with no overlap may still lie on protected or customary land. Peru’s reserves for Indigenous peoples in isolation are not in LandMark, and a search by name did not find them in WDPA, so a plot inside one can show no overlap. The species and ecosystems of these places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app."
         },
         {
           "type": "number",
@@ -1427,7 +1427,7 @@
           "query": "plots"
         }
       ],
-      "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0."
+      "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation. The Inter-American Commission on Human Rights (2013) reads their rejection of contact as their response to a consultation, so an overlap there is not a reason to seek consent. Peru’s reserves for Indigenous peoples in isolation are not in LandMark, and a search by name did not find them in WDPA, so a plot inside one can show no overlap. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0."
     },
     {
       "id": "esrs",
