@@ -108,7 +108,7 @@ spec:
             exit 1
           fi
           git init -q /tmp/glen
-          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git 17cf83b1a77360fac1de3b775a757d859e70ba13  # nginx-v7
+          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git cf9ebdb4a7c3247c68cf1236de582c5a729a80db  # nginx-v8
           git -C /tmp/glen checkout -q FETCH_HEAD
           cp /tmp/glen/nginx/* /glen-nginx/
         resources:
@@ -141,8 +141,9 @@ spec:
           value: "duckdb-mcp.schmidtdse.svc.cluster.local"
         - name: MCP_SERVER_URL
           value: "https://nature-policy-private.nrp-nautilus.io/api/mcp"
-        - name: MCP_TILES_SOURCE
-          value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
+        # MCP_TILES_SOURCE and MCP_EXPORTS_SOURCE are left to render.sh, which
+        # derives them from MCP_UPSTREAM: this server returns tile and export
+        # links on that in-cluster address.
         - name: MCP_AUTH_TOKEN
           valueFrom:
             secretKeyRef:

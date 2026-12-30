@@ -10,6 +10,7 @@ nginx checks the password itself, with GLEN's shared `auth-basic.conf`, so there
 - **Uploads:** they are not stored. `/api/uploads` answers 404, and an uploaded file stays in the page. The pod replaces the app's statements that files are stored when it starts, and does not start if one remains, so a change to that wording in `app/` needs a matching change in `site.yaml`. The layer panel reports that the upload failed, although the report runs on the file.
 - **Queries:** the app's query address is rewritten to this site's own `/api/mcp`. The pod does not start if a page still names the public site's.
 - **Cross-origin requests:** they are not allowed.
+- **Exports:** they still go to the public bucket, as on the public site, because this site uses the query server's `public` token. The `/exports/` route is in place, but it serves private files only once the site has its own token and private store.
 
 ## Prerequisites
 
@@ -37,7 +38,8 @@ After a change to `app/` or `landing/` is merged, restart `deployment/nature-pol
 
 ## Checks before partner data
 
-- Without the password, `/`, `/screen/layers-input.json`, `/api/mcp` and `/tiles/` return 401. `/health` returns 200. `/api/uploads` and `/api/llm/` return 404 with or without it.
+- Without the password, `/`, `/screen/layers-input.json`, `/api/mcp`, `/tiles/` and `/exports/` return 401. `/health` returns 200. `/api/uploads` and `/api/llm/` return 404 with or without it.
 - A wrong password returns 401.
 - With the password, the example plots fill every tab, and the browser sends no request to the public site.
 - A query on `s3://private-wallacea` is refused, here and on the public site.
+- The site has its own query token and private store, and an exported file's link starts with `https://nature-policy-private.nrp-nautilus.io/exports/nature-policy-private/`.
