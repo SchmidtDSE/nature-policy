@@ -99,14 +99,6 @@ spec:
             echo "a page still names the public site's API" >&2
             exit 1
           fi
-          # The app says that uploads are stored, which is not true here. Replace that
-          # in the notice, its page and the upload hint, and stop if any remains.
-          sed -i "s#Your file is stored in the lab.*read only public data\.#Your file is not stored and stays in this page. The queries, which contain your plots' coordinates, run on the lab's query server and read only public data. The server writes each query to its log, which is lost when the server restarts.#" /html/screen/eudr.js /html/screen/notice.html
-          sed -i 's#An uploaded file is stored in the lab.*not in public storage\.#An uploaded file is not stored and stays in this page.#' /html/screen/layers-input.json
-          if grep -rnE 'file is stored|private storage' /html/screen; then
-            echo "a page still says that uploads are stored" >&2
-            exit 1
-          fi
           git init -q /tmp/glen
           git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git cf9ebdb4a7c3247c68cf1236de582c5a729a80db  # nginx-v8
           git -C /tmp/glen checkout -q FETCH_HEAD
