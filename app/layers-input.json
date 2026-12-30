@@ -119,7 +119,7 @@
           "upload",
           "draw"
         ],
-        "hint": "Or use your own plots: upload a GeoJSON file of polygons, or draw areas on the map. Columns named plot_id, supplier, commodity and tonnes are used when present. An uploaded file is stored in the lab’s private storage, not in public storage."
+        "hint": "Or use your own plots: upload a GeoJSON file of polygons, or draw areas on the map. Columns named plot_id, supplier, commodity and tonnes are used when present."
       }
     ]
   },
