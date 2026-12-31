@@ -317,8 +317,13 @@ function walkSteps(r, rr, rightsOn, settings) {
                     ? 'The land rights check has not finished for this plot.'
                     : [rr.protected_area && `The plot overlaps a protected area in WDPA: ${esc(rr.protected_area)}.`,
                         rr.community_land && `The plot overlaps Indigenous or community land in LandMark: ${esc(rr.community_land)}.`,
-                        !rr.protected_area && !rr.community_land && 'The plot overlaps no protected area in WDPA and no Indigenous or community land in LandMark. Both maps are incomplete, so this does not show that none exists.',
-                        (rr.protected_area || rr.community_land) && 'An overlap calls for permits, land titles and records of consent. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation, whose rejection of contact is itself a response to consultation.']
+                        rr.isolation_reserve && `The plot overlaps a reserve for Indigenous peoples in isolation or initial contact, as mapped by Peru’s Ministry of Culture: ${esc(rr.isolation_reserve)}. Questions about the reserve are for the ministry, and consent should not be sought from peoples in isolation.`,
+                        rr.requested_reserve && `The plot overlaps an area requested as a reserve for Indigenous peoples in isolation or initial contact, as mapped by Peru’s Ministry of Culture: ${esc(rr.requested_reserve)}. The area has no reserve status, but peoples in isolation may live there, and consent should not be sought from them.`,
+                        !rr.protected_area && !rr.community_land && !rr.isolation_reserve && !rr.requested_reserve && 'The plot overlaps no protected area in WDPA, no Indigenous or community land in LandMark and no reserve for Indigenous peoples in isolation mapped by Peru’s Ministry of Culture. The maps are incomplete, so this does not show that none exists.',
+                        (rr.protected_area || rr.community_land) && (rr.isolation_reserve || rr.requested_reserve
+                            ? 'The other overlaps call for permits and land titles.'
+                            : 'An overlap calls for permits, land titles and records of consent. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation, whose rejection of contact is itself a response to consultation.'),
+                        (rr.protected_area || rr.community_land || rr.isolation_reserve || rr.requested_reserve) && 'An overlap is not a finding of illegality.']
                         .filter(Boolean).join(' '),
         },
         {
@@ -1083,7 +1088,7 @@ export default {
             description: 'Get the results the app has computed for the loaded plots, as its tables show them, with the method, the column labels and the current settings. '
                 + `Sections: ${resultSections.map(x => `${x.id} (${x.label || x.id})`).join(', ')}. `
                 + 'eudr has a table of plots (tree cover loss after 2020 in ha, tree cover in 2020, area, supplier, commodity and annual tonnes) and a table of suppliers with the totals of their plots. '
-                + 'rights has the protected areas and the Indigenous and community lands that a plot overlaps, not those nearby. '
+                + 'rights has the protected areas, the Indigenous and community lands and the reserves for Indigenous peoples in isolation in Peru, established or requested, that a plot overlaps, not those nearby. '
                 + 'esrs has the ESRS E4 datapoints for all the plots together, with the biodiversity-sensitive areas they are in or near. '
                 + 'leap has the ENCORE dependencies and pressures by commodity. seea has the SEEA accounting entries for all the plots together. carbon has carbon density. '
                 + 'Call this first for a question about the loaded plots or their suppliers.',

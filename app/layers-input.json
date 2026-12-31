@@ -1358,7 +1358,7 @@
         {
           "type": "fw-part",
           "label": "Observations",
-          "html": "Boundaries that governments and communities have mapped: protected areas in the World Database on Protected Areas (WDPA), and Indigenous and community lands in LandMark. Nothing is observed on the ground.",
+          "html": "Boundaries that governments and communities have mapped: protected areas in the World Database on Protected Areas (WDPA), Indigenous and community lands in LandMark, and the reserves for Indigenous peoples in isolation and initial contact mapped by <a href=\"https://bdpi.cultura.gob.pe/piaci\" target=\"_blank\" rel=\"noopener\">Peru’s Ministry of Culture</a>. Nothing is observed on the ground.",
           "heading": "Application to the plots"
         },
         {
@@ -1369,7 +1369,7 @@
         {
           "type": "fw-part",
           "label": "Limitations",
-          "html": "An overlap is a reason to ask for permits, land titles and records of consent. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation. The Inter-American Commission on Human Rights <a href=\"https://www.oas.org/en/iachr/indigenous/docs/pdf/report-indigenous-peoples-voluntary-isolation.pdf\" target=\"_blank\" rel=\"noopener\">(2013)</a> reads their rejection of contact as their response to a consultation, so an overlap there is not a reason to seek consent. LandMark has no field that marks these territories. Both maps are incomplete, so a plot with no overlap may still lie on protected or customary land. Peru’s reserves for Indigenous peoples in isolation are not in LandMark, and a search by name did not find them in WDPA, so a plot inside one can show no overlap. The species and ecosystems of these places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app."
+          "html": "An overlap is a reason to ask for permits, land titles and records of consent. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation. The Inter-American Commission on Human Rights <a href=\"https://www.oas.org/en/iachr/indigenous/docs/pdf/report-indigenous-peoples-voluntary-isolation.pdf\" target=\"_blank\" rel=\"noopener\">(2013)</a> reads their rejection of contact as their response to a consultation, so an overlap there is not a reason to seek consent. LandMark has no field that marks these territories. The maps are incomplete, so a plot with no overlap may still lie on protected or customary land. Reserves for Indigenous peoples in isolation and initial contact are checked in Peru only, and these peoples may also live outside the mapped areas. A reserve that has only been requested has no reserve status and is reported in its own column. The species and ecosystems of these places are in the <a href=\"https://global.nrp-nautilus.io\" target=\"_blank\" rel=\"noopener\">global</a> app."
         },
         {
           "type": "number",
@@ -1383,6 +1383,13 @@
           "query": "plots",
           "field": "plots_lm",
           "label": "Plots on Indigenous or community lands",
+          "format": "int"
+        },
+        {
+          "type": "number",
+          "query": "plots",
+          "field": "plots_rs",
+          "label": "Plots in reserves for peoples in isolation",
           "format": "int"
         },
         {
@@ -1400,6 +1407,14 @@
             {
               "field": "community_land",
               "label": "Indigenous or community land"
+            },
+            {
+              "field": "isolation_reserve",
+              "label": "Reserve for peoples in isolation"
+            },
+            {
+              "field": "requested_reserve",
+              "label": "Requested reserve"
             }
           ]
         },
@@ -1427,7 +1442,7 @@
           "query": "plots"
         }
       ],
-      "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9 and LandMark at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation. The Inter-American Commission on Human Rights (2013) reads their rejection of contact as their response to a consultation, so an overlap there is not a reason to seek consent. Peru’s reserves for Indigenous peoples in isolation are not in LandMark, and a search by name did not find them in WDPA, so a plot inside one can show no overlap. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0."
+      "method": "A plot overlaps a layer when any of its H3 resolution-10 cells (about 1.5 ha) falls in a cell of that layer: WDPA at resolution 9, and LandMark and Peru’s reserves for Indigenous peoples in isolation at resolution 10. An overlap is a reason to look for documents on land rights, consent and permits. It is not a finding of illegality. Records of consent do not apply to the territories of Indigenous peoples in voluntary isolation. The Inter-American Commission on Human Rights (2013) reads their rejection of contact as their response to a consultation, so an overlap there is not a reason to seek consent. Reserves for Indigenous peoples in isolation and initial contact are checked in Peru only, and these peoples may also live outside the mapped areas. A reserve that has only been requested has no reserve status and is reported in its own column. WDPA is licensed for non-commercial use only, and LandMark is CC BY-SA 4.0. Peru’s Ministry of Culture states no licence for its reserves."
     },
     {
       "id": "esrs",
@@ -3549,6 +3564,23 @@
             "name",
             "country",
             "category"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "indigenous/peru-piaci-reserves",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/peru-piaci-reserves/collection.json",
+      "group": "Boundaries",
+      "assets": [
+        {
+          "id": "peru-piaci-reserves-pmtiles",
+          "display_name": "Peru reserves for peoples in isolation",
+          "visible": false,
+          "tooltip_fields": [
+            "nombre",
+            "categoria",
+            "departamento"
           ]
         }
       ]
