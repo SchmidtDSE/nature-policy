@@ -25,7 +25,7 @@ Then open http://localhost:8000/screen/, and accept the notice. The 13 invented 
 
 | Tab | Kind | Data | Resolution |
 |---|---|---|---|
-| EUDR | Compliance | Hansen Global Forest Change v1.13; WDPA and LandMark for the land rights check | H3 resolution 8, about 74 ha; 9 and 10 for land rights |
+| EUDR | Compliance | Hansen Global Forest Change v1.13; WDPA, LandMark and Peru's reserves for Indigenous peoples in isolation for the land rights check | H3 resolution 8, about 74 ha; 9 and 10 for land rights |
 | TNFD LEAP | Voluntary disclosure | The land rights check for Locate; ENCORE dependency and pressure ratings (May 2026, CC BY-SA 4.0) and the other tabs for Evaluate | As the tabs it draws on; ENCORE rates activities, not places |
 | ESRS E4 | Compliance | Datapoints from the EUDR, GLOBIO MSA and UNEP GLAM tabs | As those tabs |
 | UN SEEA | Accounting standard | Hansen tree canopy cover as a structural condition variable, GLOBIO MSA as a compositional condition indicator | H3 resolution 8 |
@@ -39,7 +39,7 @@ Each section's Method panel in the app shows its SQL with the current settings f
 
 ## Data terms
 
-Carbon (CC BY-NC 4.0) and WDPA data are licensed for non-commercial use. LandMark and the ENCORE knowledge base are CC BY-SA 4.0. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
+Carbon (CC BY-NC 4.0) and WDPA data are licensed for non-commercial use. LandMark and the ENCORE knowledge base are CC BY-SA 4.0. Peru's Ministry of Culture states no licence for its reserves for Indigenous peoples in isolation. Hansen, Copernicus land cover, GLOBIO, the ecoregions, the GLAM factors and the cocoa reference polygons are CC BY 4.0.
 
 ## Deployment
 

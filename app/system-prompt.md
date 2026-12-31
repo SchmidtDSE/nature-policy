@@ -91,4 +91,4 @@ Columns of the passages: `passage_id`, `doc_id`, `ordinal` (order in the documen
 
 ## Licences
 
-Carbon (CC BY-NC 4.0) and WDPA data are for non-commercial use. LandMark and ENCORE are CC BY-SA 4.0. Hansen, GLOBIO, Copernicus land cover and the GLAM factors are CC BY 4.0. Mention the terms when the user asks about using the results commercially.
+Carbon (CC BY-NC 4.0) and WDPA data are for non-commercial use. LandMark and ENCORE are CC BY-SA 4.0. Peru's Ministry of Culture states no licence for its reserves for Indigenous peoples in isolation. Hansen, GLOBIO, Copernicus land cover and the GLAM factors are CC BY 4.0. Mention the terms when the user asks about using the results commercially.
