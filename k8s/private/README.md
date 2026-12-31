@@ -9,6 +9,7 @@ nginx checks the password itself, with GLEN's shared `auth-basic.conf`, so there
 - **Chat:** it is off. `config.json` names no model service, and `/api/llm/` answers 404.
 - **Uploads:** `/api/uploads` answers 404. The layer panel reports that the upload failed, although the report runs on the file.
 - **Queries:** the app's query address is rewritten to this site's own `/api/mcp`. The pod does not start if a page still names the public site's.
+- **Query identity:** it sends its own token, field `nature-policy-private` of Secret `duckdb-mcp-tokens`, not the public site's `public`. The query server lists it in `PRIVATE_CALLERS`, so its large downloads and tiles go to the private store and open only through this site (SchmidtDSE/geo-query#692).
 - **Cross-origin requests:** they are not allowed.
 
 ## Prerequisites

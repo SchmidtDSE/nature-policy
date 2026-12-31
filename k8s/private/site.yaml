@@ -140,7 +140,7 @@ spec:
           valueFrom:
             secretKeyRef:
               name: duckdb-mcp-tokens
-              key: public
+              key: nature-policy-private
         command: ["sh", "/glen-nginx/render.sh"]
         resources:
           requests: {cpu: "100m", memory: "128Mi"}
